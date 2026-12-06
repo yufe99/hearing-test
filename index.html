@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Free online hearing screening test. Pure-tone test for each ear, audiogram results and a hearing age check. Screening only — not a diagnosis." />
+<link rel="icon" href="data:," />
+<title>Hearing Test — Free Online Hearing Screening</title>
+<link rel="canonical" href="https://hearingtest.biz/" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f4f1; --surface:#ffffff; --ink:#111111; --muted:#666666; --muted2:#6b7280; --line:#d8dad3;
+  --brand:#0e7490; --brand-dark:#0a5a70;
+  --red:#b3402f; --blue:#2563a8; --radius:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;font-size:16px}
+h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;line-height:1.15;margin:0 0 .5em;letter-spacing:-.02em;font-weight:800}
+h1{font-size:clamp(2.1rem,4.6vw,3rem)}
+h2{font-size:clamp(1.7rem,3.2vw,2.25rem)}
+h3{font-size:1.19rem;letter-spacing:-.01em}
+p{margin:0 0 1em}
+a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.narrow{max-width:780px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:26px;padding:14px 0;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.22rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand .dot{width:34px;height:34px;border-radius:6px;background:var(--brand);display:grid;place-items:center;color:#fff;flex:none}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin:0 auto}
+nav.main button{background:none;border:0;color:var(--muted);font:inherit;font-weight:600;font-size:.94rem;padding:8px 10px;cursor:pointer;min-height:38px;border-bottom:2px solid transparent;border-radius:0}
+nav.main button:hover{color:var(--ink)}
+nav.main button.active{color:var(--brand);border-bottom-color:var(--brand)}
+.head-link{font-weight:600;font-size:.94rem;white-space:nowrap}
+main{padding:0 0 80px}
+.view{display:none}
+.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.view.active{animation:none} html{scroll-behavior:auto}}
+/* ---- Hero ---- */
+.hero{background:var(--brand);color:#fff;width:100vw;margin-left:calc(-50vw + 50%)}
+body{overflow-x:clip}
+.col{max-width:780px;margin-left:auto;margin-right:auto}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;padding:64px 0}
+.hero h1{color:#fff;margin-bottom:16px}
+.hero .lede{color:rgba(255,255,255,.88);font-size:1.1rem;max-width:54ch}
+.hero-eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:14px}
+.hero-actions{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:28px}
+.btn-hero{background:#fff;color:var(--brand)}
+.btn-hero:hover{background:#fff;color:var(--brand-dark)}
+.hero-link{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.hero-link:hover{color:rgba(255,255,255,.85)}
+.hero img{width:100%;height:100%;max-height:420px;object-fit:cover;border-radius:12px;display:block}
+@media(max-width:820px){.hero-in{grid-template-columns:1fr;gap:30px;padding:44px 0}.hero img{max-height:300px}}
+.page-hero{padding:52px 0 8px}
+.page-hero h1{max-width:26ch}
+/* ---- Cards & layout ---- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.pad{padding:36px}
+@media(max-width:640px){.pad{padding:24px 20px}}
+.tool-card{margin-top:-8px}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr}
+.tool-col{padding:38px}
+.tool-col + .tool-col{border-left:1px solid var(--line)}
+@media(max-width:820px){.tool-grid{grid-template-columns:1fr}.tool-col{padding:26px 22px}.tool-col + .tool-col{border-left:0;border-top:1px solid var(--line)}}
+.section{margin-top:88px}
+.section > h2{margin-bottom:10px}
+.section .sec-lede{color:var(--muted);max-width:62ch;margin-bottom:34px}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+.lede{font-size:1.1rem;color:var(--muted);max-width:62ch;line-height:1.65}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:5px;border:1px solid transparent;font:inherit;font-weight:700;cursor:pointer;padding:12px 22px;text-decoration:none;min-height:48px;font-size:1rem}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-block{width:100%}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.btn-big{font-size:1.06rem;padding:15px 26px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.disclaimer{border:1px solid var(--line);border-radius:8px;padding:16px 18px;font-size:.93rem;display:flex;gap:12px;align-items:flex-start;background:var(--surface)}
+.disclaimer strong{color:var(--ink)}
+.disclaimer .ic{flex:none;margin-top:1px;color:var(--brand);font-weight:800;font-size:1.05rem;line-height:1.2}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.mode-row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.mode-btn{flex:1;min-width:200px;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:16px;cursor:pointer;font:inherit;color:var(--ink)}
+.mode-btn.selected{border-color:var(--brand)}
+.mode-btn.selected b{color:var(--brand)}
+.mode-btn b{display:block;font-size:1.02rem;margin-bottom:4px}
+.mode-btn span{font-size:.9rem;color:var(--muted)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.step-pill{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 13px}
+.step-pill.on{color:var(--brand);border-color:var(--brand)}
+.step-pill .n{width:22px;height:22px;border-radius:4px;border:1px solid currentColor;display:grid;place-items:center;font-size:.78rem;font-weight:700}
+.progress{height:5px;background:var(--line);border-radius:0;overflow:hidden;margin:16px 0}
+.progress i{display:block;height:100%;background:var(--brand);width:0%;transition:width .3s}
+.big-freq{font-size:clamp(3.4rem,8vw,4.75rem);font-weight:800;letter-spacing:-.03em;text-align:center;margin:6px 0 0;line-height:1.05;font-variant-numeric:tabular-nums}
+.ear-tag{text-align:center;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;color:var(--brand)}
+.heard-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+@media(max-width:520px){.heard-row{grid-template-columns:1fr}}
+.btn-heard{background:var(--brand);color:#fff;font-size:1.15rem;padding:20px}
+.btn-heard:hover{background:var(--brand-dark)}
+.btn-not{background:var(--surface);border:1.5px solid var(--line);color:var(--ink);font-size:1.15rem;padding:20px}
+.btn-not:hover{border-color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:3px;background:var(--brand);margin-top:-8.5px;border:0}
+input[type=range]::-moz-range-track{height:3px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:3px;background:var(--brand);border:0}
+label.flabel{font-weight:700;display:block;margin-bottom:6px}
+.small{font-size:.9rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:16px 0}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted2);font-weight:700}
+.source-note{font-size:.85rem;color:var(--muted2);margin-top:4px}
+ul.tick{list-style:none;padding:0;margin:0 0 1em}
+ul.tick li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid var(--line)}
+ul.tick li::before{content:"✓";position:absolute;left:4px;color:var(--brand);font-weight:800}
+ul.plain li{margin-bottom:.45em}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);border:1px solid var(--brand);border-radius:4px;padding:3px 9px;margin-bottom:10px}
+.audiogram-box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem;margin-top:8px}
+.legend b.r{color:var(--red)} .legend b.l{color:var(--blue)}
+.result-hero{text-align:center;padding:10px 0 4px}
+.age-big{font-size:clamp(3.6rem,9vw,4.75rem);font-weight:800;letter-spacing:-.03em;color:var(--brand);line-height:1;font-variant-numeric:tabular-nums}
+.share-card{background:var(--brand);color:#fff;border-radius:12px;padding:38px 30px;text-align:center}
+.share-card .age-big{color:#fff}
+.share-card p{color:rgba(255,255,255,.88)}
+/* ---- Content sections on home ---- */
+.feat-list{display:grid;grid-template-columns:1fr 1fr;gap:30px 44px}
+@media(max-width:700px){.feat-list{grid-template-columns:1fr}}
+.feat{display:flex;gap:14px}
+.feat .fdot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--brand);margin-top:9px}
+.feat h3{margin-bottom:5px}
+.feat p{font-size:.95rem;color:var(--muted);margin:0}
+.how-list{display:grid;gap:0}
+.how-item{display:flex;gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}
+.how-item:first-child{padding-top:6px}
+.how-item .hn{flex:none;font-size:1.9rem;font-weight:800;color:var(--brand);line-height:1.1;letter-spacing:-.02em;min-width:44px}
+.how-item h3{margin-bottom:4px}
+.how-item p{color:var(--muted);margin:0;max-width:58ch}
+footer.site{border-top:1px solid var(--line);padding:48px 0 54px;margin-top:90px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+footer.site h4{margin:0 0 12px;font-size:.95rem}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li{margin-bottom:7px}
+footer.site a{color:var(--muted);text-decoration:none;font-size:.92rem;cursor:pointer}
+footer.site a:hover{color:var(--brand);text-decoration:underline}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:700;cursor:pointer;min-height:36px;font-size:1.02rem}
+.notice{border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:18px 0;background:var(--surface)}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+@media(max-width:700px){.kv{grid-template-columns:1fr}}
+.kv .k{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;text-align:center}
+.kv .k b{display:block;font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:6px;font-weight:600;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+.pulse{width:74px;height:74px;border-radius:50%;border:1px solid var(--line);background:var(--surface);margin:16px auto;display:grid;place-items:center;color:var(--brand)}
+.pulse.playing{animation:pl 1.1s ease-in-out infinite}
+@keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@media (prefers-reduced-motion: reduce){.pulse.playing{animation:none}}
+@media(max-width:640px){
+  header.site{position:static}
+  .header-in{gap:10px;padding:10px 0}
+  nav.main{margin:0}
+  nav.main button{padding:6px 7px;font-size:.85rem;min-height:36px}
+  .head-link{display:none}
+  .section{margin-top:64px}
+}
+.view{scroll-margin-top:90px}
+select,input[type=text],input[type=email],textarea{width:100%;font:inherit;padding:11px 13px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+textarea{min-height:120px}
+</style>
+<script defer data-domain="hearingtest.biz" src="https://plausible.shipsolo.io/js/script.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="#" data-nav="home"><span class="dot" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8.5 7v10M13 4v16M17.5 8v8M21 10.5v3"/></svg></span>Hearing Test</a>
+    <nav class="main" aria-label="Main">
+      <button data-nav="test">Online Test</button>
+      <button data-nav="age">Hearing Age</button>
+      <button data-nav="audiogram">Audiogram Guide</button>
+      <button data-nav="guide">Hearing Aid Guide</button>
+      <button data-nav="reviews">Reviews</button>
+      <button data-nav="methodology">Methodology</button>
+      <button data-nav="pricing">Pricing</button>
+    </nav>
+    <a class="head-link" href="#" data-nav="contact">Contact</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ HOME ============ -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <div class="hero-eyebrow">Free online hearing screening</div>
+        <h1>Check your hearing in about 3 minutes.</h1>
+        <p class="lede">Put on headphones, listen for soft tones in each ear, and tap when you hear them. You get an audiogram-style result for both ears — plus a fun hearing-age check. No sign-up, nothing is recorded or uploaded: the test runs entirely in your browser.</p>
+        <div class="hero-actions">
+          <button class="btn btn-hero btn-big" id="heroStart">Start the free screening</button>
+          <a class="hero-link" href="#" data-nav="age">Try the hearing age test</a>
+        </div>
+      </div>
+      <img src="data:image/jpeg;base64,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" alt="Side profile of a person wearing over-ear headphones, listening with eyes closed" width="1000" height="705">
+    </div>
+  </div>
+
+  <div class="card tool-card" style="margin-top:44px">
+    <div class="tool-grid">
+      <div class="tool-col">
+        <h2 style="margin-bottom:6px">Start the screening</h2>
+        <p class="small">You will need headphones and a quiet room. Wired or Bluetooth both work; over-ear headphones give the steadiest results.</p>
+        <div class="mode-row" role="group" aria-label="Choose test mode">
+          <button class="mode-btn selected" id="homeModeQuick"><b>Quick screening · ~3 minutes</b><span>6 tones per ear, 250 Hz – 8 kHz. The fastest way to get an overall picture.</span></button>
+          <button class="mode-btn" id="homeModeFull"><b>Full threshold test · ~8–10 minutes</b><span>12 tones per ear, 125 Hz – 20 kHz including the high-frequency extension, and a more detailed audiogram.</span></button>
+        </div>
+        <button class="btn btn-primary btn-big btn-block" id="homeStart">Begin — set up &amp; calibrate →</button>
+        <div class="disclaimer" style="margin-top:22px">
+          <span class="ic" aria-hidden="true">!</span>
+          <div><strong>Screening only — not a diagnosis.</strong> This test gives an indication only and cannot replace a professional hearing evaluation. Results vary with your headphones, volume and room noise. If you have concerns about your hearing, please see a hearing care professional or your doctor. <a href="#" data-nav="disclaimer">Read the full medical disclaimer</a>.</div>
+        </div>
+      </div>
+      <div class="tool-col">
+        <div class="eyebrow">Your result</div>
+        <h3 style="margin-bottom:6px">An audiogram for both ears</h3>
+        <p class="small">Your softest audible level at each pitch, plotted ear by ear, with a plain-English summary and a report you can download and take to a professional.</p>
+        <h3 style="margin:22px 0 6px">How old are your ears?</h3>
+        <p class="small" style="margin-bottom:4px">High tones fade first as we age. We play tones from 20 kHz downwards and find the highest one you can hear — then estimate your “hearing age” and give you a card to share.</p>
+        <div style="display:flex;align-items:baseline;gap:12px;margin:10px 0 14px">
+          <span style="font-size:4.5rem;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--brand)">20<span style="font-size:2rem">kHz</span></span>
+          <span class="small">where the<br>hearing-age<br>sweep starts</span>
+        </div>
+        <button class="btn btn-ghost" data-nav="age">Take the hearing age test →</button>
+        <h3 style="margin:26px 0 6px">What to do next</h3>
+        <p class="small">A screening result is a starting point, not an answer. Learn how to read your audiogram, when an in-person professional test makes sense, and how over-the-counter hearing aids work in the US.</p>
+        <button class="btn btn-ghost" data-nav="audiogram">How to read an audiogram →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="section">
+      <h2>What the tool gives you</h2>
+      <p class="sec-lede">One short test, both ears, and a result you can actually use — here is everything that comes out of it.</p>
+      <div class="feat-list">
+        <div class="feat"><span class="fdot" aria-hidden="true"></span><div><h3>Separate screening for each ear</h3><p>Left and right are tested one at a time with pure tones, so a weaker ear can’t hide behind a stronger one.</p></div></div>
+        <div class="feat"><span class="fdot" aria-hidden="true"></span><div><h3>Two ways to test</h3><p>A quick screening of 6 frequencies per ear in about 3 minutes, or a full threshold test of 12 frequencies per ear, from 125 Hz to 20 kHz.</p></div></div>
+        <div class="feat"><span class="fdot" aria-hidden="true"></span><div><h3>Volume calibration first</h3><p>A 1 kHz reference tone sets the level before you start, and a channel check confirms left and right are playing in the correct ears.</p></div></div>
+        <div class="feat"><span class="fdot" aria-hidden="true"></span><div><h3>Your own audiogram</h3><p>Thresholds are plotted for each ear in the standard chart format, with the typical screening range marked, plus a plain-English summary.</p></div></div>
+        <div class="feat"><span class="fdot" aria-hidden="true"></span><div><h3>A downloadable report</h3><p>Save the full result as a text report and bring it along — professionals find screening audiograms a useful starting point.</p></div></div>
+        <div class="feat"><span class="fdot" aria-hidden="true"></span><div><h3>A hearing-age estimate</h3><p>The highest tone you can hear, mapped to the age band it is typical for, on a card you can download and share.</p></div></div>
+      </div>
+      <div class="kv">
+        <div class="k"><b>125 Hz – 20 kHz</b><span class="small">Frequency range in the full test</span></div>
+        <div class="k"><b>100% free</b><span class="small">No account, no paywall, no trial</span></div>
+        <div class="k"><b>Private by design</b><span class="small">Runs locally — no audio or results leave your device</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>How the test works</h2>
+      <p class="sec-lede">Three steps, start to finish.</p>
+      <div class="how-list">
+        <div class="how-item"><span class="hn">1</span><div><h3>Calibrate</h3><p>Set a comfortable reference volume with a 1 kHz tone and check that left and right channels play in the correct ears.</p></div></div>
+        <div class="how-item"><span class="hn">2</span><div><h3>Listen &amp; tap</h3><p>Soft pure tones play one ear at a time, from low bass to high treble. Tap “I hear it” or “I don’t hear it” — the test finds the softest level you can detect at each pitch.</p></div></div>
+        <div class="how-item"><span class="hn">3</span><div><h3>See your audiogram</h3><p>Your thresholds are plotted for each ear, with a plain-English summary, a downloadable report, and clear next steps.</p></div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>The frequencies we test — and the sounds that live there</h2>
+      <p class="sec-lede">Each test tone sits in a part of everyday hearing. This is why the high frequencies matter so much for speech: the consonants that make words clear live at the top of the range.</p>
+      <table>
+        <tr><th>Frequency</th><th>Everyday sounds around this pitch</th></tr>
+        <tr><td><strong>125 Hz</strong></td><td>The fundamental of a deep voice; the low rumble of thunder and traffic</td></tr>
+        <tr><td><strong>250 Hz</strong></td><td>The low body of vowel sounds; a refrigerator hum sits just below this</td></tr>
+        <tr><td><strong>500 Hz</strong></td><td>Most vowel sounds in speech — the “volume” of a voice</td></tr>
+        <tr><td><strong>1,000 Hz</strong></td><td>The reference tone used for calibration; central to everyday speech</td></tr>
+        <tr><td><strong>2,000 Hz</strong></td><td>Consonants such as “k”, “g” and “t” — where speech starts to sharpen</td></tr>
+        <tr><td><strong>4,000 Hz</strong></td><td>The “s” and “sh” sounds; birdsong; the ear is most sensitive in this region</td></tr>
+        <tr><td><strong>8,000 Hz</strong></td><td>“f” and “th” sounds; cymbals and the top of birdsong</td></tr>
+        <tr><td><strong>12–20 kHz</strong></td><td>Above most speech — the first range to fade with age, which is why the hearing-age check sweeps down from 20 kHz</td></tr>
+      </table>
+      <p class="source-note">Everyday-sound examples follow the familiar-sounds audiogram convention used in audiology education (speech-sound placement after Northern &amp; Downs). Examples are approximate — real sounds span a range of frequencies. Checked November 2026.</p>
+    </div>
+
+    <div class="section">
+      <h2>Accuracy and limits</h2>
+      <p class="sec-lede">We would rather be straight about what a browser test can do than oversell it.</p>
+      <p><strong>This is a screening, not a diagnosis.</strong> It indicates whether your hearing falls within a typical range and whether an in-person test is worth booking. It cannot diagnose hearing loss or any other condition, identify a cause, or rule problems out — a normal result is not a clean bill of health.</p>
+      <p><strong>Your headphones and room are part of the measurement.</strong> Clinics use calibrated audiometers in sound-treated booths; this test cannot know your exact playback level, and headphone response and fit vary by model. Background noise masks soft tones, especially low ones. Treat the numbers as an indication, and compare like-for-like: same headphones, same device, similar quiet room.</p>
+      <p><strong>Very high tones depend on your hardware.</strong> Many earbuds and speakers roll off above 14–16 kHz no matter how good your hearing is, so a “no response” at the top of the range may say more about your headphones than your ears.</p>
+      <p><strong>Some symptoms should skip the test entirely.</strong> Sudden hearing change, difficulty in one ear only, persistent one-sided ringing, ear pain, drainage or dizziness — see a medical professional promptly rather than testing online. The full reasoning is on the <a href="#" data-nav="methodology">methodology page</a>.</p>
+    </div>
+
+    <div class="section faq">
+      <h2>Common questions</h2>
+      <details><summary>Is this the same as a hearing test at a clinic?</summary><p class="small">No. A professional evaluation uses calibrated equipment in a sound-treated room and can diagnose the type and cause of any hearing difficulty. This is a screening: it indicates whether your hearing falls within a typical range and whether an in-person test is worth booking. It never gives a diagnosis.</p></details>
+      <details><summary>Why do my results change between headphones?</summary><p class="small">Because headphone frequency response and fit differ, and this test cannot know your exact playback level. Treat results as an indication and compare like-for-like: same headphones, same device, similar quiet room.</p></details>
+      <details><summary>Can children take this test?</summary><p class="small">The test is designed for adults. If you are concerned about a child’s hearing, please arrange a professional paediatric hearing assessment rather than relying on an online screening.</p></details>
+      <details><summary>What if one ear scores very differently from the other?</summary><p class="small">A clear difference between ears is one of the things professionals take seriously. Our results page flags it and recommends an in-person evaluation — please don’t ignore a one-sided change, sudden change, ringing in one ear, dizziness or ear pain; seek medical care promptly for those.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ONLINE TEST ============ -->
+<section class="view" id="view-test">
+  <div class="page-hero">
+    <div class="eyebrow">Online hearing test</div>
+    <h1>Pure-tone hearing screening</h1>
+    <p class="lede">Each ear is tested separately with pure tones. The test quietly steps the volume down until a tone disappears, then confirms the softest level you can hear at each frequency.</p>
+  </div>
+  <div class="disclaimer" style="margin:18px 0 24px">
+    <span class="ic" aria-hidden="true">!</span>
+    <div><strong>Screening only — not a diagnosis.</strong> Results are indicative only and depend on your headphones, device volume and background noise. Only a professional hearing evaluation can diagnose hearing conditions. <a href="#" data-nav="disclaimer">Full medical disclaimer</a>.</div>
+  </div>
+
+  <div class="steps" id="testSteps">
+    <span class="step-pill on" data-sp="1"><span class="n">1</span> Setup &amp; calibration</span>
+    <span class="step-pill" data-sp="2"><span class="n">2</span> Listening test</span>
+    <span class="step-pill" data-sp="3"><span class="n">3</span> Your results</span>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="card pad" id="testStep1">
+    <h2>Step 1 · Headphones &amp; volume calibration</h2>
+    <div class="grid2">
+      <div>
+        <label class="flabel" for="calSlider">1. Set your device volume to about 50%, then adjust this tone to “clearly audible but comfortable”</label>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-ghost" id="calPlay">▶ Play 1 kHz tone</button>
+          <span class="small" id="calStatus">Not played yet</span>
+        </div>
+        <input type="range" id="calSlider" min="5" max="100" value="45" aria-label="Calibration volume">
+        <p class="small">This level becomes the reference for the whole test. Don’t change your device volume after this step, or the results will shift.</p>
+        <label class="flabel" style="margin-top:16px">Choose your test</label>
+        <div class="mode-row" style="margin:8px 0">
+          <button class="mode-btn selected" id="testModeQuick"><b>Quick · ~3 min</b><span>6 frequencies per ear</span></button>
+          <button class="mode-btn" id="testModeFull"><b>Full threshold · ~8–10 min</b><span>12 frequencies per ear incl. high-frequency extension to 20 kHz</span></button>
+        </div>
+      </div>
+      <div>
+        <label class="flabel">2. Check your channels</label>
+        <p class="small">Tap each button — the sound should come from the matching ear only. If left and right are swapped, turn your headphones around.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-ghost" id="chkLeft">◀ Left ear test</button>
+          <button class="btn btn-ghost" id="chkRight">Right ear test ▶</button>
+        </div>
+        <div class="notice"><strong>Before you start:</strong>
+          <ul class="plain small" style="margin:8px 0 0">
+            <li>Sit somewhere quiet and close noisy windows/apps.</li>
+            <li>Remove earwax blockages concerns aside — just make sure earbuds are seated well.</li>
+            <li>Stop if any tone feels uncomfortably loud; the test never needs to be loud.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-big" id="testStart" style="margin-top:10px">Start the test →</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="card pad" id="testStep2" style="display:none">
+    <div class="ear-tag" id="tEar">Right ear</div>
+    <div class="big-freq" id="tFreq">1,000 Hz</div>
+    <p class="small" style="text-align:center" id="tLevel">Listen… tap as soon as you hear the tone, even if it is very faint.</p>
+    <div class="pulse" id="tPulse" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8.5 7v10M13 4v16M17.5 8v8M21 10.5v3"/></svg></div>
+    <div class="progress" aria-hidden="true"><i id="tProg"></i></div>
+    <p class="small" style="text-align:center" id="tCount">Tone 1 of 12</p>
+    <div class="heard-row">
+      <button class="btn btn-heard" id="btnHeard">✓ I hear it</button>
+      <button class="btn btn-not" id="btnNot">✕ I don’t hear it</button>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+      <button class="btn btn-ghost" id="btnReplay">↻ Play it again</button>
+      <button class="btn btn-ghost" id="btnQuit">End test early</button>
+    </div>
+  </div>
+
+  <!-- STEP 3 RESULTS -->
+  <div id="testStep3" style="display:none">
+    <div class="card pad">
+      <h2>Your screening result</h2>
+      <p class="small" id="rMeta"></p>
+      <div class="audiogram-box"><div id="audiogram"></div>
+        <div class="legend"><span><b class="r">●—● Right ear</b> (circles)</span><span><b class="l">✕—✕ Left ear</b> (crosses)</span><span>Shaded band = typical screening range (0–25 dB)</span></div>
+      </div>
+      <div id="rSummary" style="margin-top:18px"></div>
+      <div class="disclaimer" style="margin-top:18px">
+        <span class="ic" aria-hidden="true">!</span>
+        <div><strong>Screening only — not a diagnosis.</strong> This result is an indication based on uncalibrated home equipment. It does not diagnose any condition and does not mean you do or do not have hearing loss. For a diagnosis, book a professional hearing evaluation. <a href="#" data-nav="disclaimer">Medical disclaimer</a> · <a href="#" data-nav="methodology">How this test works</a></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+        <button class="btn btn-primary" id="btnDownload">⬇ Download my report</button>
+        <button class="btn btn-ghost" id="btnShare">Share result summary</button>
+        <button class="btn btn-ghost" id="btnRetake">Retake test</button>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card pad">
+        <h3>Recommended next step: an in-person professional test</h3>
+        <p class="small">A hearing care professional can confirm your thresholds with calibrated equipment, check your ear canals and eardrums, and explain what — if anything — would help. It is the only way to get a diagnosis.</p>
+        <ul class="tick small">
+          <li>Search for a licensed audiologist or hearing clinic near you</li>
+          <li>Bring this report — professionals find screening audiograms useful</li>
+          <li>Seek prompt care for sudden change, one-sided ringing, pain or dizziness</li>
+        </ul>
+        <button class="btn btn-ghost" data-nav="audiogram">How to read your audiogram →</button>
+      </div>
+      <div class="card pad">
+        <h3>Curious about hearing aids?</h3>
+        <p class="small">If a professional confirms hearing difficulty, some adults with perceived mild-to-moderate difficulty can buy hearing aids over the counter in the US — no prescription needed. Our guides explain how OTC devices work, what they cost, and which features actually matter. We never recommend a specific device for you; that decision belongs with you and a professional.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-ghost" data-nav="guide">Hearing aid guide →</button>
+          <button class="btn btn-ghost" data-nav="reviews">OTC reviews overview →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HEARING AGE ============ -->
+<section class="view" id="view-age">
+  <div class="page-hero">
+    <div class="eyebrow">Hearing age test</div>
+    <h1>How old are your ears?</h1>
+    <p class="lede">The highest pitch you can hear drops steadily with age. We start at 20 kHz — a tone most adults can’t hear — and step down until you catch one. Headphones on, volume at the level you’d normally use.</p>
+  </div>
+  <div class="disclaimer" style="margin:18px 0 24px">
+    <span class="ic" aria-hidden="true">!</span>
+    <div><strong>For fun, and screening only — not a diagnosis.</strong> “Hearing age” is a rough estimate based on one high tone. It is not a medical measure, and a young “hearing age” does not rule out hearing problems at normal speech frequencies. Try the <a href="#" data-nav="test">full screening</a> for a fuller picture, and see a hearing professional for any diagnosis.</div>
+  </div>
+
+  <div class="card pad" id="ageStep1">
+    <h2>Before you start</h2>
+    <ul class="tick">
+      <li>Use headphones — phone and laptop speakers often can’t reproduce tones above 14 kHz at all</li>
+      <li>Find a quiet room; high tones are easy to mask</li>
+      <li>Answer honestly — we include a silent check tone, so guessing is detected</li>
+    </ul>
+    <button class="btn btn-primary btn-big" id="ageStart">Start — play the first tone →</button>
+  </div>
+
+  <div class="card pad" id="ageStep2" style="display:none;text-align:center">
+    <div class="ear-tag">Both ears · high-frequency sweep</div>
+    <div class="big-freq" id="aFreq">20,000 Hz</div>
+    <p class="small" id="aHint">A tone is playing now. Can you hear it?</p>
+    <div class="pulse" id="aPulse" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8.5 7v10M13 4v16M17.5 8v8M21 10.5v3"/></svg></div>
+    <div class="progress" aria-hidden="true"><i id="aProg"></i></div>
+    <div class="heard-row" style="max-width:560px;margin-left:auto;margin-right:auto">
+      <button class="btn btn-heard" id="aHeard">✓ Yes, I hear it</button>
+      <button class="btn btn-not" id="aNot">✕ No, silence</button>
+    </div>
+    <button class="btn btn-ghost" id="aReplay" style="margin-top:14px">↻ Play it again</button>
+  </div>
+
+  <div id="ageStep3" style="display:none">
+    <div class="share-card" id="ageCard">
+      <div style="font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;opacity:.85">My hearing age</div>
+      <div class="age-big" id="ageBig">~30</div>
+      <p id="ageLine" style="font-size:1.05rem;margin-bottom:6px">Highest tone heard: 16,000 Hz</p>
+      <p style="font-size:.9rem" id="ageNote">Estimated from a single high-frequency tone. Screening only — not a diagnosis.</p>
+      <p style="font-size:.85rem;opacity:.8;margin:0">Free hearing screening · Hearing Test</p>
+    </div>
+    <div class="card pad" style="margin-top:20px">
+      <h3>Share your result</h3>
+      <p class="small">Download the card as an image, or share the text version. Nothing about your result is stored or sent anywhere by this site — sharing only happens if you tap a button.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" id="ageDownload">⬇ Download result card (PNG)</button>
+        <button class="btn btn-ghost" id="ageShare">Share result</button>
+        <button class="btn btn-ghost" id="ageRetake">Retake</button>
+        <button class="btn btn-ghost" data-nav="test">Take the full screening →</button>
+      </div>
+      <div class="disclaimer" style="margin-top:18px">
+        <span class="ic" aria-hidden="true">!</span>
+        <div><strong>Screening only — not a diagnosis.</strong> Hearing age is an estimate from one tone on uncalibrated equipment. If everyday hearing worries you — whatever this card says — book a professional hearing evaluation.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUDIOGRAM GUIDE ============ -->
+<section class="view" id="view-audiogram">
+  <div class="page-hero">
+    <div class="eyebrow">Guide</div>
+    <h1>How to read an audiogram</h1>
+    <p class="lede">An audiogram is a map of the softest sounds you can hear at different pitches. Once you know what the axes mean, the chart takes ten seconds to read.</p>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <div class="card pad">
+      <h3>The two axes</h3>
+      <ul class="plain">
+        <li><strong>Across (pitch / frequency, Hz):</strong> low sounds on the left (125 Hz, like a deep hum) to high sounds on the right (8,000 Hz and beyond, like birdsong or the “s” in speech).</li>
+        <li><strong>Down (loudness / dB HL):</strong> quiet at the top, loud at the bottom. Unusually for a graph, <em>lower on the page means you needed a louder sound</em>.</li>
+      </ul>
+      <h3>The two ears</h3>
+      <p class="small">By convention, <strong style="color:var(--red)">right-ear thresholds are drawn as red circles</strong> and <strong style="color:var(--blue)">left-ear thresholds as blue crosses</strong>. Our screening chart follows the same convention.</p>
+    </div>
+    <div class="card pad">
+      <h3>The typical range</h3>
+      <p class="small">Thresholds between <strong>0 and 25 dB HL</strong> are generally considered within the typical adult screening range — you can hear soft speech-level sounds at that pitch. Points plotted lower mean the tone had to be louder before you heard it:</p>
+      <table>
+        <tr><th>Threshold</th><th>What it can feel like day to day</th></tr>
+        <tr><td>0–25 dB</td><td>Within typical screening range</td></tr>
+        <tr><td>26–40 dB</td><td>Soft speech and whispers may be easy to miss</td></tr>
+        <tr><td>41–70 dB</td><td>Normal conversation may be hard to follow, especially in noise</td></tr>
+        <tr><td>71 dB +</td><td>Even loud speech may be unclear without help</td></tr>
+      </table>
+      <p class="small">These bands describe screening results in general terms. They are <strong>not a diagnosis of your hearing</strong> — only a professional evaluation can do that.</p>
+    </div>
+  </div>
+  <div class="card pad" style="margin-top:20px">
+    <h3>Patterns professionals look for</h3>
+    <div class="grid3">
+      <div><h3 style="font-size:1.02rem">Sloping down to the right</h3><p class="small">High pitches need more volume than low ones. This is the most common age-related pattern, and it’s why speech can sound muffled — consonants like “s”, “f” and “th” live in the high frequencies.</p></div>
+      <div><h3 style="font-size:1.02rem">Flat</h3><p class="small">Similar thresholds at every pitch. Everyday sounds of all kinds are reduced more evenly.</p></div>
+      <div><h3 style="font-size:1.02rem">One ear much lower</h3><p class="small">A big gap between ears deserves a prompt professional check, whatever the overall shape. Localising sound and hearing in noise both rely on two balanced ears.</p></div>
+    </div>
+    <div class="notice"><strong>About this site’s chart:</strong> home equipment isn’t calibrated, so treat the exact dB numbers as approximate. The <em>shape</em> of your chart — and how it compares between ears — is the most useful part to discuss with a professional.</div>
+    <button class="btn btn-primary" data-nav="test">Get my audiogram →</button>
+  </div>
+</section>
+
+<!-- ============ HEARING AID GUIDE ============ -->
+<section class="view" id="view-guide">
+  <div class="page-hero">
+    <div class="eyebrow">Guide</div>
+    <h1>Hearing aid guide: OTC vs prescription</h1>
+    <p class="lede">Since 2022, adults in the US with perceived mild-to-moderate hearing difficulty can buy hearing aids over the counter — online or in stores — without a prescription or a clinic fitting. Here is how the two routes differ, in plain language.</p>
+  </div>
+  <div class="disclaimer" style="margin:18px 0 24px"><span class="ic" aria-hidden="true">!</span><div>This guide is general information, not medical advice, and this site does not recommend any device for you personally. If you have sudden hearing change, one-sided symptoms, pain, drainage or dizziness, see a medical professional promptly rather than buying a device.</div></div>
+  <div class="grid2">
+    <div class="card pad">
+      <span class="tag">Over the counter</span>
+      <h3>OTC hearing aids</h3>
+      <ul class="tick">
+        <li>For adults (18+) with <em>perceived</em> mild-to-moderate difficulty</li>
+        <li>Bought directly — typically a few hundred to around $1,000+ per pair, well below prescription prices</li>
+        <li>You fit them yourself, usually with a smartphone app and an in-app hearing check</li>
+        <li>Good first step if cost or clinic access is the barrier</li>
+        <li>Quality varies a lot — return policy and support matter as much as specs</li>
+      </ul>
+    </div>
+    <div class="card pad">
+      <span class="tag">Prescription</span>
+      <h3>Prescription hearing aids</h3>
+      <ul class="tick">
+        <li>Fitted by an audiologist or licensed dispenser after a full evaluation</li>
+        <li>Required route for children, and for more severe or complex hearing difficulty</li>
+        <li>Typically $1,000–$5,000+ per pair, often bundled with follow-up care and adjustments</li>
+        <li>Programming is matched to your measured audiogram, ear by ear</li>
+        <li>Ongoing professional support is part of what you pay for</li>
+      </ul>
+      <p class="small">This site never recommends prescription devices — that is a clinical decision. We explain the category so you can have an informed conversation with a professional.</p>
+    </div>
+  </div>
+  <div class="card pad" style="margin-top:20px">
+    <h3>What to compare before buying OTC</h3>
+    <table>
+      <tr><th>Factor</th><th>What to look for</th></tr>
+      <tr><td>Return window</td><td>At least 45–60 days. Your ears need weeks to adjust; a 14-day window is not enough to judge.</td></tr>
+      <tr><td>Self-fitting app</td><td>An in-app hearing check that personalises amplification beats fixed “volume-up” amplifiers (PSAPs), which are not hearing aids.</td></tr>
+      <tr><td>Battery</td><td>Rechargeable suits most people; disposable zinc-air cells are cheaper upfront but fiddly.</td></tr>
+      <tr><td>Support</td><td>Real human support by phone, ideally with licensed hearing specialists — setup questions are normal.</td></tr>
+      <tr><td>Warranty</td><td>1–3 years, including loss/damage terms. Check what “warranty” actually covers.</td></tr>
+      <tr><td>Style</td><td>Receiver-in-canal (behind ear, discreet) vs in-ear buds. Comfort decides whether you’ll actually wear them.</td></tr>
+    </table>
+    <button class="btn btn-primary" data-nav="reviews">See the OTC reviews overview →</button>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="view" id="view-reviews">
+  <div class="page-hero">
+    <div class="eyebrow">Reviews overview</div>
+    <h1>OTC hearing aids: the main options compared</h1>
+    <p class="lede">Three brands anchor the US over-the-counter category. This overview explains how each positions itself so you can shortlist — check each maker’s own site for current models, prices and trial terms before buying, as these change often.</p>
+  </div>
+  <div class="grid3" style="margin-top:22px">
+    <div class="card pad">
+      <span class="tag">Best known</span><h3>Jabra Enhance</h3>
+      <p class="small">From the GN group, a long-established hearing-aid manufacturer. Sold direct online with an app-based setup, remote specialist support and a long trial period historically (around 100 days). Positioned at the premium end of OTC, with rechargeable receiver-in-canal models.</p>
+      <ul class="plain small"><li><strong>Strength:</strong> audiology backing + remote care included</li><li><strong>Consider:</strong> priced above budget OTC rivals</li></ul>
+    </div>
+    <div class="card pad">
+      <span class="tag">Retail availability</span><h3>Lexie Hearing</h3>
+      <p class="small">Built with Bose sound technology in its best-known models and sold widely in US retail stores as well as online. App self-fitting, subscription-style and one-off purchase options have both been offered. Strong choice if you want to buy in person.</p>
+      <ul class="plain small"><li><strong>Strength:</strong> in-store availability + Bose audio heritage</li><li><strong>Consider:</strong> model range can be confusing — compare carefully</li></ul>
+    </div>
+    <div class="card pad">
+      <span class="tag">Value + telecare</span><h3>Audicus</h3>
+      <p class="small">A direct-to-consumer pioneer offering lower-priced devices with remote adjustments by its care team, plus membership options that bundle servicing and upgrades. Aimed at buyers who want professional hand-holding without clinic prices.</p>
+      <ul class="plain small"><li><strong>Strength:</strong> price + included remote support</li><li><strong>Consider:</strong> membership maths only pays off if you use the services</li></ul>
+    </div>
+  </div>
+  <div class="card pad" style="margin-top:20px">
+    <h3>How to choose, honestly</h3>
+    <p class="small">No reviewer can tell you which device will work in <em>your</em> ears — fit, your hearing pattern and your tolerance for app-based setup decide that. Shortlist two, use the trial windows properly (wear them daily for at least 3–4 weeks), and keep the one you forget you’re wearing. If neither helps, that itself is useful information to take to an audiologist.</p>
+    <div class="notice"><strong>Disclosure:</strong> if this site later earns affiliate commission on hearing-aid purchases, it will be disclosed here and on the pricing page. Commissions never change the order or content of these overviews, and this site never recommends a device as right for an individual reader.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-ghost" data-nav="guide">← Back to the hearing aid guide</button>
+      <button class="btn btn-primary" data-nav="test">Take the free screening first →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METHODOLOGY ============ -->
+<section class="view" id="view-methodology">
+  <div class="page-hero">
+    <div class="eyebrow">Methodology</div>
+    <h1>How this screening works — and its limits</h1>
+    <p class="lede">We would rather explain exactly what this test can and cannot do than oversell it. Everything below describes the test you can take on this site.</p>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <div class="card pad">
+      <h3>The method</h3>
+      <ul class="plain">
+        <li><strong>Pure tones, one ear at a time.</strong> Sine-wave tones are generated live with the Web Audio API and panned fully to the left or right channel.</li>
+        <li><strong>Frequencies.</strong> Quick mode: 250, 500, 1,000, 2,000, 4,000, 8,000 Hz. Full mode adds 125 Hz and the high-frequency extension: 6,000, 12,000, 16,000, 18,000 and 20,000 Hz — the full 125 Hz – 20 kHz range, tested in each ear and plotted on the audiogram.</li>
+        <li><strong>Threshold search.</strong> Each tone starts at a clearly audible level and steps down in volume while you report hearing it, then steps back up to confirm the softest audible level. That level is recorded as your screening threshold for that frequency, expressed on a dB HL-style scale relative to the calibration tone.</li>
+        <li><strong>Calibration.</strong> A 1 kHz reference tone that you set to “clearly audible but comfortable” anchors the scale. All other levels are relative to it.</li>
+        <li><strong>Hearing age.</strong> A descending sweep from 20 kHz finds your highest audible tone, mapped to the age band typically associated with that limit in published population data. A silent catch trial is included; reporting a tone during silence flags the run as unreliable.</li>
+      </ul>
+    </div>
+    <div class="card pad">
+      <h3>The limits — please read</h3>
+      <ul class="plain">
+        <li><strong>Your equipment is not calibrated.</strong> Clinics use calibrated audiometers in sound-treated booths. Headphone sensitivity varies by model and fit, so absolute dB values here are approximations.</li>
+        <li><strong>Environment matters.</strong> Background noise masks soft tones, especially low frequencies, and can make results look worse than they are.</li>
+        <li><strong>Very high tones depend on hardware.</strong> Many earbuds and speakers roll off above 14–16 kHz regardless of your hearing, and some devices cannot reproduce the 18–20 kHz extension tones at all — a “no response” at those frequencies may say more about your headphones than your ears.</li>
+        <li><strong>A screening is not a diagnosis.</strong> This test cannot identify causes, cannot assess speech understanding, and cannot detect most ear conditions. Normal results do not guarantee healthy hearing; raised thresholds do not diagnose hearing loss.</li>
+        <li><strong>When to skip the test and seek care:</strong> sudden hearing change, hearing difficulty in one ear only, persistent one-sided ringing, ear pain, drainage, or dizziness — see a medical professional promptly.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card pad" style="margin-top:20px">
+    <h3>Privacy of the method</h3>
+    <p class="small" style="margin-bottom:0">Tones are synthesised on your device; no microphone is used and no audio is recorded. Your answers and results stay in your browser tab and disappear when you close it, unless you choose to download or share them yourself. See the <a href="#" data-nav="privacy">privacy policy</a>.</p>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="view" id="view-pricing">
+  <div class="hero">
+    <div class="wrap" style="padding-top:56px;padding-bottom:56px">
+      <div class="hero-eyebrow">Pricing</div>
+      <h1 style="color:#fff;max-width:22ch">Free. Completely, permanently free.</h1>
+      <p class="lede" style="margin-bottom:0">Every test on this site — the quick screening, the full threshold test, the hearing age check, the audiogram and the downloadable report — is free, with no account and no trial that expires.</p>
+    </div>
+  </div>
+  <div class="col" style="margin-top:44px">
+    <div class="card pad" style="border:2px solid var(--brand)">
+      <span class="tag">The only plan</span>
+      <h2 style="margin-bottom:2px">Free</h2>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px"><span style="font-size:3.4rem;font-weight:800;letter-spacing:-.03em;line-height:1">$0</span><span class="small">forever · no sign-up</span></div>
+      <p class="small">The whole screening — every frequency, both ears, the full report — because a hearing check you take a few times a year should not sit behind a paywall.</p>
+      <ul class="tick">
+        <li>Quick 3-minute screening, unlimited retakes</li>
+        <li>Full threshold test with high-frequency extension</li>
+        <li>Audiogram chart + plain-English summary</li>
+        <li>Downloadable report and hearing-age share card</li>
+        <li>All guides: audiogram, hearing aids, methodology</li>
+      </ul>
+      <button class="btn btn-primary btn-big btn-block" data-nav="test">Start the free screening →</button>
+    </div>
+
+    <div class="section" style="margin-top:64px">
+      <h2>A note on what you pay for</h2>
+      <p>Nothing — and that is a deliberate design, not a launch offer. There is no subscription because a hearing test is something you take occasionally, not software you live in — charging monthly for it wouldn’t make sense, so we don’t. The free tests are the complete tests, and they stay free.</p>
+      <p>So how does this site make money? Honestly and simply — the same way most free health-information tools do:</p>
+      <ul class="plain">
+        <li><strong>Hearing-care referrals:</strong> results pages point you toward professional in-person testing, because that is genuinely the right next step after a screening. If referral partnerships are added, they will be disclosed here.</li>
+        <li><strong>Affiliate commissions:</strong> if you buy an over-the-counter hearing aid through a link in our guides, the maker may pay this site a commission at no extra cost to you. It never affects what we write.</li>
+        <li><strong>Advertising:</strong> guides and articles may carry display ads. Ads never cover or interrupt the test itself.</li>
+      </ul>
+    </div>
+
+    <div class="section faq" style="margin-top:64px">
+      <h2>Pricing questions</h2>
+      <details><summary>Is the full test really free, or is the free version limited?</summary><p class="small">Really free, and not limited. The quick screening, the full threshold test to 20 kHz, the audiogram, the downloadable report and the hearing-age check are all included for everyone, with unlimited retakes.</p></details>
+      <details><summary>Will a paid tier appear later?</summary><p class="small">There are no plans for one. A hearing test is something you take occasionally, not software you live in — charging monthly for it wouldn’t make sense, so we don’t.</p></details>
+      <details><summary>If I buy a hearing aid through a guide link, do I pay more?</summary><p class="small">No. If the maker pays this site an affiliate commission, it comes out of their margin, at no extra cost to you — and it never affects what we write or the order we present options in.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DISCLAIMER ============ -->
+<section class="view" id="view-disclaimer">
+  <div class="page-hero">
+    <div class="eyebrow">Legal</div>
+    <h1>Medical disclaimer</h1>
+  </div>
+  <div class="card pad" style="margin-top:20px">
+    <p><strong>This website provides a hearing screening tool for general information only. It is not a medical service, and nothing on this site is medical advice or a diagnosis.</strong></p>
+    <ul class="plain">
+      <li>The tests on this site are <strong>screenings</strong>. A screening gives an indication of whether further evaluation may be worthwhile. It cannot diagnose hearing loss or any other condition, and it cannot rule conditions out.</li>
+      <li>Results depend on uncalibrated consumer equipment, headphone fit, device volume and background noise, and may differ substantially from a professional evaluation.</li>
+      <li>Terms such as “hearing age” describe rough population-level estimates for illustration. They are not clinical measures of your ears.</li>
+      <li>This site does not recommend prescription hearing aids or any treatment. Decisions about hearing aids — over-the-counter or prescription — should be made with full information and, where appropriate, a hearing care professional.</li>
+      <li>Seek prompt medical care for: sudden hearing change in one or both ears; hearing difficulty affecting one ear only; persistent ringing in one ear; ear pain, drainage or blockage that does not clear; dizziness or vertigo alongside hearing change.</li>
+      <li>If you think you may have a medical emergency, call your local emergency number. Do not rely on this website.</li>
+    </ul>
+    <p class="small" style="margin-bottom:0">By using the tests you acknowledge this disclaimer. Last updated: November 2026.</p>
+  </div>
+</section>
+
+<!-- ============ PRIVACY ============ -->
+<section class="view" id="view-privacy">
+  <div class="page-hero">
+    <div class="eyebrow">Legal</div>
+    <h1>Privacy policy</h1>
+  </div>
+  <div class="card pad" style="margin-top:20px">
+    <ul class="plain">
+      <li><strong>Your test stays on your device.</strong> Tones are generated in your browser. Your answers, thresholds and results are held only in the open tab’s memory and are never transmitted to or stored on a server by this site. Closing the tab deletes them.</li>
+      <li><strong>No microphone, no recording.</strong> The tests never request microphone access and never record audio.</li>
+      <li><strong>No accounts.</strong> We do not ask for your name, email or health information to run a test.</li>
+      <li><strong>Downloads and sharing are your choice.</strong> A report or result card is created only when you tap download or share, and goes only where you send it.</li>
+      <li><strong>Contact form.</strong> If you write to us, we receive the name, email and message you type, and use them only to reply.</li>
+      <li><strong>Advertising and affiliate links</strong>, where present, may set their own cookies under their own policies; affiliate partners learn that a purchase happened, not your test results.</li>
+    </ul>
+    <p class="small" style="margin-bottom:0">Last updated: November 2026. Questions: use the <a href="#" data-nav="contact">contact page</a>.</p>
+  </div>
+</section>
+
+<!-- ============ TERMS ============ -->
+<section class="view" id="view-terms">
+  <div class="page-hero">
+    <div class="eyebrow">Legal</div>
+    <h1>Terms of use</h1>
+  </div>
+  <div class="card pad" style="margin-top:20px">
+    <ul class="plain">
+      <li>The service is a free online hearing <strong>screening</strong> and information resource, provided “as is” without warranties of accuracy or fitness for any purpose. The <a href="#" data-nav="disclaimer">medical disclaimer</a> forms part of these terms.</li>
+      <li>You agree to use the tests only for personal, non-commercial screening, at safe listening levels. Stop any test that feels uncomfortably loud.</li>
+      <li>Content (guides, charts, text) is for personal use; please link rather than republish wholesale.</li>
+      <li>Brand names mentioned in guides (including Jabra Enhance, Lexie and Audicus) belong to their owners; mention is not endorsement, and this site is not affiliated with them.</li>
+      <li>We may update the tests, content and these terms; continued use means acceptance of the current version.</li>
+      <li>To the fullest extent permitted by law, liability for reliance on screening results is excluded — a screening is an indication only, never a diagnosis.</li>
+    </ul>
+    <p class="small" style="margin-bottom:0">Last updated: November 2026.</p>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="view" id="view-contact">
+  <div class="page-hero">
+    <div class="eyebrow">Contact</div>
+    <h1>Get in touch</h1>
+    <p class="lede">Questions about the test, a correction to a guide, or a partnership enquiry — send a message and we’ll reply by email. Please don’t send personal health details; we can’t interpret individual results.</p>
+  </div>
+  <div class="card pad" style="margin-top:22px;max-width:640px">
+    <form id="contactForm">
+      <label class="flabel" for="cName">Your name</label>
+      <input type="text" id="cName" required autocomplete="name">
+      <label class="flabel" for="cEmail" style="margin-top:14px">Your email</label>
+      <input type="email" id="cEmail" required autocomplete="email">
+      <label class="flabel" for="cMsg" style="margin-top:14px">Message</label>
+      <textarea id="cMsg" required></textarea>
+      <button class="btn btn-primary" type="submit" style="margin-top:16px">Open in my email app →</button>
+      <p class="small" style="margin-top:10px;margin-bottom:0">This opens your own email app with the message addressed to us — nothing is sent until you press send there.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Hearing Test</h4>
+        <p class="small">A free online hearing screening: pure tones, both ears, an audiogram and a hearing-age check — running entirely in your browser. Screening only, never a diagnosis.</p>
+      </div>
+      <div><h4>Tests</h4><ul>
+        <li><a data-nav="test">Online hearing test</a></li>
+        <li><a data-nav="age">Hearing age test</a></li>
+        <li><a data-nav="pricing">Pricing — free</a></li>
+      </ul></div>
+      <div><h4>Guides</h4><ul>
+        <li><a data-nav="audiogram">Reading an audiogram</a></li>
+        <li><a data-nav="guide">Hearing aid guide</a></li>
+        <li><a data-nav="reviews">OTC reviews</a></li>
+        <li><a data-nav="methodology">Methodology</a></li>
+      </ul></div>
+      <div><h4>Site</h4><ul>
+        <li><a data-nav="disclaimer">Medical disclaimer</a></li>
+        <li><a data-nav="privacy">Privacy</a></li>
+        <li><a data-nav="terms">Terms</a></li>
+        <li><a data-nav="contact">Contact</a></li>
+      </ul></div>
+    </div>
+    <p class="small" style="margin-top:26px;margin-bottom:0">© 2026 Hearing Test. This site provides screening and general information only and is not a substitute for professional hearing care.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- Router ---------- */
+var views=["home","test","age","audiogram","guide","reviews","methodology","pricing","disclaimer","privacy","terms","contact"];
+function show(id){
+  views.forEach(function(v){document.getElementById("view-"+v).classList.toggle("active",v===id);});
+  document.querySelectorAll("nav.main button").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-nav")===id);});
+  window.scrollTo({top:0,behavior:"instant" in window?"instant":"auto"});
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-nav]"); if(!t) return;
+  e.preventDefault(); show(t.getAttribute("data-nav"));
+});
+
+/* ---------- Toast ---------- */
+var toastEl=document.getElementById("toast"),toastTimer=null;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},3400);}
+
+/* ---------- Audio engine ---------- */
+var actx=null, calibGain=0.28, currentNodes=null;
+function ctx(){ if(!actx){ var AC=window.AudioContext||window.webkitAudioContext; actx=new AC(); } if(actx.state==="suspended") actx.resume(); return actx; }
+function stopTone(){ if(currentNodes){ try{currentNodes.osc.stop();}catch(e){} try{currentNodes.osc.disconnect();currentNodes.gain.disconnect();currentNodes.pan.disconnect();}catch(e){} currentNodes=null; } }
+function dbToGain(db){ var g=calibGain*Math.pow(10,(db-45)/20); return Math.min(0.95,Math.max(0.0004,g)); }
+function playTone(freq,db,ear,dur){
+  stopTone(); var c=ctx(), t=c.currentTime;
+  var osc=c.createOscillator(); osc.type="sine"; osc.frequency.value=freq;
+  var g=c.createGain(); var pan=c.createStereoPanner ? c.createStereoPanner() : null;
+  var level=dbToGain(db);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(level,t+0.08);
+  g.gain.setValueAtTime(level,t+Math.max(0.09,dur-0.12));
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  if(pan){ pan.pan.value = ear==="L"?-1 : ear==="R"?1 : 0; osc.connect(g); g.connect(pan); pan.connect(c.destination); }
+  else { osc.connect(g); g.connect(c.destination); }
+  osc.start(t); osc.stop(t+dur+0.05);
+  currentNodes={osc:osc,gain:g,panner:pan};
+  return dur*1000;
+}
+function fmtF(f){ return f>=1000 ? (f/1000).toLocaleString("en-US")+",000 Hz".slice(0,0) || f.toLocaleString("en-US")+" Hz" : f+" Hz"; }
+function fmtFreq(f){ return f.toLocaleString("en-US")+" Hz"; }
+
+/* ---------- Mode selection ---------- */
+var mode="quick";
+function setMode(m){
+  mode=m;
+  [["homeModeQuick","quick"],["homeModeFull","full"],["testModeQuick","quick"],["testModeFull","full"]].forEach(function(p){
+    var el=document.getElementById(p[0]); if(el) el.classList.toggle("selected",p[1]===m);
+  });
+}
+document.getElementById("homeModeQuick").onclick=function(){setMode("quick");};
+document.getElementById("homeModeFull").onclick=function(){setMode("full");};
+document.getElementById("testModeQuick").onclick=function(){setMode("quick");};
+document.getElementById("testModeFull").onclick=function(){setMode("full");};
+document.getElementById("homeStart").onclick=function(){ show("test"); setStep(1); window.scrollTo(0,0); };
+document.getElementById("heroStart").onclick=function(){ show("test"); setStep(1); window.scrollTo(0,0); };
+
+/* ---------- Calibration ---------- */
+var calSlider=document.getElementById("calSlider");
+calSlider.addEventListener("input",function(){ calibGain=calSlider.value/100*0.62; });
+calibGain=calSlider.value/100*0.62;
+document.getElementById("calPlay").onclick=function(){
+  playTone(1000,45,"both",1.6);
+  document.getElementById("calStatus").textContent="Playing at your calibration level — adjust the slider until it is clear and comfortable.";
+};
+document.getElementById("chkLeft").onclick=function(){ playTone(750,45,"L",1.2); toast("That tone should be in your LEFT ear only."); };
+document.getElementById("chkRight").onclick=function(){ playTone(750,45,"R",1.2); toast("That tone should be in your RIGHT ear only."); };
+
+/* ---------- Screening test engine ---------- */
+var QUICK_FREQS=[250,500,1000,2000,4000,8000];
+var FULL_FREQS=[125,250,500,1000,2000,4000,6000,8000,12000,16000,18000,20000];
+var seq=[], si=0, results={R:{},L:{}}, cur=null, awaiting=false, testDone=false;
+
+function setStep(n){
+  [1,2,3].forEach(function(i){ document.getElementById("testStep"+i).style.display = i===n?"block":"none"; });
+  document.querySelectorAll("#testSteps .step-pill").forEach(function(p){ p.classList.toggle("on", +p.getAttribute("data-sp")===n); });
+  if(n===1) stopTone();
+}
+function buildSeq(){
+  var freqs = mode==="quick"?QUICK_FREQS:FULL_FREQS;
+  seq=[]; results={R:{},L:{}};
+  ["R","L"].forEach(function(ear){ freqs.forEach(function(f){ seq.push({ear:ear,freq:f}); }); });
+  si=0; testDone=false;
+}
+/* staircase: levels tried per tone */
+function startItem(){
+  if(si>=seq.length){ finishTest(); return; }
+  var item=seq[si];
+  cur={ear:item.ear,freq:item.freq,level:50,phase:"descend",lastHeard:null,tries:0};
+  document.getElementById("tEar").textContent = item.ear==="R"?"Right ear":"Left ear";
+  document.getElementById("tFreq").textContent = fmtFreq(item.freq);
+  document.getElementById("tCount").textContent = "Tone "+(si+1)+" of "+seq.length+" · "+(mode==="quick"?"Quick screening":"Full threshold test");
+  document.getElementById("tProg").style.width = (si/seq.length*100)+"%";
+  document.getElementById("tLevel").textContent="Listen… tap as soon as you hear the tone, even if it is very faint.";
+  present();
+}
+function present(){
+  awaiting=true;
+  var pulse=document.getElementById("tPulse"); pulse.classList.add("playing");
+  playTone(cur.freq,cur.level,cur.ear,1.4);
+  setTimeout(function(){pulse.classList.remove("playing");},1450);
+}
+function answer(heard){
+  if(!awaiting||!cur) return; awaiting=false; stopTone();
+  cur.tries++;
+  if(cur.phase==="descend"){
+    if(heard){ cur.lastHeard=cur.level; cur.level-=10; if(cur.level<0){ record(0); return; } }
+    else { cur.phase="confirm"; cur.level = cur.lastHeard===null ? Math.min(85,cur.level+10) : cur.lastHeard; if(cur.lastHeard===null && cur.tries>3){ record(null); return; } }
+  } else { /* confirm phase: single verification at candidate threshold */
+    if(heard){ record(cur.level); return; }
+    else { cur.level+=5; if(cur.level>85){ record(null); return; } cur.phase="confirm2"; present(); return; }
+  }
+  if(cur.phase==="confirm"&&cur.lastHeard!==null){ present(); return; }
+  if(cur.phase==="confirm"&&cur.lastHeard===null){ present(); return; }
+  present();
+}
+function record(val){
+  results[cur.ear][cur.freq]=val;
+  si++; startItem();
+}
+document.getElementById("btnHeard").onclick=function(){answer(true);};
+document.getElementById("btnNot").onclick=function(){
+  if(cur&&cur.phase==="confirm2"){ record(cur.level-5>85?null:cur.level); return; }
+  answer(false);
+};
+document.getElementById("btnReplay").onclick=function(){ if(cur){awaiting=true; present();} };
+document.getElementById("btnQuit").onclick=function(){
+  stopTone();
+  if(si<4){ toast("A few more tones are needed before there is anything to show — test reset."); setStep(1); return; }
+  seq.length=si; finishTest();
+};
+document.getElementById("testStart").onclick=function(){ buildSeq(); setStep(2); startItem(); };
+
+function finishTest(){
+  stopTone(); testDone=true; setStep(3);
+  document.getElementById("tProg").style.width="100%";
+  document.getElementById("rMeta").textContent=(mode==="quick"?"Quick screening":"Full threshold test")+" · Completed "+new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})+" · Tested frequencies: "+(mode==="quick"?"250 Hz – 8 kHz":"125 Hz – 20 kHz");
+  drawAudiogram();
+  document.getElementById("rSummary").innerHTML=buildSummary();
+  document.getElementById("view-test").scrollIntoView();
+}
+function avgThreshold(ear){
+  var vals=Object.keys(results[ear]).map(function(k){return results[ear][k];}).filter(function(v){return v!==null&&v!==undefined;});
+  if(!vals.length) return null;
+  /* speech frequencies weighted: use 500/1000/2000/4000 when present */
+  var speech=[500,1000,2000,4000].map(function(f){return results[ear][f];}).filter(function(v){return v!==null&&v!==undefined;});
+  var use=speech.length>=2?speech:vals;
+  return Math.round(use.reduce(function(a,b){return a+b;},0)/use.length);
+}
+function band(avg){
+  if(avg===null) return "not measured";
+  if(avg<=25) return "within the typical screening range (0–25 dB)";
+  if(avg<=40) return "above the typical screening range — soft sounds needed more volume (26–40 dB)";
+  if(avg<=70) return "well above the typical screening range (41–70 dB)";
+  return "well above the typical screening range (over 70 dB)";
+}
+function buildSummary(){
+  var ra=avgThreshold("R"), la=avgThreshold("L");
+  var html="<h3>What your screening suggests</h3>";
+  html+="<p><strong>Right ear:</strong> average threshold across speech frequencies "+(ra===null?"could not be measured":("≈ "+ra+" dB — "+band(ra)))+".<br><strong>Left ear:</strong> "+(la===null?"could not be measured":("≈ "+la+" dB — "+band(la)))+".</p>";
+  var raised=(ra!==null&&ra>25)||(la!==null&&la>25);
+  var asym=ra!==null&&la!==null&&Math.abs(ra-la)>=15;
+  if(asym) html+="<p><strong>One ear differs clearly from the other</strong> in this screening (a gap of about "+Math.abs(ra-la)+" dB). Differences between ears are something professionals take seriously — please book an in-person hearing evaluation rather than re-testing online.</p>";
+  if(raised) html+="<p>Because one or both ears needed more volume than the typical screening range at speech frequencies, the sensible next step is a <strong>professional, in-person hearing evaluation</strong>, where calibrated equipment can measure your hearing properly and a professional can explain your options. This screening cannot say why thresholds were raised, and it does not diagnose any condition.</p>";
+  else html+="<p>Your thresholds at speech frequencies fell within the typical screening range on this equipment. That is reassuring, but it is not a clean bill of health: this screening cannot detect every hearing or ear condition, and if you notice changes — or people keep telling you the TV is loud — book a professional evaluation anyway.</p>";
+  html+="<p class='small'>Remember: home headphones are not calibrated, so treat these numbers as an indication to discuss with a professional, not as measurements.</p>";
+  return html;
+}
+
+/* ---------- Audiogram (SVG) ---------- */
+function drawAudiogram(){
+  var freqs=(mode==="quick"?QUICK_FREQS:FULL_FREQS);
+  var W=720,H=430,pl=64,pr=18,pt=26,pb=52, iw=W-pl-pr, ih=H-pt-pb;
+  var fmin=Math.log10(100), fmax=Math.log10(20000);
+  function X(f){ return pl + (Math.log10(f)-fmin)/(fmax-fmin)*iw; }
+  function Y(db){ return pt + (db+10)/100*ih; }
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Audiogram chart of screening thresholds" style="min-width:520px">';
+  s+='<rect x="'+pl+'" y="'+Y(0)+'" width="'+iw+'" height="'+(Y(25)-Y(0))+'" fill="var(--brand)" opacity="0.10"/>';
+  for(var db=-10;db<=90;db+=10){
+    s+='<line x1="'+pl+'" y1="'+Y(db)+'" x2="'+(W-pr)+'" y2="'+Y(db)+'" stroke="var(--line)" stroke-width="'+(db===0?1.6:1)+'"/>';
+    s+='<text x="'+(pl-10)+'" y="'+(Y(db)+4)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+db+'</text>';
+  }
+  s+='<text x="16" y="'+(pt+ih/2)+'" transform="rotate(-90 16 '+(pt+ih/2)+')" text-anchor="middle" font-size="12" fill="var(--muted)">Threshold (dB HL, approx.)</text>';
+  freqs.forEach(function(f){
+    s+='<line x1="'+X(f)+'" y1="'+pt+'" x2="'+X(f)+'" y2="'+(pt+ih)+'" stroke="var(--line)" stroke-dasharray="3 4"/>';
+    s+='<text x="'+X(f)+'" y="'+(pt+ih+22)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+(f>=1000?(f/1000)+"k":f)+'</text>';
+  });
+  s+='<text x="'+(pl+iw/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" fill="var(--muted)">Frequency (Hz)</text>';
+  function series(ear,color,shape){
+    var pts=freqs.filter(function(f){return results[ear][f]!==null&&results[ear][f]!==undefined;});
+    if(pts.length>1){
+      s+='<polyline fill="none" stroke="'+color+'" stroke-width="2.4" points="'+pts.map(function(f){return X(f)+","+Y(results[ear][f]);}).join(" ")+'"/>';
+    }
+    pts.forEach(function(f){
+      var x=X(f),y=Y(results[ear][f]);
+      if(shape==="o") s+='<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="var(--surface)" stroke="'+color+'" stroke-width="2.6"/>';
+      else s+='<path d="M'+(x-6)+' '+(y-6)+' L'+(x+6)+' '+(y+6)+' M'+(x+6)+' '+(y-6)+' L'+(x-6)+' '+(y+6)+'" stroke="'+color+'" stroke-width="2.6" stroke-linecap="round"/>';
+    });
+    var missed=freqs.filter(function(f){return results[ear][f]===null;});
+    missed.forEach(function(f){ s+='<text x="'+X(f)+'" y="'+(pt+ih-8)+'" text-anchor="middle" font-size="11" fill="var(--muted)">no response</text>'; });
+  }
+  series("R","var(--red)","o"); series("L","var(--blue)","x");
+  s+="</svg>";
+  document.getElementById("audiogram").innerHTML=s;
+}
+
+/* ---------- Report download & share ---------- */
+function reportText(){
+  var lines=["HEARING SCREENING REPORT — Hearing Test","Date: "+new Date().toLocaleString("en-US"),"Mode: "+(mode==="quick"?"Quick screening (250 Hz – 8 kHz)":"Full threshold test (125 Hz – 20 kHz)"),""];
+  ["R","L"].forEach(function(ear){
+    lines.push((ear==="R"?"RIGHT EAR":"LEFT EAR")+":");
+    Object.keys(results[ear]).sort(function(a,b){return a-b;}).forEach(function(f){
+      var v=results[ear][f];
+      lines.push("  "+fmtFreq(+f)+": "+(v===null?"no response at maximum level":"≈ "+v+" dB HL (approx.)"));
+    });
+    var a=avgThreshold(ear);
+    lines.push("  Speech-frequency average: "+(a===null?"n/a":"≈ "+a+" dB — "+band(a)));
+    lines.push("");
+  });
+  lines.push("IMPORTANT: This is a screening result from uncalibrated home equipment. It is NOT a diagnosis and does not establish whether you have hearing loss. Only a professional hearing evaluation can diagnose hearing conditions. If you have concerns, please see a hearing care professional.");
+  return lines.join("\n");
+}
+document.getElementById("btnDownload").onclick=function(){
+  var blob=new Blob([reportText()],{type:"text/plain"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="hearing-screening-report.txt"; a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  toast("Report downloaded. Consider bringing it to a professional hearing evaluation.");
+};
+function shareText(text){
+  if(navigator.share){ navigator.share({title:"My hearing screening",text:text}).catch(function(){}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(text).then(function(){toast("Copied — paste it anywhere to share.");}); }
+  else toast("Sharing isn't available in this browser.");
+}
+document.getElementById("btnShare").onclick=function(){
+  var ra=avgThreshold("R"),la=avgThreshold("L");
+  shareText("I took a free online hearing screening. Right ear ≈ "+ra+" dB, left ear ≈ "+la+" dB (screening only — not a diagnosis). Try it: search “Hearing Test” online screening.");
+};
+document.getElementById("btnRetake").onclick=function(){ setStep(1); };
+
+/* ---------- Hearing age test ---------- */
+var AGE_STEPS=[20000,19000,18000,17000,16000,15000,14000,13000,12000,11000,10000,9000,8000];
+var AGE_MAP=[[18000,"under 20"],[17000,"around 20–24"],[16000,"around 25–29"],[15000,"around 30–34"],[14000,"around 35–39"],[13000,"around 40–44"],[12000,"around 45–49"],[11000,"around 50–54"],[10000,"around 55–59"],[9000,"around 60+"]];
+var ageSeq=[], ai=0, ageResult=null, ageCheat=false;
+function ageShow(n){ [1,2,3].forEach(function(i){document.getElementById("ageStep"+i).style.display=i===n?"block":"none";}); }
+document.getElementById("ageStart").onclick=function(){
+  ageSeq=AGE_STEPS.slice(); ai=0; ageResult=null; ageCheat=false;
+  /* insert one silent catch trial at a random early position */
+  var pos=2+Math.floor(Math.random()*3);
+  ageSeq.splice(pos,0,0);
+  ageShow(2); agePresent();
+};
+function agePresent(){
+  var f=ageSeq[ai];
+  document.getElementById("aFreq").textContent = f===0 ? "Listening check" : fmtFreq(f);
+  document.getElementById("aHint").textContent = f===0 ? "A tone may or may not be playing. Answer honestly." : "A tone is playing now. Can you hear it?";
+  document.getElementById("aProg").style.width=(ai/ageSeq.length*100)+"%";
+  var pulse=document.getElementById("aPulse"); pulse.classList.add("playing");
+  if(f>0) playTone(f,55,"both",1.6); else stopTone();
+  setTimeout(function(){pulse.classList.remove("playing");},1650);
+}
+function ageAnswer(heard){
+  var f=ageSeq[ai]; stopTone();
+  if(f===0){ if(heard) ageCheat=true; ai++; if(ai>=ageSeq.length){ageFinish(8000);return;} agePresent(); return; }
+  if(heard){ ageFinish(f); return; }
+  ai++; if(ai>=ageSeq.length){ ageFinish(8000); return; } agePresent();
+}
+function ageFinish(f){
+  ageResult=f; ageShow(3);
+  var label="60+", disp="~60+";
+  for(var i=0;i<AGE_MAP.length;i++){ if(f>=AGE_MAP[i][0]){ label=AGE_MAP[i][1]; break; } }
+  disp = f>=18000?"under 20":("~"+label.replace("around ","").split("–")[0].replace("+","")+ (label.indexOf("–")>-1?"s":""));
+  document.getElementById("ageBig").textContent = f>=18000 ? "< 20" : "~"+label.replace("around ","");
+  document.getElementById("ageLine").textContent="Highest tone heard: "+fmtFreq(f)+" · Typical for people "+label+".";
+  document.getElementById("ageNote").textContent = ageCheat
+    ? "Note: you reported hearing a silent check tone, so treat this run as unreliable — retake it and answer only when you truly hear a tone. Screening only — not a diagnosis."
+    : "Estimated from a single high-frequency tone on your own equipment. Screening only — not a diagnosis.";
+  document.getElementById("aProg").style.width="100%";
+}
+document.getElementById("aHeard").onclick=function(){ageAnswer(true);};
+document.getElementById("aNot").onclick=function(){ageAnswer(false);};
+document.getElementById("aReplay").onclick=function(){agePresent();};
+document.getElementById("ageRetake").onclick=function(){ageShow(1);};
+document.getElementById("ageShare").onclick=function(){
+  shareText("My hearing age is "+document.getElementById("ageBig").textContent+" — highest tone I could hear: "+fmtFreq(ageResult||0)+". (Fun screening only, not a diagnosis.) Take the free hearing age test online.");
+};
+document.getElementById("ageDownload").onclick=function(){
+  var cv=document.createElement("canvas"); cv.width=1080; cv.height=1080; var g=cv.getContext("2d");
+  g.fillStyle="#0e7490"; g.fillRect(0,0,1080,1080);
+  g.fillStyle="rgba(255,255,255,.85)"; g.font="700 40px sans-serif"; g.textAlign="center";
+  g.fillText("M Y   H E A R I N G   A G E",540,300);
+  g.fillStyle="#ffffff"; g.font="800 190px Archivo, sans-serif";
+  g.fillText(document.getElementById("ageBig").textContent,540,540);
+  g.font="44px sans-serif"; g.fillStyle="rgba(255,255,255,.92)";
+  g.fillText("Highest tone heard: "+fmtFreq(ageResult||0),540,660);
+  g.font="34px sans-serif"; g.fillStyle="rgba(255,255,255,.75)";
+  g.fillText("Screening only — not a diagnosis.",540,880);
+  g.fillText("Free hearing screening · Hearing Test",540,940);
+  var a=document.createElement("a"); a.href=cv.toDataURL("image/png"); a.download="my-hearing-age.png"; a.click();
+  toast("Result card downloaded.");
+};
+
+/* ---------- Contact ---------- */
+document.getElementById("contactForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=document.getElementById("cName").value, msg=document.getElementById("cMsg").value;
+  var body=encodeURIComponent("From: "+name+"\n\n"+msg);
+  var a=document.createElement("a");
+  a.href="mailto:hello@hearingtest.example?subject="+encodeURIComponent("Hearing Test — website message")+"&body="+body;
+  document.body.appendChild(a); a.click(); a.remove();
+  toast("Opening your email app…");
+});
+})();
+</script>
+</body>
+</html>
