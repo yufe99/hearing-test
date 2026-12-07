@@ -1,0 +1,362 @@
+name: SEO quality and static deployment
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seo-quality:
+    name: SEO quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Run hearing SEO verification
+        run: python3 scripts/verify-hearing-seo.py
+
+  build-and-deploy:
+    name: Build and deploy static site
+    needs: seo-quality
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare static site
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+
+          for file in index.html robots.txt sitemap.xml; do
+            if [[ -f "$file" ]]; then
+              cp "$file" _site/
+            fi
+          done
+
+          for directory in hearing-chart-guide hearing-age-test hearing-aid-guide methodology assets; do
+            if [[ -d "$directory" ]]; then
+              cp -R "$directory" _site/
+            fi
+          done
+
+          test -f _site/index.html
+          test -f _site/hearing-chart-guide/index.html
+          test -f _site/hearing-age-test/index.html
+          test -f _site/hearing-aid-guide/index.html
+          test -f _site/methodology/index.html
+          test -f _site/sitemap.xml
+          test -f _site/assets/hearing-pages.css
+          printf 'hearingtest.biz\n' > _site/CNAME
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  verify-production:
+    name: Verify production pages
+    needs: build-and-deploy
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Verify live pages and write report
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p docs/shipsite/changes/hearing-content-seo
+          python3 - <<'PY'
+          from __future__ import annotations
+
+          import datetime as dt
+          import hashlib
+          import html
+          from html.parser import HTMLParser
+          import os
+          import re
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          SITE = "https://hearingtest.biz"
+          PATHS = [
+              "/",
+              "/hearing-chart-guide/",
+              "/hearing-age-test/",
+              "/hearing-aid-guide/",
+              "/methodology/",
+          ]
+          REPORT = "docs/shipsite/changes/hearing-content-seo/online-verification.md"
+
+          class HeadParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.in_title = False
+                  self.title_parts = []
+                  self.description = None
+                  self.canonical = None
+
+              def handle_starttag(self, tag, attrs):
+                  values = {key.lower(): value for key, value in attrs if value is not None}
+                  if tag.lower() == "title":
+                      self.in_title = True
+                  elif tag.lower() == "meta" and values.get("name", "").lower() == "description":
+                      self.description = values.get("content")
+                  elif tag.lower() == "link" and "canonical" in values.get("rel", "").lower().split():
+                      self.canonical = values.get("href")
+
+              def handle_endtag(self, tag):
+                  if tag.lower() == "title":
+                      self.in_title = False
+
+              def handle_data(self, data):
+                  if self.in_title:
+                      self.title_parts.append(data)
+
+          def fetch(url):
+              request = urllib.request.Request(
+                  url,
+                  headers={
+                      "User-Agent": "hearingtest-ci-production-verifier/1.0",
+                      "Accept-Encoding": "identity",
+                      "Cache-Control": "no-cache",
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      body = response.read()
+                      return response.status, response.geturl(), body
+              except urllib.error.HTTPError as error:
+                  return error.code, error.geturl(), error.read()
+
+          def parse_page(body):
+              text = body.decode("utf-8", errors="replace")
+              parser = HeadParser()
+              parser.feed(text)
+              return parser, text
+
+          def valid_lastmod(value):
+              if not value:
+                  return False
+              try:
+                  dt.datetime.strptime(value, "%Y-%m-%d")
+                  return True
+              except ValueError:
+                  try:
+                  dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+                  return True
+                except ValueError:
+                  return False
+
+          def one_attempt():
+              errors = []
+              rows = []
+              pages = {}
+
+              for path in PATHS:
+                  url = SITE + path
+                  status, final_url, body = fetch(url)
+                  parser, text = parse_page(body)
+                  expected_canonical = SITE + path
+                  digest = hashlib.sha256(body).hexdigest()
+                  pages[path] = {
+                      "status": status,
+                      "final_url": final_url,
+                      "body": body,
+                      "digest": digest,
+                      "title": " ".join("".join(parser.title_parts).split()),
+                      "description": (parser.description or "").strip(),
+                      "canonical": parser.canonical,
+                  }
+                  row = pages[path]
+                  rows.append(row)
+                  if status != 200:
+                      errors.append(f"{url} returned HTTP {status}, expected 200")
+                  if final_url.rstrip("/") != expected_canonical.rstrip("/"):
+                      errors.append(f"{url} redirected to {final_url}")
+                  if row["canonical"] != expected_canonical:
+                      errors.append(f"{url} canonical is {row['canonical']!r}, expected {expected_canonical!r}")
+                  if not row["title"]:
+                      errors.append(f"{url} has no title")
+                  if not row["description"]:
+                      errors.append(f"{url} has no meta description")
+
+              homepage_digest = pages["/"]["digest"]
+              for path in PATHS[1:]:
+                  if pages[path]["digest"] == homepage_digest:
+                      errors.append(f"{SITE + path} returned the same HTML as the homepage")
+
+              guide_paths = PATHS[1:]
+              titles = [pages[path]["title"] for path in guide_paths]
+              descriptions = [pages[path]["description"] for path in guide_paths]
+              if len(set(titles)) != len(titles):
+                  errors.append("The four guide pages do not have unique titles")
+              if len(set(descriptions)) != len(descriptions):
+                  errors.append("The four guide pages do not have unique meta descriptions")
+
+              sitemap_url = SITE + "/sitemap.xml"
+              sitemap_status, sitemap_final_url, sitemap_body = fetch(sitemap_url)
+              sitemap_rows = []
+              if sitemap_status != 200:
+                  errors.append(f"{sitemap_url} returned HTTP {sitemap_status}, expected 200")
+              try:
+                  root = ET.fromstring(sitemap_body)
+                  namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+                  for element in root.findall("sm:url", namespace):
+                      location = element.findtext("sm:loc", default="", namespaces=namespace).strip()
+                      lastmod = element.findtext("sm:lastmod", default="", namespaces=namespace).strip()
+                      sitemap_rows.append({"loc": location, "lastmod": lastmod})
+              except ET.ParseError as error:
+                  errors.append(f"{sitemap_url} is not valid XML: {error}")
+
+              sitemap_by_url = {row["loc"]: row for row in sitemap_rows}
+              for path in PATHS:
+                  absolute_url = SITE + path
+                  row = sitemap_by_url.get(absolute_url)
+                  if row is None:
+                      errors.append(f"{sitemap_url} does not contain {absolute_url}")
+                  elif not valid_lastmod(row["lastmod"]):
+                      errors.append(f"{absolute_url} has an invalid sitemap lastmod {row['lastmod']!r}")
+
+              return rows, sitemap_rows, errors
+
+          attempts = []
+          result = None
+          for attempt in range(1, 13):
+              result = one_attempt()
+              rows, sitemap_rows, errors = result
+              if not errors:
+                  break
+              attempts.append(f"attempt {attempt}: {'; '.join(errors)}")
+              if attempt < 12:
+                  time.sleep(10)
+
+          rows, sitemap_rows, errors = result
+          verification_date = dt.datetime.now(dt.timezone.utc).date().isoformat()
+          status = "PASS" if not errors else "FAIL"
+          sitemap_by_url = {row["loc"]: row for row in sitemap_rows}
+
+          lines = [
+              "# Online production verification",
+              "",
+              f"- Verification date (UTC): {verification_date}",
+              "- Production URL: https://hearingtest.biz",
+              "- Publication method: GitHub Pages deployment via `actions/deploy-pages@v4` after the SEO quality job succeeded.",
+              f"- Result: **{status}**",
+              "",
+              "## Page responses",
+              "",
+              "| Path | HTTP status | Title | Canonical | Independent of homepage |",
+              "| --- | ---: | --- | --- | --- |",
+          ]
+          for path, row in zip(PATHS, rows):
+              independent = "yes" if path == "/" or row["digest"] != rows[0]["digest"] else "no"
+              title = row["title"].replace("|", "\\|")
+              canonical = (row["canonical"] or "missing").replace("|", "\\|")
+              lines.append(f"| `{path}` | {row['status']} | {title} | {canonical} | {independent} |")
+
+          lines.extend([
+              "",
+              "## Meta descriptions",
+              "",
+              "| Path | Description |",
+              "| --- | --- |",
+          ])
+          for path, row in zip(PATHS, rows):
+              description = html.escape(row["description"] or "missing").replace("|", "\\|")
+              lines.append(f"| `{path}` | {description} |")
+
+          lines.extend([
+              "",
+              "## Sitemap verification",
+              "",
+              "| Absolute URL | Present | lastmod |",
+              "| --- | --- | --- |",
+          ])
+          for path in PATHS:
+              absolute_url = SITE + path
+              sitemap_row = sitemap_by_url.get(absolute_url)
+              lines.append(f"| {absolute_url} | {'yes' if sitemap_row else 'no'} | {sitemap_row['lastmod'] if sitemap_row else 'missing'} |")
+
+          if attempts:
+              lines.extend(["", "## Earlier retry attempts", ""])
+              lines.extend(f"- {attempt}" for attempt in attempts)
+
+          if errors:
+              lines.extend(["", "## Failures", ""])
+              lines.extend(f"- {error}" for error in errors)
+
+          lines.extend([
+              "",
+              "The verification requested the live responses directly with Python's HTTP client (equivalent to curl), allowed up to twelve attempts for DNS/custom-domain propagation after deployment, and wrote this report from the final response data.",
+              "",
+          ])
+          with open(REPORT, "w", encoding="utf-8") as report_file:
+              report_file.write("\n".join(lines))
+
+          print(f"Production verification: {status}")
+          for error in errors:
+              print(f"ERROR: {error}", file=sys.stderr)
+          if errors:
+              sys.exit(1)
+          PY
+
+      - name: Upload online verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: online-verification-report
+          path: docs/shipsite/changes/hearing-content-seo/online-verification.md
+          if-no-files-found: error
+
+      - name: Record verification report in repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/shipsite/changes/hearing-content-seo/online-verification.md
+          if git diff --cached --quiet; then
+            echo 'Verification report is already current.'
+          else
+            git commit -m 'docs: record production SEO verification'
+            git push origin HEAD:"${GITHUB_REF_NAME}"
+          fi
