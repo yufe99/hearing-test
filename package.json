@@ -1,0 +1,9 @@
+{
+  "name": "hearing-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free online hearing screening tool",
+  "scripts": {
+    "build": "node -e \"require('fs').accessSync('index.html')\""
+  }
+}
