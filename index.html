@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Free online hearing screening test. Pure-tone test for each ear, audiogram results and a hearing age check. Screening only — not a diagnosis." />
+<meta name="description" content="Take a free online hearing test in about 3 minutes. Pure-tone screening for each ear, an audiogram for both ears and a hearing-age check. Runs in your browser, " />
 <link rel="icon" href="data:," />
-<title>Hearing Test — Free Online Hearing Screening</title>
+<title>Online Hearing Test — Free Pure-Tone Screening in 3 Minutes</title>
 <link rel="canonical" href="https://hearingtest.biz/" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -809,6 +809,24 @@ textarea{min-height:120px}
 <script>
 (function(){
 "use strict";
+
+/* ---------- Analytics ---------- */
+function trackEvent(name,props){
+  if(typeof window.plausible==="function"){
+    window.plausible(name,{props:props});
+  }
+}
+var startEventSent=false,resultEventSent=false;
+function trackTestStart(){
+  if(startEventSent) return;
+  trackEvent("hearing_test_start",{
+    tool:"hearing_test",
+    stage:"start",
+    mode:mode
+  });
+  startEventSent=true;
+}
+
 /* ---------- Router ---------- */
 var views=["home","test","age","audiogram","guide","reviews","methodology","pricing","disclaimer","privacy","terms","contact"];
 function show(id){
@@ -860,8 +878,8 @@ document.getElementById("homeModeQuick").onclick=function(){setMode("quick");};
 document.getElementById("homeModeFull").onclick=function(){setMode("full");};
 document.getElementById("testModeQuick").onclick=function(){setMode("quick");};
 document.getElementById("testModeFull").onclick=function(){setMode("full");};
-document.getElementById("homeStart").onclick=function(){ show("test"); setStep(1); window.scrollTo(0,0); };
-document.getElementById("heroStart").onclick=function(){ show("test"); setStep(1); window.scrollTo(0,0); };
+document.getElementById("homeStart").onclick=function(){ trackTestStart(); show("test"); setStep(1); window.scrollTo(0,0); };
+document.getElementById("heroStart").onclick=function(){ trackTestStart(); show("test"); setStep(1); window.scrollTo(0,0); };
 
 /* ---------- Calibration ---------- */
 var calSlider=document.getElementById("calSlider");
@@ -877,7 +895,7 @@ document.getElementById("chkRight").onclick=function(){ playTone(750,45,"R",1.2)
 /* ---------- Screening test engine ---------- */
 var QUICK_FREQS=[250,500,1000,2000,4000,8000];
 var FULL_FREQS=[125,250,500,1000,2000,4000,6000,8000,12000,16000,18000,20000];
-var seq=[], si=0, results={R:{},L:{}}, cur=null, awaiting=false, testDone=false;
+var seq=[], si=0, results={R:{},L:{}}, cur=null, awaiting=false, testDone=false, testOutcome="completed";
 
 function setStep(n){
   [1,2,3].forEach(function(i){ document.getElementById("testStep"+i).style.display = i===n?"block":"none"; });
@@ -933,14 +951,25 @@ document.getElementById("btnNot").onclick=function(){
 };
 document.getElementById("btnReplay").onclick=function(){ if(cur){awaiting=true; present();} };
 document.getElementById("btnQuit").onclick=function(){
+  testOutcome="early_end";
   stopTone();
   if(si<4){ toast("A few more tones are needed before there is anything to show — test reset."); setStep(1); return; }
   seq.length=si; finishTest();
 };
-document.getElementById("testStart").onclick=function(){ buildSeq(); setStep(2); startItem(); };
+document.getElementById("testStart").onclick=function(){ trackTestStart(); resultEventSent=false; buildSeq(); setStep(2); startItem(); };
 
 function finishTest(){
   stopTone(); testDone=true; setStep(3);
+  if(!resultEventSent){
+    trackEvent("hearing_test_result",{
+      tool:"hearing_test",
+      stage:"result",
+      mode:mode,
+      result:"available",
+      result_status:testOutcome
+    });
+    resultEventSent=true;
+  }
   document.getElementById("tProg").style.width="100%";
   document.getElementById("rMeta").textContent=(mode==="quick"?"Quick screening":"Full threshold test")+" · Completed "+new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})+" · Tested frequencies: "+(mode==="quick"?"250 Hz – 8 kHz":"125 Hz – 20 kHz");
   drawAudiogram();
@@ -1043,7 +1072,7 @@ document.getElementById("btnShare").onclick=function(){
   var ra=avgThreshold("R"),la=avgThreshold("L");
   shareText("I took a free online hearing screening. Right ear ≈ "+ra+" dB, left ear ≈ "+la+" dB (screening only — not a diagnosis). Try it: search “Hearing Test” online screening.");
 };
-document.getElementById("btnRetake").onclick=function(){ setStep(1); };
+document.getElementById("btnRetake").onclick=function(){ startEventSent=false; resultEventSent=false; testOutcome="completed"; setStep(1); };
 
 /* ---------- Hearing age test ---------- */
 var AGE_STEPS=[20000,19000,18000,17000,16000,15000,14000,13000,12000,11000,10000,9000,8000];
