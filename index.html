@@ -924,6 +924,16 @@ document.addEventListener("click",function(e){
 var toastEl=document.getElementById("toast"),toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},3400);}
 
+/* ---------- Tool events (use / result) ----------
+   Fired through the existing Plausible integration (plausible.shipsolo.io).
+   Analytics must never block the tool: guarded by try/catch and existence checks. */
+var useFired=false, resultFired=false, finishReason="completed";
+function trackEvent(name, props){
+  try{
+    if(window.plausible){ window.plausible(name, {props: props || {}}); }
+  }catch(e){ /* event loss is acceptable; the tool keeps working */ }
+}
+
 /* ---------- Audio engine ---------- */
 var actx=null, calibGain=0.28, currentNodes=null;
 function ctx(){ if(!actx){ var AC=window.AudioContext||window.webkitAudioContext; actx=new AC(); } if(actx.state==="suspended") actx.resume(); return actx; }
@@ -988,6 +998,7 @@ function buildSeq(){
   seq=[]; results={R:{},L:{}};
   ["R","L"].forEach(function(ear){ freqs.forEach(function(f){ seq.push({ear:ear,freq:f}); }); });
   si=0; testDone=false;
+  useFired=false; resultFired=false; finishReason="completed";
 }
 /* staircase: levels tried per tone */
 function startItem(){
@@ -1034,12 +1045,23 @@ document.getElementById("btnReplay").onclick=function(){ if(cur){awaiting=true; 
 document.getElementById("btnQuit").onclick=function(){
   stopTone();
   if(si<4){ toast("A few more tones are needed before there is anything to show — test reset."); setStep(1); return; }
-  seq.length=si; finishTest();
+  seq.length=si; finishReason="ended_early"; finishTest();
 };
-document.getElementById("testStart").onclick=function(){ buildSeq(); setStep(2); startItem(); };
+document.getElementById("testStart").onclick=function(){
+  buildSeq(); setStep(2); startItem();
+  if(!useFired){ useFired=true; trackEvent("use",{mode:mode}); }
+};
 
 function finishTest(){
   stopTone(); testDone=true; setStep(3);
+  if(!resultFired){
+    resultFired=true;
+    var noResponse=0;
+    ["R","L"].forEach(function(ear){ Object.keys(results[ear]).forEach(function(f){ if(results[ear][f]===null) noResponse++; }); });
+    var props={mode:mode, reason:finishReason};
+    if(noResponse>0) props.no_response=noResponse;
+    trackEvent("result", props);
+  }
   document.getElementById("tProg").style.width="100%";
   document.getElementById("rMeta").textContent=(mode==="quick"?"Quick screening":"Full threshold test")+" · Completed "+new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})+" · Tested frequencies: "+(mode==="quick"?"250 Hz – 8 kHz":"125 Hz – 20 kHz");
   drawAudiogram();
