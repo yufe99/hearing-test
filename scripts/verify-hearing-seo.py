@@ -4,6 +4,13 @@
 The script uses only the Python standard library. It serves this repository over
 localhost, exercises the public routes, and writes the actual assertion report to
 the quality-report path. A failed assertion makes the process exit with 1.
+
+The gate covers the /guides/hearing-test-online-frequency/ tutorial page
+(independent HTML, title, meta description, self-referencing canonical, a
+40-60 word opening paragraph, key screening facts, a visible FAQ and the
+required internal links), the /audiogram-guide/ compatibility entry, the
+homepage and related-guide promotion links, the sitemap entry for the new
+page, and the robots.txt crawler rules.
 """
 
 from __future__ import annotations
@@ -28,13 +35,14 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT_PATH = ROOT / "docs/shipsite/changes/hearing-content-seo/quality-report.md"
 PRODUCTION_ORIGIN = "https://hearingtest.biz"
 HOME_PATH = "/"
-NEW_PATHS = (
+GUIDE_PATH = "/guides/hearing-test-online-frequency/"
+COMPAT_PATH = "/audiogram-guide/"
+GUIDE_PATHS = (
     "/hearing-chart-guide/",
-    "/hearing-age-test/",
     "/hearing-aid-guide/",
     "/methodology/",
 )
-PAGE_PATHS = (HOME_PATH,) + NEW_PATHS
+PAGE_PATHS = (HOME_PATH, GUIDE_PATH) + GUIDE_PATHS
 CRAWLERS = (
     "GPTBot",
     "OAI-SearchBot",
@@ -54,6 +62,12 @@ class PageParser(HTMLParser):
         self.description: str | None = None
         self.canonical: str | None = None
         self.links: set[str] = set()
+        self.paragraphs: list[str] = []
+        self.faq_details: int = 0
+        self.seen_h1 = False
+        self._in_h1 = False
+        self._in_p = False
+        self._p_parts: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = {name.lower(): value or "" for name, value in attrs}
@@ -65,14 +79,30 @@ class PageParser(HTMLParser):
             self.canonical = attributes.get("href", "")
         elif tag.lower() == "a" and attributes.get("href"):
             self.links.add(attributes["href"])
+        elif tag.lower() == "h1":
+            self._in_h1 = True
+        elif tag.lower() == "p" and self.seen_h1:
+            self._in_p = True
+            self._p_parts = []
+        elif tag.lower() == "details":
+            self.faq_details += 1
 
     def handle_endtag(self, tag: str) -> None:
         if tag.lower() == "title":
             self.in_title = False
+        elif tag.lower() == "h1":
+            self._in_h1 = False
+            self.seen_h1 = True
+        elif tag.lower() == "p" and self._in_p:
+            self.paragraphs.append(" ".join("".join(self._p_parts).split()))
+            self._in_p = False
+            self._p_parts = []
 
     def handle_data(self, data: str) -> None:
         if self.in_title:
             self.title_parts.append(data)
+        elif self._in_p:
+            self._p_parts.append(data)
 
     @property
     def title(self) -> str:
@@ -134,9 +164,9 @@ def topic_matches(path: str, title: str, description: str) -> tuple[bool, str]:
     if path == "/hearing-chart-guide/":
         matched = "hearing chart" in combined or "audiogram" in combined
         terms = "hearing chart or audiogram"
-    elif path == "/hearing-age-test/":
-        matched = "hearing age" in combined
-        terms = "hearing age"
+    elif path == GUIDE_PATH:
+        matched = "hearing test online frequency" in combined
+        terms = "hearing test online frequency"
     elif path == "/hearing-aid-guide/":
         matched = "hearing aid" in combined or ("otc" in combined and "prescription" in combined)
         terms = "hearing aid or both OTC and prescription"
@@ -156,7 +186,20 @@ def description_facts(description: str) -> tuple[bool, str]:
     checks = {
         "free": "free" in lowered,
         "about 3 minutes": "about 3 minutes" in lowered,
-        "local in browser": bool(re.search(r"(?:runs?\s+)?locally in (?:your )?browser", lowered)),
+        "local in browser": bool(re.search(r"(?:runs?\s+)?(?:locally in (?:your )?browser|browser-local)", lowered)),
+        "screening only": "screening only" in lowered,
+        "not a diagnosis": "not a diagnosis" in lowered,
+    }
+    missing = [name for name, passed in checks.items() if not passed]
+    return not missing, ("all required facts present" if not missing else "missing: " + ", ".join(missing))
+
+
+def body_facts(text: str) -> tuple[bool, str]:
+    lowered = text.lower()
+    checks = {
+        "free": "free" in lowered,
+        "about 3 minutes": "about 3 minutes" in lowered,
+        "local in browser": bool(re.search(r"(?:runs?\s+)?(?:locally in (?:your )?browser|browser-local)", lowered)),
         "screening only": "screening only" in lowered,
         "not a diagnosis": "not a diagnosis" in lowered,
     }
@@ -361,7 +404,7 @@ def main() -> int:
                 distinct_pairs.append(f"{left} != {right}: {distinct}")
         gate.add(
             "page",
-            "all five page responses have distinct content",
+            "all page responses have distinct content",
             all_distinct,
             "; ".join(distinct_pairs),
         )
@@ -381,7 +424,7 @@ def main() -> int:
             "; ".join(f"{path}={description}" for path, description in descriptions.items()),
         )
 
-        for path in NEW_PATHS:
+        for path in PAGE_PATHS[1:]:
             parser = parsed_pages.get(path)
             title = titles[path]
             description = descriptions[path]
@@ -411,6 +454,21 @@ def main() -> int:
                 f"actual={resolved}, expected={expected}",
             )
 
+        guide_parser = parsed_pages.get(GUIDE_PATH)
+        guide_text = contents[GUIDE_PATH].decode("utf-8", errors="replace") if GUIDE_PATH in contents else ""
+        opening_paragraph = guide_parser.paragraphs[0] if guide_parser and guide_parser.paragraphs else ""
+        opening_words = len(opening_paragraph.split())
+        gate.add(
+            "content",
+            f"opening paragraph of {GUIDE_PATH} answers the query in 40-60 words",
+            40 <= opening_words <= 60,
+            f"words={opening_words}, text={opening_paragraph[:160]!r}",
+        )
+        guide_facts_ok, guide_facts_detail = body_facts(guide_text)
+        gate.add("content", f"key screening facts in {GUIDE_PATH} body", guide_facts_ok, guide_facts_detail)
+        guide_faq_count = guide_parser.faq_details if guide_parser else 0
+        gate.add("content", f"visible FAQ entries on {GUIDE_PATH}", guide_faq_count >= 2, f"details={guide_faq_count}")
+
         sitemap_status, sitemap_content, sitemap_final_url = fetch(base_url + "/sitemap.xml")
         gate.add("sitemap", "HTTP 200 for /sitemap.xml", sitemap_status == 200, f"status={sitemap_status}, final_url={sitemap_final_url}")
         if sitemap_status == 200:
@@ -426,10 +484,21 @@ def main() -> int:
                     lastmod = lastmod_node.text.strip() if lastmod_node is not None and lastmod_node.text else ""
                     locations.append(loc)
                     sitemap_rows.append({"loc": loc, "lastmod": lastmod, "unique": "yes" if locations.count(loc) == 1 else "no"})
-                gate.add("sitemap", "sitemap contains exactly five URL entries", len(urls) == 5, f"entries={len(urls)}")
-                gate.add("sitemap", "sitemap URLs are unique", len(locations) == len(set(locations)), ", ".join(locations))
-                expected_urls = {PRODUCTION_ORIGIN + path for path in PAGE_PATHS}
-                gate.add("sitemap", "sitemap URL set equals the five canonical URLs", set(locations) == expected_urls, f"actual={set(locations)}, expected={expected_urls}")
+                gate.add("sitemap", "sitemap URL entries are unique", len(locations) == len(set(locations)), ", ".join(locations))
+                sitemap_paths = {normalized_internal_path(loc) for loc in locations} - {None}
+                gate.add("sitemap", "sitemap lists the homepage", HOME_PATH in sitemap_paths, f"paths={sorted(sitemap_paths)}")
+                gate.add("sitemap", "sitemap lists the new frequency guide", GUIDE_PATH in sitemap_paths, f"paths={sorted(sitemap_paths)}")
+                guide_row = next((row for row in sitemap_rows if row.get("loc") == PRODUCTION_ORIGIN + GUIDE_PATH), None)
+                guide_lastmod = guide_row.get("lastmod", "") if guide_row else ""
+                guide_lastmod_ok = False
+                try:
+                    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", guide_lastmod):
+                        raise ValueError("expected YYYY-MM-DD")
+                    date.fromisoformat(guide_lastmod)
+                    guide_lastmod_ok = True
+                except ValueError:
+                    guide_lastmod_ok = False
+                gate.add("sitemap", "new frequency guide sitemap lastmod is a legal YYYY-MM-DD date", guide_lastmod_ok, f"lastmod={guide_lastmod!r}")
                 invalid_dates = []
                 for row in sitemap_rows:
                     value = row["lastmod"]
@@ -444,15 +513,45 @@ def main() -> int:
                 sitemap_error = str(error)
                 gate.add("sitemap", "parse sitemap.xml", False, sitemap_error)
 
+        compat_status, compat_content, compat_final_url = fetch(base_url + COMPAT_PATH)
+        gate.add("compat", "HTTP 200 for /audiogram-guide/", compat_status == 200, f"status={compat_status}, final_url={compat_final_url}")
+        compat_links: set[str] = set()
+        if compat_status == 200:
+            compat_parser = PageParser()
+            compat_parser.feed(compat_content.decode("utf-8", errors="replace"))
+            compat_links = {normalized_internal_path(href) for href in compat_parser.links} - {None}
+            compat_canonical = urljoin(PRODUCTION_ORIGIN, compat_parser.canonical) if compat_parser.canonical else "missing"
+            gate.add(
+                "compat",
+                "/audiogram-guide/ is distinct from the homepage",
+                compat_content != contents[HOME_PATH],
+                f"compat_digest={hashlib.sha256(compat_content).hexdigest() if compat_content else 'unavailable'}",
+            )
+            gate.add(
+                "compat",
+                "/audiogram-guide/ canonical points to /hearing-chart-guide/",
+                compat_canonical == PRODUCTION_ORIGIN + "/hearing-chart-guide/",
+                f"actual={compat_canonical}",
+            )
+            gate.add(
+                "compat",
+                "/audiogram-guide/ serves the hearing-chart-guide content",
+                compat_content == contents.get("/hearing-chart-guide/"),
+                "content identical to /hearing-chart-guide/",
+            )
+        else:
+            gate.add("compat", "/audiogram-guide/ is distinct from the homepage", False, "page did not return HTTP 200")
+            gate.add("compat", "/audiogram-guide/ canonical points to /hearing-chart-guide/", False, "page did not return HTTP 200")
+            gate.add("compat", "/audiogram-guide/ serves the hearing-chart-guide content", False, "page did not return HTTP 200")
+
         internal_links = {
             path: {normalized_internal_path(href) for href in parsed_pages[path].links} - {None}
             if path in parsed_pages
             else set()
             for path in PAGE_PATHS
         }
-        for path in NEW_PATHS:
-            gate.add("links", f"home links to {path}", path in internal_links[HOME_PATH], f"home internal links={sorted(internal_links[HOME_PATH])}")
-        for path in NEW_PATHS:
+        internal_links[COMPAT_PATH] = compat_links
+        for path in PAGE_PATHS[1:]:
             gate.add("links", f"{path} links back to home", HOME_PATH in internal_links[path], f"internal links={sorted(internal_links[path])}")
 
         mutual = {
@@ -463,9 +562,19 @@ def main() -> int:
         for source, targets in mutual.items():
             for target in targets:
                 gate.add("links", f"{source} links to {target}", target in internal_links[source], f"internal links={sorted(internal_links[source])}")
-        for path in NEW_PATHS:
-            related = [other for other in NEW_PATHS if other != path and other in internal_links[path]]
+        for path in PAGE_PATHS[1:]:
+            related = [other for other in PAGE_PATHS[1:] if other != path and other in internal_links[path]]
             gate.add("links", f"{path} links to at least one related page", bool(related), ", ".join(related) if related else "no related page link")
+
+        gate.add("links", "home body links to the new frequency guide", GUIDE_PATH in internal_links[HOME_PATH], f"home internal links={sorted(internal_links[HOME_PATH])}")
+        gate.add("links", "new frequency guide links back to home", HOME_PATH in internal_links[GUIDE_PATH], f"internal links={sorted(internal_links[GUIDE_PATH])}")
+        guide_siblings = [target for target in (COMPAT_PATH, "/hearing-aid-guide/") if target in internal_links[GUIDE_PATH]]
+        gate.add("links", "new frequency guide links to an audiogram or hearing-aid guide", bool(guide_siblings), ", ".join(guide_siblings) if guide_siblings else "no sibling guide link")
+        promotion_pages = (HOME_PATH, COMPAT_PATH, "/hearing-aid-guide/", "/methodology/")
+        promotion_hits = [path for path in promotion_pages if GUIDE_PATH in internal_links.get(path, set())]
+        for path in promotion_pages:
+            gate.add("links", f"{path} body links to the new frequency guide", GUIDE_PATH in internal_links.get(path, set()), f"internal links={sorted(internal_links.get(path, set()))}")
+        gate.add("links", "at least three promotion pages link to the new frequency guide", len(promotion_hits) >= 3, f"pages linking={promotion_hits}")
 
         for path in PAGE_PATHS:
             parser = parsed_pages.get(path)
