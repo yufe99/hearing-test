@@ -1251,7 +1251,7 @@ document.getElementById("contactForm").addEventListener("submit",function(e){
   var name=document.getElementById("cName").value, msg=document.getElementById("cMsg").value;
   var body=encodeURIComponent("From: "+name+"\n\n"+msg);
   var a=document.createElement("a");
-  a.href="mailto:hello@hearingtest.example?subject="+encodeURIComponent("Hearing Test — website message")+"&body="+body;
+  a.href="mailto:hello@hearingtest.biz?subject="+encodeURIComponent("Hearing Test — website message")+"&body="+body;
   document.body.appendChild(a); a.click(); a.remove();
   toast("Opening your email app…");
 });
