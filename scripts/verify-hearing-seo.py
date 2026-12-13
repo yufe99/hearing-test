@@ -37,7 +37,7 @@ NEW_PATHS = (
 FREQUENCY_PATH = "/guides/hearing-test-online-frequency/"
 COMPATIBILITY_PATH = "/audiogram-guide/"
 CANONICAL_SELF_PATHS = (HOME_PATH,) + NEW_PATHS + (FREQUENCY_PATH,)
-SITEMAP_PATHS = (HOME_PATH,) + NEW_PATHS + (FREQUENCY_PATH,)
+SITEMAP_PATHS = (HOME_PATH,) + NEW_PATHS + (FREQUENCY_PATH, "/guides/ear-test/", "/guides/hearing-test-free/", "/guides/horetest/")
 PAGE_PATHS = CANONICAL_SELF_PATHS + (COMPATIBILITY_PATH,)
 CRAWLERS = (
     "GPTBot",
@@ -503,7 +503,7 @@ def main() -> int:
                         path = path.rstrip("/") + "/"
                     actual_sitemap_paths.add(path)
                 expected_sitemap_paths = set(SITEMAP_PATHS)
-                gate.add("sitemap", "sitemap contains exactly six URL entries", len(urls) == len(SITEMAP_PATHS), f"entries={len(urls)}")
+                gate.add("sitemap", "sitemap contains exactly nine URL entries", len(urls) == len(SITEMAP_PATHS), f"entries={len(urls)}")
                 gate.add("sitemap", "sitemap URLs are unique", len(locations) == len(set(locations)), ", ".join(locations))
                 gate.add("sitemap", "sitemap URL set equals the canonical URLs", actual_sitemap_paths == expected_sitemap_paths, f"actual={sorted(actual_sitemap_paths)}, expected={sorted(expected_sitemap_paths)}")
                 gate.add("sitemap", "sitemap lists frequency guide URL", FREQUENCY_PATH in actual_sitemap_paths, f"paths={sorted(actual_sitemap_paths)}")
