@@ -722,7 +722,7 @@ textarea{min-height:120px}
   <div class="card pad" style="margin-top:20px">
     <h3>How to choose, honestly</h3>
     <p class="small">No reviewer can tell you which device will work in <em>your</em> ears — fit, your hearing pattern and your tolerance for app-based setup decide that. Shortlist two, use the trial windows properly (wear them daily for at least 3–4 weeks), and keep the one you forget you’re wearing. If neither helps, that itself is useful information to take to an audiologist.</p>
-    <div class="notice"><strong>Disclosure:</strong> if this site later earns affiliate commission on hearing-aid purchases, it will be disclosed here and on the pricing page. Commissions never change the order or content of these overviews, and this site never recommends a device as right for an individual reader.</div>
+    <div class="notice"><strong>Disclosure:</strong> no affiliate links are live today, and this site currently earns no commission on hearing-aid purchases. If that changes, it will be disclosed here and on the pricing page before any link goes live. Commissions never change the order or content of these overviews, and this site never recommends a device as right for an individual reader.</div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn btn-ghost" data-nav="guide">← Back to the hearing aid guide</button>
       <button class="btn btn-primary" data-nav="test">Take the free screening first →</button>
@@ -743,7 +743,7 @@ textarea{min-height:120px}
       <ul class="plain">
         <li><strong>Pure tones, one ear at a time.</strong> Sine-wave tones are generated live with the Web Audio API and panned fully to the left or right channel.</li>
         <li><strong>Frequencies.</strong> Quick mode: 250, 500, 1,000, 2,000, 4,000, 8,000 Hz. Full mode adds 125 Hz and the high-frequency extension: 6,000, 12,000, 16,000, 18,000 and 20,000 Hz — the full 125 Hz – 20 kHz range, tested in each ear and plotted on the audiogram.</li>
-        <li><strong>Threshold search.</strong> Each tone starts at a clearly audible level and steps down in volume while you report hearing it, then steps back up to confirm the softest audible level. That level is recorded as your screening threshold for that frequency, expressed on a dB HL-style scale relative to the calibration tone.</li>
+        <li><strong>Threshold search.</strong> Each tone starts at a clearly audible level and steps down in volume while you report hearing it, then steps back up to confirm the softest audible level. If the starting level is not heard, the tone steps up instead, to a maximum level. A tone that is still not heard at the maximum is recorded as “no response” — never as a threshold. Recorded levels are expressed on a dB HL-style scale relative to the calibration tone.</li>
         <li><strong>Calibration.</strong> A 1 kHz reference tone that you set to “clearly audible but comfortable” anchors the scale. All other levels are relative to it.</li>
         <li><strong>Hearing age.</strong> A descending sweep from 20 kHz finds your highest audible tone, mapped to the age band typically associated with that limit in published population data. A silent catch trial is included; reporting a tone during silence flags the run as unreliable.</li>
       </ul>
@@ -795,9 +795,9 @@ textarea{min-height:120px}
       <p>Nothing — and that is a deliberate design, not a launch offer. There is no subscription because a hearing test is something you take occasionally, not software you live in — charging monthly for it wouldn’t make sense, so we don’t. The free tests are the complete tests, and they stay free.</p>
       <p>So how does this site make money? Honestly and simply — the same way most free health-information tools do:</p>
       <ul class="plain">
-        <li><strong>Hearing-care referrals:</strong> results pages point you toward professional in-person testing, because that is genuinely the right next step after a screening. If referral partnerships are added, they will be disclosed here.</li>
-        <li><strong>Affiliate commissions:</strong> if you buy an over-the-counter hearing aid through a link in our guides, the maker may pay this site a commission at no extra cost to you. It never affects what we write.</li>
-        <li><strong>Advertising:</strong> guides and articles may carry display ads. Ads never cover or interrupt the test itself.</li>
+        <li><strong>Hearing-care referrals:</strong> results pages point you toward professional in-person testing, because that is genuinely the right next step after a screening. There are no referral partnerships today; if any are added, they will be disclosed here before they go live.</li>
+        <li><strong>Affiliate commissions:</strong> no affiliate links are live today. If links to over-the-counter hearing aids are added to our guides later, they will be disclosed here and next to the link, and the maker may pay this site a commission at no extra cost to you. It never affects what we write.</li>
+        <li><strong>Advertising:</strong> no display ads are running today. If guides and articles carry ads later, they will never cover or interrupt the test itself.</li>
       </ul>
     </div>
 
@@ -805,7 +805,7 @@ textarea{min-height:120px}
       <h2>Pricing questions</h2>
       <details><summary>Is the full test really free, or is the free version limited?</summary><p class="small">Really free, and not limited. The quick screening, the full threshold test to 20 kHz, the audiogram, the downloadable report and the hearing-age check are all included for everyone, with unlimited retakes.</p></details>
       <details><summary>Will a paid tier appear later?</summary><p class="small">There are no plans for one. A hearing test is something you take occasionally, not software you live in — charging monthly for it wouldn’t make sense, so we don’t.</p></details>
-      <details><summary>If I buy a hearing aid through a guide link, do I pay more?</summary><p class="small">No. If the maker pays this site an affiliate commission, it comes out of their margin, at no extra cost to you — and it never affects what we write or the order we present options in.</p></details>
+      <details><summary>If I buy a hearing aid through a guide link, do I pay more?</summary><p class="small">There are currently no affiliate links on this site. If any are added later, no — a commission would come out of the maker’s margin, at no extra cost to you, and it would never affect what we write or the order we present options in.</p></details>
     </div>
   </div>
 </section>
@@ -874,6 +874,7 @@ textarea{min-height:120px}
     <div class="eyebrow">Contact</div>
     <h1>Get in touch</h1>
     <p class="lede">Questions about the test, a correction to a guide, or a partnership enquiry — send a message and we’ll reply by email. Please don’t send personal health details; we can’t interpret individual results.</p>
+    <p class="small">Prefer email? Write to <a href="mailto:hello@hearingtest.biz">hello@hearingtest.biz</a>.</p>
   </div>
   <div class="card pad" style="margin-top:22px;max-width:640px">
     <form id="contactForm">
@@ -897,6 +898,7 @@ textarea{min-height:120px}
       <div>
         <h4>Hearing Test</h4>
         <p class="small">A free online hearing screening: pure tones, both ears, an audiogram and a hearing-age check — running entirely in your browser. Screening only, never a diagnosis.</p>
+        <p class="small"><a href="mailto:hello@hearingtest.biz">hello@hearingtest.biz</a></p>
       </div>
       <div><h4>Tests</h4><ul>
         <li><a data-nav="test">Online hearing test</a></li>
@@ -927,15 +929,19 @@ textarea{min-height:120px}
 "use strict";
 /* ---------- Router ---------- */
 var views=["home","test","age","audiogram","guide","reviews","methodology","pricing","disclaimer","privacy","terms","contact"];
-function show(id){
+function show(id,push){
+  if(views.indexOf(id)<0) id="home";
   views.forEach(function(v){document.getElementById("view-"+v).classList.toggle("active",v===id);});
   document.querySelectorAll("nav.main button").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-nav")===id);});
   window.scrollTo({top:0,behavior:"instant" in window?"instant":"auto"});
+  if(push!==false){ try{ history.pushState(null,"","#"+id); }catch(e){} }
 }
 document.addEventListener("click",function(e){
   var t=e.target.closest("[data-nav]"); if(!t) return;
   e.preventDefault(); show(t.getAttribute("data-nav"));
 });
+window.addEventListener("hashchange",function(){ show(location.hash.replace("#","")||"home",false); });
+if(location.hash) show(location.hash.replace("#",""),false);
 
 /* ---------- Toast ---------- */
 var toastEl=document.getElementById("toast"),toastTimer=null;
@@ -954,7 +960,7 @@ function trackEvent(name, props){
 /* ---------- Audio engine ---------- */
 var actx=null, calibGain=0.28, currentNodes=null;
 function ctx(){ if(!actx){ var AC=window.AudioContext||window.webkitAudioContext; actx=new AC(); } if(actx.state==="suspended") actx.resume(); return actx; }
-function stopTone(){ if(currentNodes){ try{currentNodes.osc.stop();}catch(e){} try{currentNodes.osc.disconnect();currentNodes.gain.disconnect();currentNodes.pan.disconnect();}catch(e){} currentNodes=null; } }
+function stopTone(){ if(currentNodes){ try{currentNodes.osc.stop();}catch(e){} try{currentNodes.osc.disconnect();currentNodes.gain.disconnect();if(currentNodes.panner)currentNodes.panner.disconnect();}catch(e){} currentNodes=null; } }
 function dbToGain(db){ var g=calibGain*Math.pow(10,(db-45)/20); return Math.min(0.95,Math.max(0.0004,g)); }
 function playTone(freq,db,ear,dur){
   stopTone(); var c=ctx(), t=c.currentTime;
@@ -991,8 +997,11 @@ document.getElementById("heroStart").onclick=function(){ show("test"); setStep(1
 
 /* ---------- Calibration ---------- */
 var calSlider=document.getElementById("calSlider");
-calSlider.addEventListener("input",function(){ calibGain=calSlider.value/100*0.62; });
-calibGain=calSlider.value/100*0.62;
+/* Calibration gain is kept low on purpose: tones up to the 70 dB maximum
+   (+25 dB over the 45 dB calibration tone) must stay below the 0.95 gain cap,
+   otherwise louder steps would all play at the same capped volume. */
+calSlider.addEventListener("input",function(){ calibGain=calSlider.value/100*0.12; });
+calibGain=calSlider.value/100*0.12;
 document.getElementById("calPlay").onclick=function(){
   playTone(1000,45,"both",1.6);
   document.getElementById("calStatus").textContent="Playing at your calibration level — adjust the slider until it is clear and comfortable.";
@@ -1035,18 +1044,22 @@ function present(){
   playTone(cur.freq,cur.level,cur.ear,1.4);
   setTimeout(function(){pulse.classList.remove("playing");},1450);
 }
+var MAX_LEVEL=70; /* loudest step; not hearing it is recorded as no response, never as a threshold */
 function answer(heard){
   if(!awaiting||!cur) return; awaiting=false; stopTone();
   cur.tries++;
   if(cur.phase==="descend"){
     if(heard){ cur.lastHeard=cur.level; cur.level-=10; if(cur.level<0){ record(0); return; } }
-    else { cur.phase="confirm"; cur.level = cur.lastHeard===null ? Math.min(85,cur.level+10) : cur.lastHeard; if(cur.lastHeard===null && cur.tries>3){ record(null); return; } }
-  } else { /* confirm phase: single verification at candidate threshold */
+    else if(cur.lastHeard!==null){ cur.phase="confirm"; cur.level=cur.lastHeard; }
+    else { cur.phase="ascend"; cur.level+=10; if(cur.level>MAX_LEVEL){ record(null); return; } }
+  } else if(cur.phase==="ascend"){
+    if(heard){ cur.phase="confirm"; } /* re-present the same level once to confirm */
+    else { cur.level+=10; if(cur.level>MAX_LEVEL){ record(null); return; } }
+  } else { /* confirm / confirm2: verification at the candidate threshold */
     if(heard){ record(cur.level); return; }
-    else { cur.level+=5; if(cur.level>85){ record(null); return; } cur.phase="confirm2"; present(); return; }
+    cur.level+=5; cur.phase="confirm2";
+    if(cur.level>MAX_LEVEL){ record(null); return; }
   }
-  if(cur.phase==="confirm"&&cur.lastHeard!==null){ present(); return; }
-  if(cur.phase==="confirm"&&cur.lastHeard===null){ present(); return; }
   present();
 }
 function record(val){
@@ -1054,10 +1067,7 @@ function record(val){
   si++; startItem();
 }
 document.getElementById("btnHeard").onclick=function(){answer(true);};
-document.getElementById("btnNot").onclick=function(){
-  if(cur&&cur.phase==="confirm2"){ record(cur.level-5>85?null:cur.level); return; }
-  answer(false);
-};
+document.getElementById("btnNot").onclick=function(){ answer(false); };
 document.getElementById("btnReplay").onclick=function(){ if(cur){awaiting=true; present();} };
 document.getElementById("btnQuit").onclick=function(){
   stopTone();
@@ -1106,8 +1116,13 @@ function buildSummary(){
   html+="<p><strong>Right ear:</strong> average threshold across speech frequencies "+(ra===null?"could not be measured":("≈ "+ra+" dB — "+band(ra)))+".<br><strong>Left ear:</strong> "+(la===null?"could not be measured":("≈ "+la+" dB — "+band(la)))+".</p>";
   var raised=(ra!==null&&ra>25)||(la!==null&&la>25);
   var asym=ra!==null&&la!==null&&Math.abs(ra-la)>=15;
+  var noResp=0;
+  ["R","L"].forEach(function(ear){ Object.keys(results[ear]).forEach(function(f){ if(results[ear][f]===null) noResp++; }); });
   if(asym) html+="<p><strong>One ear differs clearly from the other</strong> in this screening (a gap of about "+Math.abs(ra-la)+" dB). Differences between ears are something professionals take seriously — please book an in-person hearing evaluation rather than re-testing online.</p>";
-  if(raised) html+="<p>Because one or both ears needed more volume than the typical screening range at speech frequencies, the sensible next step is a <strong>professional, in-person hearing evaluation</strong>, where calibrated equipment can measure your hearing properly and a professional can explain your options. This screening cannot say why thresholds were raised, and it does not diagnose any condition.</p>";
+  if(raised||ra===null||la===null||noResp>0){
+    html+="<p>Because one or both ears needed more volume than the typical screening range at speech frequencies, the sensible next step is a <strong>professional, in-person hearing evaluation</strong>, where calibrated equipment can measure your hearing properly and a professional can explain your options. This screening cannot say why thresholds were raised, and it does not diagnose any condition.</p>";
+    if(noResp>0) html+="<p class='small'><strong>Some tones were not heard even at the maximum level</strong> this screening plays, so no threshold could be recorded for them (marked “no response” on the chart). First check your headphones, connections and volume and retake the test in a quiet room; if tones are still not heard, book a professional evaluation rather than relying on this result.</p>";
+  }
   else html+="<p>Your thresholds at speech frequencies fell within the typical screening range on this equipment. That is reassuring, but it is not a clean bill of health: this screening cannot detect every hearing or ear condition, and if you notice changes — or people keep telling you the TV is loud — book a professional evaluation anyway.</p>";
   html+="<p class='small'>Remember: home headphones are not calibrated, so treat these numbers as an indication to discuss with a professional, not as measurements.</p>";
   return html;
@@ -1179,17 +1194,17 @@ function shareText(text){
 }
 document.getElementById("btnShare").onclick=function(){
   var ra=avgThreshold("R"),la=avgThreshold("L");
-  shareText("I took a free online hearing screening. Right ear ≈ "+ra+" dB, left ear ≈ "+la+" dB (screening only — not a diagnosis). Try it: search “Hearing Test” online screening.");
+  shareText("I took a free online hearing screening. Right ear ≈ "+(ra===null?"not measured":ra+" dB")+", left ear ≈ "+(la===null?"not measured":la+" dB")+" (screening only — not a diagnosis). Try it: search “Hearing Test” online screening.");
 };
 document.getElementById("btnRetake").onclick=function(){ setStep(1); };
 
 /* ---------- Hearing age test ---------- */
 var AGE_STEPS=[20000,19000,18000,17000,16000,15000,14000,13000,12000,11000,10000,9000,8000];
 var AGE_MAP=[[18000,"under 20"],[17000,"around 20–24"],[16000,"around 25–29"],[15000,"around 30–34"],[14000,"around 35–39"],[13000,"around 40–44"],[12000,"around 45–49"],[11000,"around 50–54"],[10000,"around 55–59"],[9000,"around 60+"]];
-var ageSeq=[], ai=0, ageResult=null, ageCheat=false;
+var ageSeq=[], ai=0, ageResult=null, ageCheat=false, ageCatchDone=false, agePending=null;
 function ageShow(n){ [1,2,3].forEach(function(i){document.getElementById("ageStep"+i).style.display=i===n?"block":"none";}); }
 document.getElementById("ageStart").onclick=function(){
-  ageSeq=AGE_STEPS.slice(); ai=0; ageResult=null; ageCheat=false;
+  ageSeq=AGE_STEPS.slice(); ai=0; ageResult=null; ageCheat=false; ageCatchDone=false; agePending=null;
   /* insert one silent catch trial at a random early position */
   var pos=2+Math.floor(Math.random()*3);
   ageSeq.splice(pos,0,0);
@@ -1197,8 +1212,9 @@ document.getElementById("ageStart").onclick=function(){
 };
 function agePresent(){
   var f=ageSeq[ai];
-  document.getElementById("aFreq").textContent = f===0 ? "Listening check" : fmtFreq(f);
-  document.getElementById("aHint").textContent = f===0 ? "A tone may or may not be playing. Answer honestly." : "A tone is playing now. Can you hear it?";
+  /* The silent catch trial must look identical to a real tone, or it catches nobody. */
+  document.getElementById("aFreq").textContent = f===0 ? fmtFreq(agePending||ageSeq[ai+1]||8000) : fmtFreq(f);
+  document.getElementById("aHint").textContent = "Listen carefully — can you hear a tone?";
   document.getElementById("aProg").style.width=(ai/ageSeq.length*100)+"%";
   var pulse=document.getElementById("aPulse"); pulse.classList.add("playing");
   if(f>0) playTone(f,55,"both",1.6); else stopTone();
@@ -1206,12 +1222,29 @@ function agePresent(){
 }
 function ageAnswer(heard){
   var f=ageSeq[ai]; stopTone();
-  if(f===0){ if(heard) ageCheat=true; ai++; if(ai>=ageSeq.length){ageFinish(8000);return;} agePresent(); return; }
-  if(heard){ ageFinish(f); return; }
-  ai++; if(ai>=ageSeq.length){ ageFinish(8000); return; } agePresent();
+  if(f===0){
+    if(heard) ageCheat=true;
+    ageCatchDone=true;
+    if(agePending!==null){ ageFinish(agePending); return; }
+    ai++; if(ai>=ageSeq.length){ ageFinish(null); return; } agePresent(); return;
+  }
+  if(heard){
+    if(!ageCatchDone){ /* run the silent check before accepting an early "heard" */
+      agePending=f; ai=ageSeq.indexOf(0); agePresent(); return;
+    }
+    ageFinish(f); return;
+  }
+  ai++; if(ai>=ageSeq.length){ ageFinish(null); return; } agePresent();
 }
 function ageFinish(f){
   ageResult=f; ageShow(3);
+  if(f===null){
+    document.getElementById("ageBig").textContent="—";
+    document.getElementById("ageLine").textContent="No tone was reported heard — not even the lowest tone in this sweep (8,000 Hz), so no hearing-age estimate can be made from this run.";
+    document.getElementById("ageNote").textContent="Check your headphones, connections and volume, then retake it in a quiet room. If you still hear nothing, book a professional hearing evaluation. Screening only — not a diagnosis.";
+    document.getElementById("aProg").style.width="100%";
+    return;
+  }
   var label="60+", disp="~60+";
   for(var i=0;i<AGE_MAP.length;i++){ if(f>=AGE_MAP[i][0]){ label=AGE_MAP[i][1]; break; } }
   disp = f>=18000?"under 20":("~"+label.replace("around ","").split("–")[0].replace("+","")+ (label.indexOf("–")>-1?"s":""));
@@ -1227,7 +1260,9 @@ document.getElementById("aNot").onclick=function(){ageAnswer(false);};
 document.getElementById("aReplay").onclick=function(){agePresent();};
 document.getElementById("ageRetake").onclick=function(){ageShow(1);};
 document.getElementById("ageShare").onclick=function(){
-  shareText("My hearing age is "+document.getElementById("ageBig").textContent+" — highest tone I could hear: "+fmtFreq(ageResult||0)+". (Fun screening only, not a diagnosis.) Take the free hearing age test online.");
+  shareText(ageResult===null
+    ? "I took the free hearing age screening but reported hearing no tone in the sweep, so no estimate was made. (Screening only, not a diagnosis.)"
+    : "My hearing age is "+document.getElementById("ageBig").textContent+" — highest tone I could hear: "+fmtFreq(ageResult)+". (Fun screening only, not a diagnosis.) Take the free hearing age test online.");
 };
 document.getElementById("ageDownload").onclick=function(){
   var cv=document.createElement("canvas"); cv.width=1080; cv.height=1080; var g=cv.getContext("2d");
@@ -1237,7 +1272,7 @@ document.getElementById("ageDownload").onclick=function(){
   g.fillStyle="#ffffff"; g.font="800 190px Archivo, sans-serif";
   g.fillText(document.getElementById("ageBig").textContent,540,540);
   g.font="44px sans-serif"; g.fillStyle="rgba(255,255,255,.92)";
-  g.fillText("Highest tone heard: "+fmtFreq(ageResult||0),540,660);
+  g.fillText(ageResult===null ? "No tone heard in this run" : "Highest tone heard: "+fmtFreq(ageResult),540,660);
   g.font="34px sans-serif"; g.fillStyle="rgba(255,255,255,.75)";
   g.fillText("Screening only — not a diagnosis.",540,880);
   g.fillText("Free hearing screening · Hearing Test",540,940);
@@ -1248,8 +1283,8 @@ document.getElementById("ageDownload").onclick=function(){
 /* ---------- Contact ---------- */
 document.getElementById("contactForm").addEventListener("submit",function(e){
   e.preventDefault();
-  var name=document.getElementById("cName").value, msg=document.getElementById("cMsg").value;
-  var body=encodeURIComponent("From: "+name+"\n\n"+msg);
+  var name=document.getElementById("cName").value, email=document.getElementById("cEmail").value, msg=document.getElementById("cMsg").value;
+  var body=encodeURIComponent("From: "+name+" <"+email+">\n\n"+msg);
   var a=document.createElement("a");
   a.href="mailto:hello@hearingtest.biz?subject="+encodeURIComponent("Hearing Test — website message")+"&body="+body;
   document.body.appendChild(a); a.click(); a.remove();
