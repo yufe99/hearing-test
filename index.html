@@ -178,8 +178,24 @@ footer.site a:hover{color:var(--brand);text-decoration:underline}
 select,input[type=text],input[type=email],textarea{width:100%;font:inherit;padding:11px 13px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
 textarea{min-height:120px}
 </style>
-<script defer data-domain="hearingtest.biz" src="https://plausible.shipsolo.io/js/script.js"></script>
-<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zlidozetij");</script>
+<script>
+(function(){
+  "use strict";
+  var tags={};
+  fetch("/lib/site-config.json").then(function(r){ return r.ok ? r.json() : null; }).then(function(config){
+    tags=(config && config.analyticsTags) || {};
+    var plausible=tags.plausible || {};
+    if(plausible.src){
+      var ps=document.createElement("script");
+      ps.defer=true; ps.src=plausible.src; ps.setAttribute("data-domain",plausible.domain || "hearingtest.biz");
+      document.head.appendChild(ps);
+    }
+    if(tags.clarity){
+      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",tags.clarity);
+    }
+  }).catch(function(){});
+})();
+</script>
 </head>
 <body>
 <header class="site">
@@ -900,15 +916,63 @@ if(location.hash) show(location.hash.replace("#",""),false);
 var toastEl=document.getElementById("toast"),toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},3400);}
 
-/* ---------- Tool events (use / result) ----------
-   Fired through the existing Plausible integration (plausible.shipsolo.io).
-   Analytics must never block the tool: guarded by try/catch and existence checks. */
+/* ---------- Shared tool events ----------
+   Every recorded event uses Plausible, Clarity and the site's own event route.
+   Analytics must never block the tool. */
 var useFired=false, resultFired=false, finishReason="completed";
-function trackEvent(name, props){
-  try{
-    if(window.plausible){ window.plausible(name, {props: props || {}}); }
-  }catch(e){ /* event loss is acceptable; the tool keeps working */ }
+var analyticsTags={};
+var eventSessionId="";
+function randomHex(bytes){
+  var values=new Uint8Array(bytes);
+  if(window.crypto && window.crypto.getRandomValues){ window.crypto.getRandomValues(values); }
+  else { for(var i=0;i<values.length;i++) values[i]=Math.floor(Math.random()*256); }
+  return Array.prototype.map.call(values,function(v){ return ("0"+v.toString(16)).slice(-2); }).join("");
 }
+function eventSession(){
+  if(eventSessionId) return eventSessionId;
+  try{
+    var now=Date.now(), stored=sessionStorage.getItem("shipsite_visit");
+    if(stored){
+      var parsed=JSON.parse(stored);
+      if(parsed && parsed.sid && parsed.at && now-parsed.at<1800000){ eventSessionId=parsed.sid; return eventSessionId; }
+    }
+    eventSessionId=randomHex(8);
+    sessionStorage.setItem("shipsite_visit",JSON.stringify({sid:eventSessionId,at:now}));
+  }catch(e){ eventSessionId=randomHex(8); }
+  return eventSessionId;
+}
+function trackEvent(name, props){
+  var eventProps=props || {};
+  try{
+    if(window.plausible){ window.plausible(name, {props:eventProps}); }
+  }catch(e){}
+  try{ window.clarity?.("event", name); }catch(e){}
+  try{ window.clarity?.("set", "funnel_step", name); }catch(e){}
+  try{
+    var id="evt_"+randomHex(8);
+    var body={
+      id:id,
+      name:name,
+      path:location.pathname,
+      props:eventProps,
+      occurred_at:new Date().toISOString(),
+      sid:eventSession()
+    };
+    if(navigator.sendBeacon){
+      navigator.sendBeacon("/api/_site/events",new Blob([JSON.stringify(body)],{type:"application/json"}));
+    }else{
+      fetch("/api/_site/events",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:true}).catch(function(){});
+    }
+  }catch(e){}
+}
+function trackPageView(){
+  var nav=performance.getEntriesByType("navigation")[0];
+  var props={};
+  var external=document.referrer && new URL(document.referrer,location.href).hostname!==location.hostname;
+  if(external && nav && nav.type!=="reload") props.entrance=true;
+  trackEvent("page_view",props);
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",trackPageView,{once:true}); else trackPageView();
 
 /* ---------- Audio engine ---------- */
 var actx=null, calibGain=0.28, currentNodes=null;
