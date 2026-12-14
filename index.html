@@ -967,7 +967,7 @@ function trackEvent(name, props){
 }
 function trackPageView(){
   var nav=performance.getEntriesByType("navigation")[0];
-  var props={};
+  var props={path:location.pathname};
   var external=document.referrer && new URL(document.referrer,location.href).hostname!==location.hostname;
   if(external && nav && nav.type!=="reload") props.entrance=true;
   trackEvent("page_view",props);
@@ -1093,7 +1093,11 @@ document.getElementById("btnQuit").onclick=function(){
 };
 document.getElementById("testStart").onclick=function(){
   buildSeq(); setStep(2); startItem();
-  if(!useFired){ useFired=true; trackEvent("use",{mode:mode}); }
+  if(!useFired){
+    useFired=true;
+    trackEvent("task_start",{mode:mode});
+    trackEvent("use",{mode:mode});
+  }
 };
 
 function finishTest(){
@@ -1104,6 +1108,7 @@ function finishTest(){
     ["R","L"].forEach(function(ear){ Object.keys(results[ear]).forEach(function(f){ if(results[ear][f]===null) noResponse++; }); });
     var props={mode:mode, reason:finishReason};
     if(noResponse>0) props.no_response=noResponse;
+    trackEvent("task_complete",{mode:mode, reason:finishReason});
     trackEvent("result", props);
   }
   document.getElementById("tProg").style.width="100%";
@@ -1202,6 +1207,7 @@ document.getElementById("btnDownload").onclick=function(){
   var blob=new Blob([reportText()],{type:"text/plain"});
   var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="hearing-screening-report.txt"; a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  trackEvent("export",{format:"txt", type:"screening_report"});
   toast("Report downloaded. Consider bringing it to a professional hearing evaluation.");
 };
 function shareText(text){
@@ -1294,6 +1300,7 @@ document.getElementById("ageDownload").onclick=function(){
   g.fillText("Screening only — not a diagnosis.",540,880);
   g.fillText("Free hearing screening · Hearing Test",540,940);
   var a=document.createElement("a"); a.href=cv.toDataURL("image/png"); a.download="my-hearing-age.png"; a.click();
+  trackEvent("export",{format:"png", type:"hearing_age_card"});
   toast("Result card downloaded.");
 };
 
