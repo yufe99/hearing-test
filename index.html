@@ -192,7 +192,6 @@ textarea{min-height:120px}
       <button data-nav="guide">Hearing Aid Guide</button>
       <button data-nav="reviews">Reviews</button>
       <button data-nav="methodology">Methodology</button>
-      <button data-nav="pricing">Pricing</button>
     </nav>
     <a class="head-link" href="#" data-nav="contact">Contact</a>
   </div>
@@ -722,7 +721,7 @@ textarea{min-height:120px}
   <div class="card pad" style="margin-top:20px">
     <h3>How to choose, honestly</h3>
     <p class="small">No reviewer can tell you which device will work in <em>your</em> ears — fit, your hearing pattern and your tolerance for app-based setup decide that. Shortlist two, use the trial windows properly (wear them daily for at least 3–4 weeks), and keep the one you forget you’re wearing. If neither helps, that itself is useful information to take to an audiologist.</p>
-    <div class="notice"><strong>Disclosure:</strong> no affiliate links are live today, and this site currently earns no commission on hearing-aid purchases. If that changes, it will be disclosed here and on the pricing page before any link goes live. Commissions never change the order or content of these overviews, and this site never recommends a device as right for an individual reader.</div>
+    <div class="notice"><strong>Disclosure:</strong> no affiliate links are live today, and this site currently earns no commission on hearing-aid purchases. If that changes, it will be disclosed here before any link goes live. Commissions never change the order or content of these overviews, and this site never recommends a device as right for an individual reader.</div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn btn-ghost" data-nav="guide">← Back to the hearing aid guide</button>
       <button class="btn btn-primary" data-nav="test">Take the free screening first →</button>
@@ -762,51 +761,6 @@ textarea{min-height:120px}
   <div class="card pad" style="margin-top:20px">
     <h3>Privacy of the method</h3>
     <p class="small" style="margin-bottom:0">Tones are synthesised on your device; no microphone is used and no audio is recorded. Your answers and results stay in your browser tab and disappear when you close it, unless you choose to download or share them yourself. See the <a href="#" data-nav="privacy">privacy policy</a>.</p>
-  </div>
-</section>
-
-<!-- ============ PRICING ============ -->
-<section class="view" id="view-pricing">
-  <div class="hero">
-    <div class="wrap" style="padding-top:56px;padding-bottom:56px">
-      <div class="hero-eyebrow">Pricing</div>
-      <h1 style="color:#fff;max-width:22ch">Free. Completely, permanently free.</h1>
-      <p class="lede" style="margin-bottom:0">Every test on this site — the quick screening, the full threshold test, the hearing age check, the audiogram and the downloadable report — is free, with no account and no trial that expires.</p>
-    </div>
-  </div>
-  <div class="col" style="margin-top:44px">
-    <div class="card pad" style="border:2px solid var(--brand)">
-      <span class="tag">The only plan</span>
-      <h2 style="margin-bottom:2px">Free</h2>
-      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px"><span style="font-size:3.4rem;font-weight:800;letter-spacing:-.03em;line-height:1">$0</span><span class="small">forever · no sign-up</span></div>
-      <p class="small">The whole screening — every frequency, both ears, the full report — because a hearing check you take a few times a year should not sit behind a paywall.</p>
-      <ul class="tick">
-        <li>Quick 3-minute screening, unlimited retakes</li>
-        <li>Full threshold test with high-frequency extension</li>
-        <li>Audiogram chart + plain-English summary</li>
-        <li>Downloadable report and hearing-age share card</li>
-        <li>All guides: audiogram, hearing aids, methodology</li>
-      </ul>
-      <button class="btn btn-primary btn-big btn-block" data-nav="test">Start the free screening →</button>
-    </div>
-
-    <div class="section" style="margin-top:64px">
-      <h2>A note on what you pay for</h2>
-      <p>Nothing — and that is a deliberate design, not a launch offer. There is no subscription because a hearing test is something you take occasionally, not software you live in — charging monthly for it wouldn’t make sense, so we don’t. The free tests are the complete tests, and they stay free.</p>
-      <p>So how does this site make money? Honestly and simply — the same way most free health-information tools do:</p>
-      <ul class="plain">
-        <li><strong>Hearing-care referrals:</strong> results pages point you toward professional in-person testing, because that is genuinely the right next step after a screening. There are no referral partnerships today; if any are added, they will be disclosed here before they go live.</li>
-        <li><strong>Affiliate commissions:</strong> no affiliate links are live today. If links to over-the-counter hearing aids are added to our guides later, they will be disclosed here and next to the link, and the maker may pay this site a commission at no extra cost to you. It never affects what we write.</li>
-        <li><strong>Advertising:</strong> no display ads are running today. If guides and articles carry ads later, they will never cover or interrupt the test itself.</li>
-      </ul>
-    </div>
-
-    <div class="section faq" style="margin-top:64px">
-      <h2>Pricing questions</h2>
-      <details><summary>Is the full test really free, or is the free version limited?</summary><p class="small">Really free, and not limited. The quick screening, the full threshold test to 20 kHz, the audiogram, the downloadable report and the hearing-age check are all included for everyone, with unlimited retakes.</p></details>
-      <details><summary>Will a paid tier appear later?</summary><p class="small">There are no plans for one. A hearing test is something you take occasionally, not software you live in — charging monthly for it wouldn’t make sense, so we don’t.</p></details>
-      <details><summary>If I buy a hearing aid through a guide link, do I pay more?</summary><p class="small">There are currently no affiliate links on this site. If any are added later, no — a commission would come out of the maker’s margin, at no extra cost to you, and it would never affect what we write or the order we present options in.</p></details>
-    </div>
   </div>
 </section>
 
@@ -903,7 +857,6 @@ textarea{min-height:120px}
       <div><h4>Tests</h4><ul>
         <li><a data-nav="test">Online hearing test</a></li>
         <li><a data-nav="age">Hearing age test</a></li>
-        <li><a data-nav="pricing">Pricing — free</a></li>
       </ul></div>
       <div><h4>Guides</h4><ul>
         <li><a data-nav="audiogram">Reading an audiogram</a></li>
@@ -928,7 +881,7 @@ textarea{min-height:120px}
 (function(){
 "use strict";
 /* ---------- Router ---------- */
-var views=["home","test","age","audiogram","guide","reviews","methodology","pricing","disclaimer","privacy","terms","contact"];
+var views=["home","test","age","audiogram","guide","reviews","methodology","disclaimer","privacy","terms","contact"];
 function show(id,push){
   if(views.indexOf(id)<0) id="home";
   views.forEach(function(v){document.getElementById("view-"+v).classList.toggle("active",v===id);});
