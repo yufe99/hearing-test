@@ -37,7 +37,8 @@ NEW_PATHS = (
 FREQUENCY_PATH = "/guides/hearing-test-online-frequency/"
 COMPATIBILITY_PATH = "/audiogram-guide/"
 CANONICAL_SELF_PATHS = (HOME_PATH,) + NEW_PATHS + (FREQUENCY_PATH,)
-SITEMAP_PATHS = (HOME_PATH,) + NEW_PATHS + (FREQUENCY_PATH, "/guides/ear-test/", "/guides/hearing-test-free/", "/guides/horetest/")
+SITEMAP_PATHS = (HOME_PATH,) + NEW_PATHS + (FREQUENCY_PATH, "/guides/ear-test/", "/guides/hearing-test-free/", "/guides/horetest/",
+                 "/guides/online-hearing-test-with-audiogram/", "/guides/hearing-test-at-home/", "/guides/hearing-screening-online/")
 PAGE_PATHS = CANONICAL_SELF_PATHS + (COMPATIBILITY_PATH,)
 CRAWLERS = (
     "GPTBot",
@@ -74,7 +75,7 @@ class PageParser(HTMLParser):
             self.canonical = attributes.get("href", "")
         elif tag.lower() == "a" and attributes.get("href"):
             self.links.add(attributes["href"])
-        elif tag.lower() == "p" and not self.first_paragraph_done:
+        elif tag.lower() == "p" and not self.first_paragraph_done and "eyebrow" not in attributes.get("class", ""):
             self.in_first_paragraph = True
         elif tag.lower() == "details":
             self.faq_details += 1
@@ -503,7 +504,7 @@ def main() -> int:
                         path = path.rstrip("/") + "/"
                     actual_sitemap_paths.add(path)
                 expected_sitemap_paths = set(SITEMAP_PATHS)
-                gate.add("sitemap", "sitemap contains exactly nine URL entries", len(urls) == len(SITEMAP_PATHS), f"entries={len(urls)}")
+                gate.add("sitemap", "sitemap contains exactly the expected URL entries", len(urls) == len(SITEMAP_PATHS), f"entries={len(urls)}")
                 gate.add("sitemap", "sitemap URLs are unique", len(locations) == len(set(locations)), ", ".join(locations))
                 gate.add("sitemap", "sitemap URL set equals the canonical URLs", actual_sitemap_paths == expected_sitemap_paths, f"actual={sorted(actual_sitemap_paths)}, expected={sorted(expected_sitemap_paths)}")
                 gate.add("sitemap", "sitemap lists frequency guide URL", FREQUENCY_PATH in actual_sitemap_paths, f"paths={sorted(actual_sitemap_paths)}")
