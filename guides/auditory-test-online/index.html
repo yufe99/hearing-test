@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Free auditory test online: play pure tones from 250 Hz to 8 kHz in each ear for a quick hearing check, and learn how an online audiometry screening differs from a clinical audiometry test. Screening only, not a diagnosis." />
+<link rel="canonical" href="https://hearingtest.biz/guides/auditory-test-online/" />
+<link rel="stylesheet" href="../../assets/hearing-pages.css" />
+<title>Auditory Test Online — Free Audiometry Hearing Check</title>
+<style>
+  .tone-tool { margin-top: 30px; padding: 22px; border: 1px solid rgba(255,255,255,.28); border-radius: 12px; background: rgba(255,255,255,.1); color: #fff; }
+  .tone-tool h2 { font-size: 1.25rem; margin-bottom: 6px; }
+  .tone-tool p { color: rgba(255,255,255,.88); font-size: .95rem; }
+  .tone-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+  .tone-row .lbl { font-weight: 800; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+  .seg button, .tone-btn { min-height: 44px; padding: 9px 16px; border: 1px solid rgba(255,255,255,.55); border-radius: 8px; background: transparent; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--brand-dark); }
+  .tone-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; margin: 14px 0; }
+  .tone-btn small { display: block; font-weight: 400; font-size: .78rem; opacity: .85; }
+  .tone-btn.playing { background: #fff; color: var(--brand-dark); }
+  .tone-btn.heard { border-color: #7ee2a8; box-shadow: inset 0 0 0 1px #7ee2a8; }
+  .tone-tool input[type="range"] { width: min(260px, 60vw); accent-color: #fff; }
+  .tone-status { min-height: 1.5em; font-weight: 700; }
+  .tone-cta { display: inline-flex; align-items: center; min-height: 48px; padding: 11px 20px; border-radius: 8px; background: #fff; color: var(--brand-dark); font-weight: 800; text-decoration: none; }
+  .tone-cta:hover { text-decoration: underline; }
+</style>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-L0EG30L5WW"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L0EG30L5WW');</script></head>
+<body>
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="/"><span class="dot" aria-hidden="true">H</span>Hearing Test</a>
+    <a class="home-link" href="/">← Back to the free hearing test</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Auditory test guide</p>
+      <h1>Auditory test online: a free audiometry hearing check</h1>
+      <p class="lede">An auditory test plays pure tones at different pitches to check the softest sound you can hear in each ear. Try the tones below with headphones for a quick hearing check, then take the full free audiometry test online for a threshold result and audiogram.</p>
+
+      <div class="tone-tool" id="tone-tool">
+        <h2>Quick tone check — try it now</h2>
+        <p>Put on headphones in a quiet room. Pick an ear, tap a frequency to hear a 1.5-second pure tone, and tap again if you heard it to mark it. This is a first-screen hearing check, not a measured threshold — the full test below the guide finds your softest audible level at each pitch.</p>
+        <div class="tone-row seg" role="group" aria-label="Choose ear">
+          <span class="lbl">Ear</span>
+          <button type="button" data-ear="-1" aria-pressed="true">Left</button>
+          <button type="button" data-ear="1" aria-pressed="false">Right</button>
+          <button type="button" data-ear="0" aria-pressed="false">Both</button>
+        </div>
+        <div class="tone-grid" id="tone-grid"></div>
+        <div class="tone-row">
+          <label class="lbl" for="tone-vol">Volume</label>
+          <input type="range" id="tone-vol" min="1" max="100" value="30" />
+          <span id="tone-vol-out">30%</span>
+        </div>
+        <p class="tone-status" id="tone-status" aria-live="polite">No tone playing. Start at 1,000 Hz — the middle of the speech range.</p>
+        <a class="tone-cta" href="/#test">Take the full free audiometry test →</a>
+      </div>
+
+      <div class="facts" aria-label="Auditory test facts">
+        <div class="fact"><strong>Free</strong><span>No account or paywall</span></div>
+        <div class="fact"><strong>About 3 minutes</strong><span>Full threshold screening</span></div>
+        <div class="fact"><strong>Local in your browser</strong><span>No audio or results uploaded</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="narrow content">
+    <p>People search for this check under many names — auditory test, audiometry test online, hearing exam online, even deafness test. They all point at the same basic idea: pure tones at set frequencies, one ear at a time, to see how softly you can hear. This page explains what each term actually means, what an online version can and cannot tell you, and how to run a sensible hearing check at home.</p>
+
+    <div class="notice"><strong>Important:</strong> An online auditory test is a screening on uncalibrated consumer equipment. It can flag that an in-person evaluation is worth booking, but it is not a diagnosis, cannot confirm or rule out deafness, and cannot identify a cause. Only a licensed hearing professional can diagnose hearing conditions.</div>
+
+    <section class="section">
+      <h2>Auditory test vs audiometry: what is the difference?</h2>
+      <div class="card">
+        <p><strong>Auditory test</strong> is the plain-language umbrella term: any check of how well you hear, from a whispered-voice check to a full tone test. <strong>Audiometry</strong> is the measured, clinical version. In pure-tone audiometry, an audiologist plays calibrated tones through calibrated headphones in a sound-treated booth, finds your threshold — the softest level you reliably detect — at each frequency for each ear, and plots the result on an audiogram. Bone-conduction testing, speech audiometry and masking of the other ear may be added when the pattern needs it.</p>
+        <p>An <strong>audiometry test online</strong> borrows the shape of that procedure — tones, separate ears, thresholds, an audiogram-style chart — but your headphones, device volume and room noise are uncalibrated, so the decibel numbers are estimates, not clinical measurements. Treat a free audiometry test online as a hearing check that answers "is this worth a professional look?", not "what exactly is my hearing level?" For the chart itself, see our <a href="/guides/online-hearing-test-with-audiogram/">online hearing test with audiogram</a> guide, and for the plain ear-by-ear walkthrough, the <a href="/guides/ear-test/">ear test guide</a>.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What the frequencies and decibels mean</h2>
+      <div class="grid2">
+        <div class="card">
+          <h3>Frequency (Hz) — pitch</h3>
+          <p>Frequency is how high or low a tone is. A standard auditory test covers 250 Hz to 8,000 Hz: low tones carry the body of voices and vowel sounds, the 500–2,000 Hz range carries most of speech volume, and 2,000–8,000 Hz carries consonant clarity — the "s", "f" and "th" sounds that make speech intelligible. High frequencies usually fade first with age and noise exposure, which is why speech can sound muffled even when it is loud enough.</p>
+        </div>
+        <div class="card">
+          <h3>Decibels (dB) — level</h3>
+          <p>Your threshold at each frequency is recorded in decibels: how loud the tone had to be before you heard it. On a clinical audiogram, thresholds of about 0–25 dB HL are within the typical adult range; higher numbers mean a tone must be louder for you to detect it. Online, the dB values are relative to your device and volume setting, so compare the <em>shape</em> across frequencies and ears rather than treating any single number as exact. The <a href="/hearing-chart-guide/">hearing chart guide</a> explains how to read the axes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>How to run a reliable hearing check at home</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Headphones, quiet room.</strong> Over-ear headphones in a quiet space; background noise masks soft tones and inflates thresholds.</li>
+          <li><strong>Set the volume once.</strong> Calibrate with the 1 kHz reference tone until it is clearly audible but comfortable, then leave the volume alone for the whole test.</li>
+          <li><strong>One ear at a time.</strong> A weaker ear hides behind a stronger one when both play together — a real auditory test always separates left and right.</li>
+          <li><strong>Answer at the faintest hint.</strong> Tap as soon as you think you hear a tone, even if unsure; threshold testing is about the edge of hearing, not comfortable listening.</li>
+          <li><strong>Repeat on another day.</strong> Fatigue, congestion and room noise shift results. A pattern that repeats is worth more than a single run.</li>
+        </ul>
+        <p>Ready for measured thresholds instead of the quick tone check? <a href="/#test">Take the full free hearing test</a> — it walks each ear through the frequencies and plots your audiogram. If you would rather follow a step-by-step home routine first, see <a href="/guides/hearing-test-at-home/">how to test your hearing at home</a>.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>About "deafness test" and "hearing exam" searches</h2>
+      <div class="card">
+        <p>No online tone test can confirm or rule out deafness. Deafness and hearing loss are clinical findings that need calibrated equipment, an ear examination and often speech testing — an at-home screening can only suggest whether booking that evaluation makes sense. The same applies to a "hearing exam online": a real hearing exam includes looking in the ear canal and checking for wax, infection or eardrum problems, none of which a browser can do. If your screening shows raised thresholds, a clear gap between ears, or you notice sudden change, one-sided difficulty, persistent one-sided ringing, pain, drainage or dizziness, skip further online testing and seek prompt medical care.</p>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <h2>FAQ: auditory test questions</h2>
+      <details><summary>What is an auditory test?</summary><p class="small">An auditory test checks how well you hear, usually by playing pure tones at different frequencies, one ear at a time, and finding the softest level you can detect at each pitch. Online versions are screenings; the clinical, calibrated version is called audiometry.</p></details>
+      <details><summary>Is there a free audiometry test online?</summary><p class="small">Yes — the full test on this site is a free audiometry-style screening: pure tones for each ear, threshold estimates and an audiogram chart, with no account and nothing uploaded. Because home equipment is uncalibrated, its decibel values are approximate rather than clinical.</p></details>
+      <details><summary>How accurate is an online hearing check?</summary><p class="small">Good enough to flag a pattern worth checking professionally, especially a gap between ears or raised high-frequency thresholds that repeat across sessions. It is not accurate enough to diagnose hearing loss, grade its severity, or decide on hearing aids.</p></details>
+      <details><summary>Can an online test tell if I am deaf in one ear?</summary><p class="small">No. It can show that one ear needs much louder tones than the other, which is a reason to book an in-person evaluation promptly — sudden one-sided hearing change needs prompt medical care, not more online testing.</p></details>
+      <details><summary>Which frequencies does the test cover?</summary><p class="small">The quick tone check above plays 250 Hz to 8 kHz, the standard speech range. The full test extends further, including very high frequencies that fade first with age — though many earbuds cannot reproduce tones above 14–16 kHz.</p></details>
+      <details><summary>When should I see a professional instead?</summary><p class="small">If thresholds sit above the typical range at speech frequencies, if the two ears differ clearly, or if you have sudden hearing change, one-sided ringing, ear pain, drainage or dizziness. A professional audiometry exam adds calibrated equipment, bone conduction and an ear examination.</p></details>
+    </section>
+
+    <div class="disclaimer" role="note">
+      <span class="ic" aria-hidden="true">!</span>
+      <div><strong>Medical disclaimer:</strong> This website provides a hearing screening tool and general information only. It is not a medical service, medical advice, or a diagnosis. Results depend on headphone fit, device volume, and background noise. Seek prompt care for sudden hearing changes, one-sided hearing difficulty, persistent one-sided ringing, pain, drainage, or dizziness.</div>
+    </div>
+
+    <nav class="related" aria-label="Related hearing resources">
+      <h2>Related guides</h2>
+      <div class="related-links">
+        <a href="/">Home: free online hearing test</a>
+        <a href="/guides/ear-test/">Ear test explained</a>
+        <a href="/guides/online-hearing-test-with-audiogram/">Online hearing test with audiogram</a>
+        <a href="/guides/hearing-test-at-home/">Hearing test at home</a>
+        <a href="/hearing-chart-guide/">How to read a hearing chart</a>
+        <a href="/methodology/">How the screening method works</a>
+      </div>
+    </nav>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 Hearing Test. <a href="/">Return to the free hearing screening</a>. Screening only, never a diagnosis.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var FREQS = [
+    { hz: 250, label: "250 Hz", note: "low body" },
+    { hz: 500, label: "500 Hz", note: "vowels" },
+    { hz: 1000, label: "1,000 Hz", note: "speech core" },
+    { hz: 2000, label: "2,000 Hz", note: "speech" },
+    { hz: 4000, label: "4,000 Hz", note: "clarity" },
+    { hz: 8000, label: "8,000 Hz", note: "high detail" }
+  ];
+  var grid = document.getElementById("tone-grid");
+  var status = document.getElementById("tone-status");
+  var vol = document.getElementById("tone-vol");
+  var volOut = document.getElementById("tone-vol-out");
+  var ear = -1, ctx = null, current = null, heard = {};
+
+  FREQS.forEach(function (f) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "tone-btn";
+    b.dataset.hz = f.hz;
+    b.innerHTML = f.label + "<small>" + f.note + "</small>";
+    b.addEventListener("click", function () { toggle(f, b); });
+    grid.appendChild(b);
+  });
+
+  document.querySelectorAll(".seg button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".seg button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      ear = parseFloat(b.dataset.ear);
+      status.textContent = "Ear set to " + b.textContent.toLowerCase() + ". Tap a frequency to play its tone.";
+    });
+  });
+
+  vol.addEventListener("input", function () { volOut.textContent = vol.value + "%"; });
+
+  function stop() {
+    if (current) {
+      try { current.osc.stop(); } catch (e) {}
+      current.btn.classList.remove("playing");
+      current = null;
+    }
+  }
+
+  function toggle(f, btn) {
+    if (current && current.hz === f.hz) {
+      stop();
+      heard[f.hz] = true;
+      btn.classList.add("heard");
+      var n = Object.keys(heard).length;
+      status.textContent = "Marked " + f.label + " as heard (" + n + " of " + FREQS.length + "). " +
+        (n === FREQS.length
+          ? "All tones heard at this volume — take the full test for measured thresholds."
+          : "Try the next frequency, then the other ear.");
+      return;
+    }
+    stop();
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume();
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    var pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    osc.type = "sine";
+    osc.frequency.value = f.hz;
+    var level = Math.min(0.5, (vol.value / 100) * 0.5);
+    var t = ctx.currentTime;
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(level, t + 0.05);
+    gain.gain.setValueAtTime(level, t + 1.35);
+    gain.gain.linearRampToValueAtTime(0, t + 1.5);
+    osc.connect(gain);
+    if (pan) { pan.pan.value = ear; gain.connect(pan); pan.connect(ctx.destination); }
+    else { gain.connect(ctx.destination); }
+    osc.start(t);
+    osc.stop(t + 1.55);
+    btn.classList.add("playing");
+    current = { osc: osc, btn: btn, hz: f.hz };
+    status.textContent = "Playing " + f.label + " (" + (ear < 0 ? "left ear" : ear > 0 ? "right ear" : "both ears") +
+      "). Tap the button again if you heard it.";
+    osc.onended = function () {
+      btn.classList.remove("playing");
+      if (current && current.hz === f.hz) {
+        current = null;
+        status.textContent = "Tone finished. If you heard " + f.label + ", tap it once more to mark it — or play it again.";
+      }
+    };
+  }
+})();
+</script>
+</body>
+</html>
