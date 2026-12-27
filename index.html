@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/hearing-pages.css" />
 <style>
 :root{
   --bg:#f3f4f1; --surface:#ffffff; --ink:#111111; --muted:#666666; --muted2:#6b7280; --line:#d8dad3;
@@ -177,6 +178,9 @@ footer.site a:hover{color:var(--brand);text-decoration:underline}
 .view{scroll-margin-top:90px}
 select,input[type=text],input[type=email],textarea{width:100%;font:inherit;padding:11px 13px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
 textarea{min-height:120px}
+/* assets/hearing-pages.css is shared with the guide pages; where the two disagree, the home layout keeps its own values. */
+h1{max-width:none}
+.section>p{max-width:none;color:inherit}
 </style>
 <script defer data-domain="hearingtest.biz" src="https://plausible.shipsolo.io/js/script.js"></script>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zlidozetij");</script>
@@ -250,7 +254,8 @@ textarea{min-height:120px}
   </div>
 
   <div class="col">
-    <p class="lede" style="margin-top:44px">This site offers a <strong>free online hearing screening</strong> — a quick, browser-based check that plays soft tones to each ear and plots your thresholds on an audiogram-style chart. It is completely free, with no account, no paywall and no results uploaded, and it runs entirely on your device. <strong>This is a screening, not a medical diagnosis.</strong> It indicates whether your hearing falls within a typical range and whether an in-person professional test is worth booking — it cannot diagnose hearing loss or identify a cause. Read our <a href="/guides/hearing-test-free/">guide to the free hearing test</a> to learn what it covers, how to test for free online, and when a free screening is enough, or our <a href="/guides/horetest/">h￸retest-guide på dansk (hvad er en høretest, gratis hjemmetest og hvordan du læser resultatet)</a>.</p>
+    <p class="lede" style="margin-top:44px">This site offers a <strong>free online hearing screening</strong> — a quick, browser-based check that plays soft tones to each ear and plots your thresholds on an audiogram-style chart. It is completely free, with no account, no paywall and no results uploaded, and it runs entirely on your device. <strong>This is a screening, not a medical diagnosis.</strong> It indicates whether your hearing falls within a typical range and whether an in-person professional test is worth booking — it cannot diagnose hearing loss or identify a cause. Search for it as an <strong>auditory test online</strong> and you find the same thing: a quick <strong>pass-or-refer</strong> check that answers one narrow question well — is a full professional evaluation worth booking? Read our <a href="/guides/hearing-test-free/">guide to the free hearing test</a> to learn what it covers, how to test for free online, and when a free screening is enough, or our <a href="/guides/horetest/">h￸retest-guide på dansk (hvad er en høretest, gratis hjemmetest og hvordan du læser resultatet)</a>.</p>
+    <p style="margin-top:22px">The word <strong>screening</strong> is doing real work in that phrase. Screenings exist across medicine — vision charts, blood-pressure cuffs at the pharmacy — and they share a design: cheap, quick, widely available, and deliberately limited to sorting people into “no concern found” and “worth a closer look”. A hearing screening online works the same way for hearing. Understanding that design keeps you from both over-trusting a good result and over-worrying about a flagged one.</p>
     <div class="section">
       <h2>What the tool gives you</h2>
       <p class="sec-lede">One short test, both ears, and a result you can actually use — here is everything that comes out of it.</p>
@@ -281,7 +286,7 @@ textarea{min-height:120px}
         <div class="feat"><span class="fdot" aria-hidden="true"></span><div><h3><a href="/hearing-chart-guide/">How to read a hearing chart</a></h3><p>The audiogram axes, dB levels and ear symbols, so your result makes sense at a glance.</p></div></div>
         <div class="feat"><span class="fdot" aria-hidden="true"></span><div><h3><a href="/guides/hearing-test-online-frequency/">Hearing test frequencies explained</a></h3><p>What each tested frequency means, how to test low and high pitches at home, and what frequency-specific difficulty can suggest.</p></div></div>
         <div class="feat"><span class="fdot" aria-hidden="true"></span><div><h3><a href="/guides/hearing-test-at-home/">Hearing test at home</a> <a href="/home-hearing-test/">Home hearing test</a> · <a href="/free-hearing-test-near-me/">Free hearing test near me</a> · <a href="/newborn-hearing-test/">Newborn hearing test</a> · <a href="/pediatric-hearing-test/">Pediatric hearing test</a></h3><p>How to test your hearing at home step by step — room setup, headphones, calibration, and reading the result.</p></div></div>
-        <div class="feat"><span class="fdot" aria-hidden="true"></span><div><h3><a href="/guides/hearing-screening-online/">Hearing screening online explained</a></h3><p>What an online hearing screening (auditory test) can and cannot tell you, and when to book a professional test.</p></div></div>
+        <div class="feat"><span class="fdot" aria-hidden="true"></span><div><h3><a href="/">Hearing screening online, explained on this page</a></h3><p>What an online hearing screening (an auditory test online) can and cannot tell you, and when to book a professional test.</p></div></div>
       </div>
     </div>
 
@@ -293,6 +298,7 @@ textarea{min-height:120px}
         <div class="how-item"><span class="hn">2</span><div><h3>Listen &amp; tap</h3><p>Soft pure tones play one ear at a time, from low bass to high treble. Tap “I hear it” or “I don’t hear it” — the test finds the softest level you can detect at each pitch.</p></div></div>
         <div class="how-item"><span class="hn">3</span><div><h3>See your audiogram</h3><p>Your thresholds are plotted for each ear, with a plain-English summary, a downloadable report, and clear next steps.</p></div></div>
       </div>
+      <p style="margin-top:22px">The test uses <strong>pure tones</strong> — single-frequency sounds with no harmonics — so each result points at one pitch rather than a blurred impression. The quick screening covers 250 Hz to 8 kHz, the band that carries most of speech; the full test runs from 125 Hz to 20 kHz. Every pitch is measured in both ears and compared against one reference band: thresholds inside the shaded 0–25 dB band sit within the typical screening range, and points below it flag that pitch for professional follow-up.</p>
     </div>
 
     <div class="section">
@@ -317,8 +323,12 @@ textarea{min-height:120px}
       <h2>Accuracy and limits</h2>
       <p class="sec-lede">We would rather be straight about what a browser test can do than oversell it.</p>
       <p><strong>This is a screening, not a diagnosis.</strong> It indicates whether your hearing falls within a typical range and whether an in-person test is worth booking. It cannot diagnose hearing loss or any other condition, identify a cause, or rule problems out — a normal result is not a clean bill of health.</p>
+      <p><strong>A screening and a diagnostic exam ask different questions.</strong> A screening asks whether you hear tones at levels within the typical range, and answers pass or refer with a chart showing where any concern sits. A diagnostic audiology exam asks how much difference there is, where in the ear it arises, and what to do about it — which needs calibrated equipment in a sound-treated booth, a visual inspection of the ear canal, bone-conduction testing to separate outer- and middle-ear causes from inner-ear ones, and speech testing to measure understanding rather than detection. No website can do any of that through your headphones, and any online test claiming to diagnose is overclaiming. The two steps are partners: screening decides who should get the exam, and the exam decides what the screening result actually means.</p>
       <p><strong>Your headphones and room are part of the measurement.</strong> Clinics use calibrated audiometers in sound-treated booths; this test cannot know your exact playback level, and headphone response and fit vary by model. Background noise masks soft tones, especially low ones. Treat the numbers as an indication, and compare like-for-like: same headphones, same device, similar quiet room.</p>
       <p><strong>Very high tones depend on your hardware.</strong> Many earbuds and speakers roll off above 14–16 kHz no matter how good your hearing is, so a “no response” at the top of the range may say more about your headphones than your ears.</p>
+      <p><strong>Several causes produce similar screening charts.</strong> Earwax, infection, noise damage and inner-ear change can all show up as raised thresholds at the same pitches. Only an in-person evaluation can separate them, which is why a screening never names a cause.</p>
+      <p><strong>Detecting a tone is not the same as understanding speech.</strong> Hearing a quiet tone in silence differs from following conversation in a busy room. The screening measures detection only, so a passed result does not rule out difficulty understanding speech in noise — that is something a diagnostic exam tests directly.</p>
+      <p><strong>A pass is not a guarantee.</strong> Screenings sample; they do not exhaust. If everyday hearing troubles you despite a pass, trust the symptom and get evaluated.</p>
       <p><strong>Some symptoms should skip the test entirely.</strong> Sudden hearing change, difficulty in one ear only, persistent one-sided ringing, ear pain, drainage or dizziness — see a medical professional promptly rather than testing online. The full reasoning is on the <a href="#" data-nav="methodology">methodology page</a>.</p>
     </div>
 
@@ -410,6 +420,8 @@ textarea{min-height:120px}
         <li><strong>Sudden hearing change, one-sided difficulty, persistent one-sided ringing, ear pain, drainage or dizziness</strong> — seek prompt medical care rather than testing online.</li>
         <li><strong>You want a diagnosis.</strong> Only calibrated equipment in a sound-treated room can measure your thresholds properly and explain what — if anything — would help.</li>
       </ul>
+      <p><strong>If you pass and have no symptoms</strong>, file the result as your baseline and repeat it every year or two under similar conditions — same room, same headphones — or sooner if you notice a difference. Protect what you have while you wait: keep headphone volume moderate and use hearing protection around loud noise.</p>
+      <p><strong>A refer result is the screening doing its job, not bad news in itself.</strong> Many of the causes it flags are treatable, and only a diagnostic exam can say which one applies to you. Book the evaluation with an audiologist or other licensed hearing professional and bring the downloaded report, so the professional can start from your chart rather than from zero.</p>
       <button class="btn btn-primary" data-nav="test">Take the free screening first →</button>
     </div>
 
@@ -423,10 +435,14 @@ textarea{min-height:120px}
 
     <div class="section faq">
       <h2>Common questions</h2>
-      <details><summary>Is this the same as a hearing test at a clinic?</summary><p class="small">No. A professional evaluation uses calibrated equipment in a sound-treated room and can diagnose the type and cause of any hearing difficulty. This is a screening: it indicates whether your hearing falls within a typical range and whether an in-person test is worth booking. It never gives a diagnosis.</p></details>
+      <details><summary>Is this the same as a hearing test at a clinic?</summary><p class="small">No. A professional evaluation uses calibrated equipment in a sound-treated room, inspects the ear canal, uses bone-conduction testing to separate outer- and middle-ear causes from inner-ear ones, and tests speech understanding — and it can diagnose the type and cause of any hearing difficulty. This is a screening: it indicates whether your hearing falls within a typical range and whether an in-person test is worth booking. It never gives a diagnosis.</p></details>
       <details><summary>Why do my results change between headphones?</summary><p class="small">Because headphone frequency response and fit differ, and this test cannot know your exact playback level. Treat results as an indication and compare like-for-like: same headphones, same device, similar quiet room.</p></details>
       <details><summary>Can children take this test?</summary><p class="small">The test is designed for adults. If you are concerned about a child’s hearing, please arrange a professional paediatric hearing assessment rather than relying on an online screening.</p></details>
       <details><summary>What if one ear scores very differently from the other?</summary><p class="small">A clear difference between ears is one of the things professionals take seriously. Our results page flags it and recommends an in-person evaluation — please don’t ignore a one-sided change, sudden change, ringing in one ear, dizziness or ear pain; seek medical care promptly for those.</p></details>
+      <details><summary>What exactly is a hearing screening?</summary><p class="small">A quick pass-or-refer check. It samples whether you can hear tones at levels typical for everyday hearing and flags results that merit a full evaluation. It is a triage answer, not a verdict — it does not identify a cause or diagnose a condition.</p></details>
+      <details><summary>Who is an online hearing screening for?</summary><p class="small">Adults who notice they ask people to repeat themselves, turn the TV up louder than others prefer, or lose conversation in a busy room; anyone who wants a baseline to compare against next year; and anyone unsure whether a clinic visit is worth booking, for whom it is a low-cost triage step. It is not a substitute where an exam is required — for children, for workers in regulated noise-exposure programs, and for anyone whose clinician has ordered a diagnostic evaluation.</p></details>
+      <details><summary>What does a “refer” result mean?</summary><p class="small">That the screening found thresholds outside the typical range, or a clear difference between your ears, and a full in-person evaluation is recommended. It is the screening doing its job — not a diagnosis of hearing loss, and not a diagnosis of any specific condition.</p></details>
+      <details><summary>How often should I repeat an online screening?</summary><p class="small">For most adults, every year or two under the same conditions is enough to spot change — same room, same headphones — or sooner if you notice a difference in everyday hearing. Sudden changes, one-sided difficulty, persistent ringing, pain, drainage or dizziness need prompt medical care instead.</p></details>
     </div>
   </div>
 </section>
