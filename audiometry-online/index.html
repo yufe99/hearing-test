@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Free audiometry online: a pure-tone audiometry test online that finds the softest tone you can hear from 125 Hz to 8 kHz in each ear and plots it on an audiogram with the speech banana. Screening only, not a diagnosis." />
+<link rel="canonical" href="https://hearingtest.biz/audiometry-online/" />
+<link rel="stylesheet" href="../assets/hearing-pages.css" />
+<title>Audiometry Online — Free Audiometry Test Online With Audiogram</title>
+<style>
+  .aud-tool{margin-top:30px;padding:24px;border:1px solid rgba(255,255,255,.3);border-radius:14px;background:rgba(255,255,255,.1);color:#fff}
+  .aud-tool h2{font-size:1.3rem;margin-bottom:6px}
+  .aud-tool p{color:rgba(255,255,255,.9);font-size:.96rem}
+  .aud-tool .warn{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px dashed rgba(255,255,255,.55);border-radius:10px;font-size:.93rem;margin:14px 0}
+  .aud-btn{min-height:50px;padding:12px 22px;border:1px solid rgba(255,255,255,.6);border-radius:9px;background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+  .aud-btn:hover:not(:disabled){background:rgba(255,255,255,.16)}
+  .aud-btn:disabled{opacity:.38;cursor:not-allowed}
+  .aud-btn.primary{background:#fff;color:var(--brand-dark);border-color:#fff}
+  .aud-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0 4px}
+  .aud-status{min-height:1.6em;font-weight:700;margin-top:14px}
+  .aud-progress{height:8px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;margin:14px 0 6px}
+  .aud-progress i{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .35s}
+  .aud-meta{display:flex;justify-content:space-between;gap:12px;font-size:.88rem;color:rgba(255,255,255,.85);font-weight:700}
+  .aud-big{font-size:1.5rem;font-weight:800;letter-spacing:-.01em;margin:10px 0 2px}
+  .aud-results{background:#fff;color:var(--ink);border-radius:12px;padding:20px;margin-top:18px}
+  .aud-results h3{margin-bottom:4px}
+  .aud-results p,.aud-results li{color:#33352f;font-size:.95rem}
+  .aud-results table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem}
+  .aud-results th,.aud-results td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+  .aud-results th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .aud-chart{width:100%;height:auto;display:block;background:#fbfbF8;border:1px solid var(--line);border-radius:10px}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.9rem;font-weight:700;margin:10px 0 0}
+  .legend .r{color:#c0392b}.legend .l{color:#1d5fae}.legend .b{color:#8a6d1a}
+  .freq-table{width:100%;border-collapse:collapse;font-size:.96rem}
+  .freq-table th,.freq-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .freq-table th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .banana-fig{margin:0}
+  .banana-fig figcaption{font-size:.9rem;color:var(--muted);margin-top:10px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .redflag{border-left:5px solid #c0392b}
+  .redflag strong{color:#8f2a1e}
+  @media(max-width:760px){.two-col{grid-template-columns:1fr}.aud-tool{padding:20px 16px}.aud-btn{flex:1}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is audiometry, in plain words?","acceptedAnswer":{"@type":"Answer","text":"Audiometry measures the softest pure tone you can hear at each pitch, one ear at a time. Those softest levels are your thresholds, and plotted together they form an audiogram. The clinical version uses calibrated headphones in a sound-treated booth; this page borrows the same method for a home screening."}},
+{"@type":"Question","name":"Why does 0 dB on an audiogram not mean silence?","acceptedAnswer":{"@type":"Answer","text":"Zero dB HL is the average threshold of young adults with healthy hearing, not the absence of sound. Some people hear tones below 0 dB, which is why audiograms start at -10 dB. Every 10 dB step is a tenfold change in sound intensity."}},
+{"@type":"Question","name":"I can hear people talking but cannot make out the words. Why?","acceptedAnswer":{"@type":"Answer","text":"Vowels carry the loudness of speech and sit at low frequencies, while consonants like s, f and th carry the meaning and sit at high frequencies. When high frequencies fade first, voices stay loud enough but words blur together — fifty sounds like fifteen."}},
+{"@type":"Question","name":"Can an online audiometry test replace a clinic test?","acceptedAnswer":{"@type":"Answer","text":"No. Home headphones are not calibrated, the room is not sound-treated, and a browser cannot do bone conduction, masking, speech testing or an ear examination. An online test is a screening that tells you whether a clinic visit is worth booking."}},
+{"@type":"Question","name":"My tinnitus sounds like the test tone. What do I do?","acceptedAnswer":{"@type":"Answer","text":"This is common at 4,000-8,000 Hz. Answer only when you are sure the tone came from the headphone, and if the ringing swallows the tone completely, mark it as not heard and note that frequency — a professional can use pulsed or warble tones that stand out from tinnitus."}},
+{"@type":"Question","name":"How often should I retest?","acceptedAnswer":{"@type":"Answer","text":"Once is a snapshot. If the shape looks borderline, repeat on a different day with the same headphones and compare the pattern, not single numbers. Adults with a normal result and no symptoms are usually rechecked every few years, or sooner after noise exposure or any sudden change."}}
+]}
+</script>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-L0EG30L5WW"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L0EG30L5WW');</script></head>
+<body>
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="/"><span class="dot" aria-hidden="true">H</span>Hearing Test</a>
+    <a class="home-link" href="/">← Back to the free hearing test</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Pure-tone audiometry · free · no sign-in</p>
+      <h1>Audiometry online: the softest tone you can hear, ear by ear</h1>
+      <p class="lede">This is a real threshold hunt, not a row of beeps to tap. Like a clinic audiometry test, it starts at 1,000 Hz, walks each ear from 125 Hz to 8,000 Hz, steps down 10 dB when you hear a tone and up 5 dB when you don't, and only settles on a threshold once you've caught the same soft level twice. Your result is plotted on an audiogram with the speech banana drawn in, so you can see which everyday sounds sit above your line and which have slipped below it.</p>
+
+      <div class="aud-tool" id="aud-tool">
+        <h2>Free audiometry test online</h2>
+        <div class="warn"><span aria-hidden="true">🎧</span><span><strong>Headphones on, door closed.</strong> Over-ear wired headphones beat earbuds here — earbuds roll off the 125 Hz tone and leak room noise in. Take hearing aids out. If a fridge, fan or traffic is audible, it will swallow the softest low tones and your thresholds will look worse than they are.</span></div>
+
+        <div id="aud-cal">
+          <p><strong>Step 1 — set your volume once.</strong> Play the 1,000 Hz reference tone and turn your device volume until it is clearly audible but nowhere near loud — roughly the level of a person speaking across a desk. Then don't touch the volume again. Every threshold below is measured against this setting, so changing it halfway quietly rewrites your results.</p>
+          <div class="aud-row">
+            <button type="button" class="aud-btn" id="aud-ref">▶ Play 1,000 Hz reference</button>
+            <button type="button" class="aud-btn primary" id="aud-start" disabled>Volume set — start the test</button>
+          </div>
+          <p class="aud-status" id="aud-cal-status" aria-live="polite">About 3–4 minutes for both ears. Nothing is uploaded; the tones are made in your browser.</p>
+        </div>
+
+        <div id="aud-test" hidden>
+          <div class="aud-meta"><span id="aud-where">Right ear</span><span id="aud-count"></span></div>
+          <div class="aud-progress" aria-hidden="true"><i id="aud-bar"></i></div>
+          <p class="aud-big" id="aud-freq">1,000 Hz</p>
+          <p id="aud-hint">Press play, then answer honestly — even a faint, maybe-I-imagined-it tone counts as heard. Guessing when you heard nothing pushes your threshold down and flatters the result, which helps nobody.</p>
+          <div class="aud-row">
+            <button type="button" class="aud-btn primary" id="aud-play">▶ Play tone</button>
+            <button type="button" class="aud-btn" id="aud-heard" disabled>I heard it</button>
+            <button type="button" class="aud-btn" id="aud-missed" disabled>I didn't hear it</button>
+          </div>
+          <p class="aud-status" id="aud-status" aria-live="polite"></p>
+        </div>
+
+        <div id="aud-results" class="aud-results" hidden></div>
+      </div>
+
+      <div class="facts" aria-label="Audiometry test facts">
+        <div class="fact"><strong>125 Hz – 8 kHz</strong><span>Seven pitches, each ear separately</span></div>
+        <div class="fact"><strong>Down 10, up 5</strong><span>The clinic staircase, not a volume slider</span></div>
+        <div class="fact"><strong>Screening only</strong><span>Relative dB — not a diagnosis</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="narrow content">
+    <p>Most people meet audiometry backwards: something feels off — the TV creeping up, a partner repeating themselves, ringing after a concert — and only then do they go looking for the test with the beeps and the booth. This page is the kitchen-table version of that test, plus the explanation nobody gives you while you're sitting in the booth pressing the button. If you only want a quick "can I hear these pitches at all" check, our <a href="/guides/auditory-test-online/">auditory test online</a> page is the shorter stop. This page goes further: it finds thresholds and teaches you to read them.</p>
+
+    <div class="notice"><strong>Before the numbers:</strong> this is a screening on uncalibrated equipment. The decibel values are relative to the volume you set in step 1, not clinical dB HL measured against a calibrated audiometer. Read the <em>shape</em> — slope, gaps between ears, where you sit against the speech banana — and treat any single number as ±10 dB at best. Screening only, not a diagnosis.</div>
+
+    <section class="section">
+      <h2>What audiometry actually measures</h2>
+      <div class="card">
+        <p>Sound takes a specific road into you: down the ear canal, across the eardrum, through three tiny bones (malleus, incus, stapes — the hammer, anvil and stirrup), and into the cochlea, a snail-shaped, fluid-filled spiral lined with hair cells. Different places along that spiral answer to different pitches: the stiff base near the entrance handles high frequencies, the floppy tip handles low ones, like piano strings laid out in a coil. That whole route — canal, eardrum, bones, cochlea — is <strong>air conduction</strong>, and it is what the tones above test.</p>
+        <p>Why pure tones, one pitch at a time, instead of just playing speech and asking if you follow? Because speech is forgiving. Your brain fills gaps from context, lip movement and guesswork, so you can "hear fine" in conversation while a whole slice of pitch is already gone. A single sine tone at 4,000 Hz offers no context to hide behind. Either the hair cells responsible for that pitch fire at a given loudness, or they don't.</p>
+        <p>Your <strong>threshold</strong> at each pitch is the softest level you reliably catch — in clinic terms, the level you respond to about half the times it's presented on the way up. That's why the staircase above keeps crossing the same level from below: one lucky guess shouldn't count, and one moment of inattention shouldn't either. Fourteen thresholds later — seven pitches, two ears — you have the raw material of an audiogram.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>A tour of the seven pitches, 125 Hz to 8,000 Hz</h2>
+      <p>Clinics test octaves — each step doubles the frequency — because the cochlea is organised logarithmically, not linearly. Here is what each stop on the dial corresponds to in ordinary life:</p>
+      <div class="card">
+        <table class="freq-table">
+          <thead><tr><th>Pitch</th><th>Where you meet it</th><th>What it carries</th></tr></thead>
+          <tbody>
+            <tr><td><strong>125 Hz</strong></td><td>A fridge hum, the lowest note of a bass guitar, thunder's rumble</td><td>Almost no speech. Mostly a canary: if this threshold alone is raised, suspect room noise or earbuds that can't reproduce it before suspecting your ears.</td></tr>
+            <tr><td><strong>250 Hz</strong></td><td>The body of a deep male voice, a cat's purr</td><td>Vowel warmth. The "m" and "u" sounds live down here — the first things to vanish when low frequencies dip, which is rare.</td></tr>
+            <tr><td><strong>500 Hz</strong></td><td>Middle C is 261 Hz; this is the octave above</td><td>The bulk of vowel loudness. Lose this region and voices don't just blur, they go quiet.</td></tr>
+            <tr><td><strong>1,000 Hz</strong></td><td>A phone's dial tone is close; so is a microwave's beep</td><td>The centre of speech and the reference pitch audiologists start with — easy to hear, hard to confuse with tinnitus, a good warm-up.</td></tr>
+            <tr><td><strong>2,000 Hz</strong></td><td>A doorbell, a kettle starting to whistle</td><td>The hinge between loudness and clarity. Thresholds here strongly predict how well speech survives background noise.</td></tr>
+            <tr><td><strong>4,000 Hz</strong></td><td>Birdsong, the hiss in "s", cutlery on a plate</td><td>Consonant detail — and the classic noise-damage notch. Years of power tools, concerts or loud earbuds often carve a dip exactly here first.</td></tr>
+            <tr><td><strong>8,000 Hz</strong></td><td>The "f" and "th" sounds, a cricket, the top shimmer of cymbals</td><td>The finest speech detail and usually the first casualty of age. Many people lose 8 kHz years before they notice anything in conversation.</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:16px">Why do the high pitches go first? Two reasons. The hair cells at the base of the cochlea — the high-frequency end — meet every sound first, including the loud ones, so they accumulate the most wear. And they have the least blood supply margin. Age-related loss and noise damage both start there and march down the spiral over years, which is why the classic audiogram slopes downhill to the right, and why the earliest symptom is never "things are quiet" but "people mumble."</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Reading the audiogram — and the speech banana</h2>
+      <div class="card">
+        <p>An audiogram is drawn upside-down compared with most graphs, and that trips everyone up the first time. <strong>Across</strong> is pitch, low on the left, high on the right. <strong>Down</strong> is loudness: −10 dB at the top, 90 dB or more at the bottom. Down is worse. A threshold plotted near the top means you caught a whisper-soft tone; near the bottom means the tone had to be shouted. The right ear is marked with red circles (○), the left with blue crosses (×) — a convention so universal that audiologists read each other's charts at a glance. Thresholds between <strong>0 and 20 dB</strong> are generally counted as the normal adult range (some clinics draw the line at 25). And 0 dB is not silence: it's the average threshold of healthy young ears, which is why the chart starts at −10 — plenty of young people hear below zero.</p>
+        <figure class="banana-fig">
+          <svg class="aud-chart" viewBox="0 0 680 430" role="img" aria-label="Audiogram axes with the speech banana: the banana-shaped region between about 250 and 8000 hertz where everyday speech sounds fall, with consonants s, f and th at the high-frequency end.">
+            <rect x="70" y="30" width="540" height="72" fill="#e6f2e4"></rect>
+            <text x="78" y="50" font-size="13" fill="#3c6b34" font-weight="700">0–20 dB: typical adult range</text>
+            <g stroke="#ddd8cc" stroke-width="1">
+              <path d="M70 30H610M70 66H610M70 102H610M70 138H610M70 174H610M70 210H610M70 246H610M70 282H610M70 318H610M70 354H610M70 390H610"/>
+              <path d="M70 30V390M160 30V390M250 30V390M340 30V390M430 30V390M520 30V390M610 30V390"/>
+            </g>
+            <polygon points="160,156 250,120 340,102 430,120 520,138 610,174 610,264 520,246 430,228 340,210 250,228 160,246" fill="rgba(230,190,60,.45)" stroke="#b98f1c" stroke-width="2"></polygon>
+            <g font-size="17" font-weight="800" fill="#6b5410" text-anchor="middle">
+              <text x="185" y="208">m</text><text x="222" y="188">u</text><text x="300" y="168">a</text>
+              <text x="392" y="152">i</text><text x="468" y="178">sh</text><text x="542" y="168">s</text>
+              <text x="578" y="152">f</text><text x="598" y="196">th</text>
+            </g>
+            <g font-size="13" fill="#62645f">
+              <text x="70" y="412" text-anchor="middle">125</text><text x="160" y="412" text-anchor="middle">250</text>
+              <text x="250" y="412" text-anchor="middle">500</text><text x="340" y="412" text-anchor="middle">1k</text>
+              <text x="430" y="412" text-anchor="middle">2k</text><text x="520" y="412" text-anchor="middle">4k</text>
+              <text x="610" y="412" text-anchor="middle">8k Hz</text>
+              <text x="60" y="35" text-anchor="end">−10</text><text x="60" y="107" text-anchor="end">10</text>
+              <text x="60" y="179" text-anchor="end">30</text><text x="60" y="251" text-anchor="end">50</text>
+              <text x="60" y="323" text-anchor="end">70</text><text x="60" y="395" text-anchor="end">90 dB</text>
+            </g>
+          </svg>
+          <figcaption>The speech banana: where the sounds of everyday conversation fall on an audiogram. Vowels (m, u, a) sit low and loud; the consonants that carry meaning (s, f, th) sit high and soft — the first to drop below a sloping threshold line.</figcaption>
+        </figure>
+        <p style="margin-top:16px">The shaded shape is the <strong>speech banana</strong> — audiologists really call it that, because when you plot where each speech sound lands in pitch and loudness, the cloud of letters bends like a banana. The logic is simple and a little cruel. Vowels are loud and low: "a" and "u" carry most of the energy in your voice, which is why you can hear that someone is talking through a wall. Consonants are quiet and high: the "s" in "sue," the "f" in "fifty," the "th" in "thin" are little puffs of high-frequency noise, 20–30 dB softer than the vowels around them. They are also where the meaning lives.</p>
+        <p>So picture a threshold line that sits at 10 dB on the left but slides down to 45 dB at 4,000–8,000 Hz — the classic slope. That line cuts straight through the banana's tail. The vowels still land above the line (audible), while s, f and th fall below it (gone). The result is a very specific kind of confusion: <em>fifty</em> vs <em>fifteen</em>, <em>cap</em> vs <em>cat</em> vs <em>cash</em>, <em>thin</em> vs <em>fin</em> vs <em>sin</em>, plurals losing their final "s," a grandchild's high voice harder to follow than a son's low one, and the TV loud enough for the neighbours yet still not clear. If that paragraph sounds familiar, your audiogram probably slopes — and the test above will show it. For a slower walk through chart patterns, see <a href="/hearing-chart-guide/">how to read a hearing chart</a>.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Kitchen table vs sound booth: what a clinic adds</h2>
+      <p>An honest comparison, because the gap between this page and a real audiometry appointment is exactly where misread results come from:</p>
+      <div class="two-col">
+        <div class="card">
+          <h3>At home, on this page</h3>
+          <ul>
+            <li><strong>Your headphones, unmeasured.</strong> Consumer headphones are tuned for music, not flat response — many boost bass and dip somewhere in the treble. A dip at 4 kHz in the headphone looks exactly like a dip at 4 kHz in you.</li>
+            <li><strong>Volume set by feel.</strong> Step 1 anchors everything to "clearly audible," which varies by person and by day. That's why the dB here are relative, and why comparing your number with a friend's number means little.</li>
+            <li><strong>Your room is in the test.</strong> A fridge at 40 dB, traffic through a window, a computer fan — ambient noise masks soft tones, worst at low frequencies. Thresholds come out looking worse than they are.</li>
+            <li><strong>Cross-hearing.</strong> Play a loud tone into a weak ear and the good ear may pick it up through the skull, flattering the weak ear's result. A browser can't prevent this.</li>
+            <li><strong>You are the button-presser and the judge.</strong> Anticipation, guessing and tinnitus that mimics the tone all bend thresholds. (The test above slips in two silent check tones to catch reflexive "heard it" answers — clinics do the same kind of reliability check.)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>In a clinic</h3>
+          <ul>
+            <li><strong>Calibrated audiometer and headphones</strong> (classically TDH-39 supra-aural phones or insert earphones), checked against reference standards so 40 dB means the same in every clinic on Earth.</li>
+            <li><strong>A sound-treated booth</strong> quiet enough that the room contributes nothing — often below 20 dBA inside.</li>
+            <li><strong>Bone conduction:</strong> a small vibrator pressed behind the ear sends tone through the skull, bypassing canal and eardrum. Comparing air vs bone thresholds separates a blockage problem (wax, fluid, stiff bones) from a cochlea problem — a distinction no headphone test can make, and one that decides treatment.</li>
+            <li><strong>Masking:</strong> noise played into the better ear so it can't secretly answer for the worse one.</li>
+            <li><strong>Speech audiometry:</strong> the softest level you can repeat words (speech reception threshold) and how many words you get right at a comfortable loudness — the real-world score the banana predicts.</li>
+            <li><strong>Eyes and instruments:</strong> an otoscope look at the canal and eardrum, often tympanometry for middle-ear pressure. Wax alone explains a surprising share of "hearing loss."</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:16px">None of that makes the home version useless. It makes it a <em>screening</em>: good at answering "is there a pattern here worth a professional look?" — a slope, a one-sided gap, thresholds repeatedly below the banana — and not equipped to answer "what exactly is wrong and what should I buy?" Anyone selling you hearing aids off a browser test is skipping the part where the diagnosis happens. Our <a href="/methodology/">methodology page</a> lays out the same limits for the main test, and the <a href="/guides/online-hearing-test-with-audiogram/">audiogram guide</a> covers what the chart can legitimately show.</p>
+    </section>
+
+    <section class="section">
+      <h2>Getting a cleaner result on a second run</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Same headphones, same volume habit, different day.</strong> A shape that repeats is signal; a single odd threshold is weather. Congestion, a head cold, fatigue and a recent loud concert (temporary threshold shift can last a day or two) all move results.</li>
+          <li><strong>Quiet beats expensive.</strong> A modest wired headphone in a silent room at midnight beats flagship earbuds next to a dishwasher. Turn off noise cancelling if it pumps or hisses — the hiss is itself a masker.</li>
+          <li><strong>Answer at the faintest hint, but don't invent tones.</strong> Threshold lives at the edge where you're right about half the time. If you wait until you're certain, every threshold reads 5–10 dB worse than it is; if you guess, the silent checks will catch it.</li>
+          <li><strong>Compare ears before comparing numbers.</strong> The most trustworthy thing a home test measures is asymmetry, because both ears share the same headphones, volume and room. A consistent 15 dB-plus gap at the same pitch is worth a clinic visit even if both sides look "okay."</li>
+          <li><strong>Write the shape down.</strong> "Right ear slopes after 2k, left flat, both fine below 1k" is a sentence you can hand to a professional. A screenshot of the chart above works too.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>When to skip the test and see a doctor</h2>
+      <div class="card redflag">
+        <p><strong>Sudden hearing loss is an emergency, not a wait-and-see.</strong> If hearing drops in one ear over hours or a couple of days — sometimes with ringing, fullness or dizziness — that is sudden sensorineural hearing loss until proven otherwise, and treatment works best within the first days. Same-day medical care, not another online retest. The same urgency applies to hearing change after a head injury or a very loud blast.</p>
+        <p>Book a prompt in-person evaluation, rather than more screening, if any of these apply:</p>
+        <ul>
+          <li>One ear clearly worse than the other, especially if it's new</li>
+          <li>Ringing in one ear only, or ringing that pulses with your heartbeat</li>
+          <li>Ear pain, drainage, bleeding, or a feeling of blockage that doesn't clear</li>
+          <li>Dizziness or balance problems alongside hearing change</li>
+          <li>Thresholds repeatedly sitting below the speech banana at 500–4,000 Hz</li>
+          <li>A child who isn't responding to sound or whose speech is delayed — children's testing is a different discipline entirely (see our <a href="/pediatric-hearing-test/">pediatric hearing test</a> notes)</li>
+        </ul>
+        <p>And the ordinary, non-urgent trigger: you ran this test because conversation has been getting harder. That reason alone is enough. A clinic audiogram takes about twenty minutes, and knowing your actual thresholds — including bone conduction — is what every later decision, from wax removal to hearing aids, hangs on. If cost is the barrier, our <a href="/free-hearing-test-near-me/">free hearing test near me</a> guide covers where low-cost screenings usually hide.</p>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <h2>Questions people actually ask about audiometry</h2>
+      <details><summary>What is audiometry, in plain words?</summary><p class="small">Measuring the softest pure tone you can hear at each pitch, one ear at a time. Those softest levels are your thresholds; plotted together they're an audiogram. The clinic version adds calibrated equipment, a sound booth, bone conduction and speech testing — this page borrows the method for a home screening.</p></details>
+      <details><summary>Why does 0 dB on an audiogram not mean silence?</summary><p class="small">Zero dB HL is defined as the average threshold of young adults with healthy hearing. It's a reference line, not an absence of sound — which is why audiograms start at −10 dB and plenty of young ears plot below zero. Each 10 dB step down the chart is a tenfold increase in sound intensity, so a 40 dB threshold means a tone needs roughly ten thousand times the intensity of a 0 dB one.</p></details>
+      <details><summary>I can hear people talking but can't make out the words. Why?</summary><p class="small">Because loudness and clarity live at different pitches. Vowels are loud and low-frequency; the consonants that distinguish "fifty" from "fifteen" are soft and high-frequency. When high pitches fade first — the usual pattern — voices stay audible while meaning blurs, especially in noise or with high voices. The speech banana section above shows exactly where the cut happens.</p></details>
+      <details><summary>Can an online audiometry test replace a clinic test?</summary><p class="small">No, and be suspicious of any site that says otherwise. Home headphones aren't calibrated, rooms aren't sound-treated, and a browser can't do bone conduction, masking, speech audiometry or look in your ear. What it can do — reliably enough to matter — is show a slope, an asymmetry, or thresholds under the banana, any of which earns a clinic visit.</p></details>
+      <details><summary>My tinnitus sounds exactly like the test tone. What do I do?</summary><p class="small">Very common at 4,000–8,000 Hz, where tinnitus often lives. Answer "heard" only when you're confident the tone came from the headphone — test tones here start and stop cleanly, while tinnitus doesn't. If the ringing swallows a pitch completely, mark it not heard and note the frequency; professionals use pulsed or warbling tones precisely so they stand out from tinnitus.</p></details>
+      <details><summary>Why did the test start at 1,000 Hz instead of the lowest pitch?</summary><p class="small">Because clinics do. 1,000 Hz is the easiest tone to recognise and the least likely to be masked by room noise or confused with tinnitus, so it's the warm-up that teaches your ear the task. The order then climbs to the high pitches and comes back down for the lows — the same sequence used above.</p></details>
+      <details><summary>How often should I retest?</summary><p class="small">Once is a snapshot. Borderline shape? Repeat on another day with the same headphones and compare patterns, not single numbers. A normal result with no symptoms usually needs no recheck for a few years — sooner after significant noise exposure, and immediately if anything changes suddenly or on one side only.</p></details>
+      <details><summary>Do I need special headphones?</summary><p class="small">No — but wired over-ear headphones in a quiet room will give the cleanest result. Earbuds struggle at 125 Hz and leak room noise; Bluetooth adds its own processing and sometimes a faint hiss. Whatever you use, use the same pair when you retest, so you're comparing your ears rather than your gear.</p></details>
+    </section>
+
+    <div class="disclaimer" role="note">
+      <span class="ic" aria-hidden="true">!</span>
+      <div><strong>Medical disclaimer:</strong> This page provides a hearing screening and general information only — screening only, not a diagnosis, and not medical advice. Results depend on headphone fit and frequency response, device volume, and background noise, and the decibel values are relative rather than clinically calibrated. Only a licensed hearing professional with calibrated equipment can diagnose hearing conditions. Seek prompt care for sudden hearing loss, one-sided hearing difficulty or ringing, pain, drainage, or dizziness.</div>
+    </div>
+
+    <nav class="related" aria-label="Related hearing resources">
+      <h2>Keep going</h2>
+      <div class="related-links">
+        <a href="/">Free online hearing test</a>
+        <a href="/guides/auditory-test-online/">Auditory test online (quick tone check)</a>
+        <a href="/hearing-chart-guide/">How to read a hearing chart</a>
+        <a href="/guides/online-hearing-test-with-audiogram/">Online hearing test with audiogram</a>
+        <a href="/guides/hearing-test-online-frequency/">Hearing test frequencies explained</a>
+        <a href="/methodology/">How the screening method works</a>
+        <a href="/hearing-aid-guide/">OTC vs prescription hearing aids</a>
+      </div>
+    </nav>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 Hearing Test. <a href="/">Return to the free hearing screening</a>. Screening only, never a diagnosis.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var ORDER = [1000, 2000, 4000, 8000, 500, 250, 125]; // clinic order: start mid, climb, come back down
+  var SORTED = [125, 250, 500, 1000, 2000, 4000, 8000];
+  var MIN_DB = -10, MAX_DB = 75, START_DB = 40;
+  var ctx = null;
+
+  function audio() {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+  // Relative level -> gain. 40 dB is the calibration reference the user set volume against.
+  function gainFor(db) {
+    return Math.min(0.5, 0.025 * Math.pow(10, (db - 40) / 20));
+  }
+  function playTone(hz, db, pan, seconds, done) {
+    var c = audio(), t = c.currentTime;
+    var osc = c.createOscillator(), g = c.createGain();
+    osc.type = "sine"; osc.frequency.value = hz;
+    var level = gainFor(db), dur = seconds || 1.1;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(level, t + 0.06);
+    g.gain.setValueAtTime(level, t + dur - 0.08);
+    g.gain.linearRampToValueAtTime(0, t + dur);
+    osc.connect(g);
+    if (c.createStereoPanner) {
+      var p = c.createStereoPanner(); p.pan.value = pan;
+      g.connect(p); p.connect(c.destination);
+    } else { g.connect(c.destination); }
+    osc.start(t); osc.stop(t + dur + 0.05);
+    osc.onended = function () { if (done) done(); };
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var refBtn = $("aud-ref"), startBtn = $("aud-start"), calStatus = $("aud-cal-status");
+
+  refBtn.addEventListener("click", function () {
+    refBtn.disabled = true;
+    calStatus.textContent = "Playing the 1,000 Hz reference in both ears… set your volume so it is clear but not loud.";
+    playTone(1000, START_DB, 0, 1.6, function () {
+      refBtn.disabled = false;
+      refBtn.textContent = "▶ Play reference again";
+      startBtn.disabled = false;
+      calStatus.textContent = "Happy with that volume? Leave it exactly there and start. Right ear goes first, as in a clinic.";
+    });
+  });
+
+  // ---- test state ----
+  var ears = [
+    { name: "Right ear", pan: 1, key: "right" },
+    { name: "Left ear", pan: -1, key: "left" }
+  ];
+  var results = { right: {}, left: {} };
+  var falsePositives = 0, silentChecks = 0;
+  var earIdx, freqIdx, level, lastMove, ascHits, lowestHeard, trials, catchPending, awaitingAnswer, isCatch;
+
+  function hzLabel(hz) { return hz === 1000 ? "1,000 Hz" : hz === 2000 ? "2,000 Hz" : hz === 4000 ? "4,000 Hz" : hz === 8000 ? "8,000 Hz" : hz + " Hz"; }
+
+  startBtn.addEventListener("click", function () {
+    $("aud-cal").hidden = true;
+    $("aud-results").hidden = true;
+    $("aud-test").hidden = false;
+    results = { right: {}, left: {} };
+    falsePositives = 0; silentChecks = 0;
+    earIdx = 0;
+    beginEar();
+  });
+
+  function beginEar() {
+    freqIdx = 0;
+    catchPending = true; // one silent check per ear, slipped in after 4,000 Hz
+    beginFreq();
+  }
+
+  function beginFreq() {
+    level = START_DB; lastMove = 0; ascHits = {}; lowestHeard = null; trials = 0;
+    isCatch = false; awaitingAnswer = false;
+    updatePanel("Press play when you're ready. The tone lasts about a second.");
+  }
+
+  function totalSteps() { return ears.length * ORDER.length; }
+  function doneSteps() { return earIdx * ORDER.length + freqIdx; }
+
+  function updatePanel(msg) {
+    var ear = ears[earIdx];
+    $("aud-where").textContent = ear.name;
+    $("aud-count").textContent = "Pitch " + (freqIdx + 1) + " of " + ORDER.length + " · " + (earIdx + 1) + " of 2 ears";
+    $("aud-bar").style.width = Math.round((doneSteps() / totalSteps()) * 100) + "%";
+    $("aud-freq").textContent = hzLabel(ORDER[freqIdx]);
+    $("aud-play").disabled = false;
+    $("aud-heard").disabled = true;
+    $("aud-missed").disabled = true;
+    if (msg) $("aud-status").textContent = msg;
+  }
+
+  $("aud-play").addEventListener("click", function () {
+    if (awaitingAnswer) return;
+    var ear = ears[earIdx], hz = ORDER[freqIdx];
+    $("aud-play").disabled = true;
+    $("aud-status").textContent = "Listening…";
+    var finish = function () {
+      awaitingAnswer = true;
+      $("aud-heard").disabled = false;
+      $("aud-missed").disabled = false;
+      $("aud-status").textContent = "Did you hear a tone in your " + ear.name.toLowerCase() + "?";
+    };
+    if (isCatch) {
+      // Silent check: same pause, no tone. Catches reflexive "heard it" answers.
+      setTimeout(finish, 1150);
+    } else {
+      trials++;
+      playTone(hz, level, ear.pan, 1.1, finish);
+    }
+  });
+
+  function answer(heard) {
+    if (!awaitingAnswer) return;
+    awaitingAnswer = false;
+    $("aud-heard").disabled = true;
+    $("aud-missed").disabled = true;
+
+    if (isCatch) {
+      silentChecks++;
+      if (heard) falsePositives++;
+      isCatch = false;
+      updatePanel("Thanks — continuing with the next pitch.");
+      return;
+    }
+
+    var ear = ears[earIdx], hz = ORDER[freqIdx];
+    if (heard) {
+      if (lowestHeard === null || level < lowestHeard) lowestHeard = level;
+      if (lastMove > 0) { // caught it on the way up: this is what counts
+        ascHits[level] = (ascHits[level] || 0) + 1;
+        if (ascHits[level] >= 2) return finishFreq(level);
+      }
+      if (level <= MIN_DB) return finishFreq(MIN_DB);
+      level = Math.max(MIN_DB, level - 10);
+      lastMove = -10;
+    } else {
+      if (level >= MAX_DB) return finishFreq(null); // no response at the ceiling
+      level = Math.min(MAX_DB, level + 5);
+      lastMove = 5;
+    }
+    if (trials >= 16) return finishFreq(lowestHeard);
+    updatePanel(heard ? "Heard — going softer." : "Not heard — stepping up a little.");
+  }
+
+  $("aud-heard").addEventListener("click", function () { answer(true); });
+  $("aud-missed").addEventListener("click", function () { answer(false); });
+
+  function finishFreq(threshold) {
+    var ear = ears[earIdx], hz = ORDER[freqIdx];
+    results[ear.key][hz] = threshold; // null = no response at max level
+    freqIdx++;
+    if (catchPending && hz === 4000 && freqIdx < ORDER.length) {
+      catchPending = false;
+      isCatch = true; awaitingAnswer = false;
+      level = START_DB; lastMove = 0; ascHits = {}; lowestHeard = null; trials = 0;
+      updatePanel("One more check tone at this pitch, then we move on.");
+      return;
+    }
+    if (freqIdx < ORDER.length) return beginFreq();
+    earIdx++;
+    if (earIdx < ears.length) {
+      beginEar();
+      $("aud-status").textContent = "Right ear done. Same again on the left — volume untouched, please.";
+      return;
+    }
+    showResults();
+  }
+
+  // ---- results ----
+  function xFor(hz) { return 70 + SORTED.indexOf(hz) * 90; }
+  function yFor(db) { return 30 + (Math.max(-10, Math.min(90, db)) + 10) * 3.6; }
+
+  function chartSVG() {
+    var s = '<svg class="aud-chart" viewBox="0 0 680 430" role="img" aria-label="Your audiogram: right ear red circles, left ear blue crosses, plotted against the speech banana.">';
+    s += '<rect x="70" y="30" width="540" height="72" fill="#e6f2e4"></rect>';
+    s += '<text x="78" y="50" font-size="13" fill="#3c6b34" font-weight="700">0–20 dB: typical adult range</text>';
+    s += '<g stroke="#ddd8cc" stroke-width="1">';
+    for (var db = -10; db <= 90; db += 10) s += '<path d="M70 ' + yFor(db) + 'H610"/>';
+    SORTED.forEach(function (hz) { s += '<path d="M' + xFor(hz) + ' 30V390"/>'; });
+    s += '</g>';
+    s += '<polygon points="160,156 250,120 340,102 430,120 520,138 610,174 610,264 520,246 430,228 340,210 250,228 160,246" fill="rgba(230,190,60,.4)" stroke="#b98f1c" stroke-width="2"></polygon>';
+    s += '<g font-size="16" font-weight="800" fill="#6b5410" text-anchor="middle">' +
+      '<text x="185" y="208">m</text><text x="300" y="168">a</text><text x="392" y="152">i</text>' +
+      '<text x="468" y="178">sh</text><text x="542" y="168">s</text><text x="592" y="160">f/th</text></g>';
+    function line(key, color) {
+      var pts = SORTED.filter(function (hz) { return results[key][hz] !== null && results[key][hz] !== undefined; })
+        .map(function (hz) { return xFor(hz) + "," + yFor(results[key][hz]); }).join(" ");
+      return pts ? '<polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="2.5"/>' : "";
+    }
+    s += line("right", "#c0392b") + line("left", "#1d5fae");
+    SORTED.forEach(function (hz) {
+      var r = results.right[hz], l = results.left[hz];
+      if (r === null) s += '<text x="' + xFor(hz) + '" y="' + yFor(82) + '" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="800">○↓</text>';
+      else if (r !== undefined) s += '<circle cx="' + xFor(hz) + '" cy="' + yFor(r) + '" r="8" fill="none" stroke="#c0392b" stroke-width="3"/>';
+      if (l === null) s += '<text x="' + xFor(hz) + '" y="' + yFor(82) + '" font-size="16" fill="#1d5fae" text-anchor="middle" font-weight="800">×↓</text>';
+      else if (l !== undefined) s += '<path d="M' + (xFor(hz) - 7) + ' ' + (yFor(l) - 7) + 'L' + (xFor(hz) + 7) + ' ' + (yFor(l) + 7) + 'M' + (xFor(hz) + 7) + ' ' + (yFor(l) - 7) + 'L' + (xFor(hz) - 7) + ' ' + (yFor(l) + 7) + '" stroke="#1d5fae" stroke-width="3"/>';
+    });
+    s += '<g font-size="13" fill="#62645f">';
+    SORTED.forEach(function (hz) {
+      s += '<text x="' + xFor(hz) + '" y="412" text-anchor="middle">' + (hz >= 1000 ? (hz / 1000) + "k" : hz) + (hz === 8000 ? " Hz" : "") + '</text>';
+    });
+    [-10, 10, 30, 50, 70, 90].forEach(function (db) {
+      s += '<text x="60" y="' + (yFor(db) + 5) + '" text-anchor="end">' + db + (db === 90 ? " dB" : "") + '</text>';
+    });
+    s += '</g></svg>';
+    return s;
+  }
+
+  function val(key, hz) { var v = results[key][hz]; return (v === null || v === undefined) ? null : v; }
+  function avg(key, freqs) {
+    var vs = freqs.map(function (hz) { return val(key, hz); }).filter(function (v) { return v !== null; });
+    return vs.length ? vs.reduce(function (a, b) { return a + b; }, 0) / vs.length : null;
+  }
+
+  function summary() {
+    var notes = [];
+    ["right", "left"].forEach(function (key) {
+      var name = key === "right" ? "Right" : "Left";
+      var low = avg(key, [500, 1000]), high = avg(key, [4000, 8000]);
+      var speech = avg(key, [500, 1000, 2000, 4000]);
+      var noResp = SORTED.filter(function (hz) { return results[key][hz] === null; });
+      if (noResp.length) notes.push(name + " ear: no response at the loudest level this page can safely play at " +
+        noResp.map(hzLabel).join(", ") + ". That can be the headphone's limit, but it deserves a clinic check rather than a shrug.");
+      if (low !== null && high !== null && high - low >= 20)
+        notes.push(name + " ear slopes down toward the high pitches (about " + Math.round(high - low) +
+          " dB worse at 4–8 kHz than at 500–1,000 Hz). That is the pattern that leaves voices audible but consonants — s, f, th — below the line.");
+      else if (speech !== null && speech > 25)
+        notes.push(name + " ear sits below the top of the speech banana across the speech pitches (average about " +
+          Math.round(speech) + " dB relative). Soft speech sounds are likely slipping past; a calibrated test would pin down how much is you and how much is the gear.");
+      else if (speech !== null)
+        notes.push(name + " ear tracks through the speech banana at these settings — the shape clinics associate with catching everyday speech sounds, allowing for home-equipment error.");
+      var notch = val(key, 4000), n1 = val(key, 2000), n2 = val(key, 8000);
+      if (notch !== null && n1 !== null && n2 !== null && notch - n1 >= 15 && notch - n2 >= 10)
+        notes.push(name + " ear shows a dip centred at 4,000 Hz with recovery at 8,000 Hz — the classic fingerprint of noise exposure. Worth mentioning to a professional even if conversation feels fine.");
+    });
+    var gaps = SORTED.filter(function (hz) {
+      var r = val("right", hz), l = val("left", hz);
+      return r !== null && l !== null && Math.abs(r - l) >= 15;
+    });
+    if (gaps.length) notes.push("The ears disagree by 15 dB or more at " + gaps.map(hzLabel).join(", ") +
+      ". Asymmetry is the one thing a home test measures well, since both ears shared the same headphones and room — a gap like this is a solid reason to book a clinic audiogram.");
+    if (falsePositives > 0) notes.push("Reliability note: you reported hearing " + falsePositives + " of " + silentChecks +
+      " silent check tones. That usually means answering a touch too eagerly, which makes thresholds look better than they are. A slower retake — only answering when you're sure a tone started and stopped — will read truer.");
+    else notes.push("Reliability note: you passed both silent check tones, so these thresholds aren't inflated by guessing.");
+    return notes;
+  }
+
+  function showResults() {
+    $("aud-test").hidden = true;
+    var box = $("aud-results");
+    var rows = SORTED.map(function (hz) {
+      function cell(key) {
+        var v = results[key][hz];
+        return v === null ? "No response at max" : v + " dB";
+      }
+      return "<tr><td><strong>" + hzLabel(hz) + "</strong></td><td>" + cell("right") + "</td><td>" + cell("left") + "</td></tr>";
+    }).join("");
+    box.innerHTML =
+      "<h3>Your audiogram (relative dB)</h3>" +
+      "<p>Plotted the clinic way: pitch across, loudness down, speech banana shaded. Where your line dips below the banana, those speech sounds are the ones going missing.</p>" +
+      chartSVG() +
+      '<p class="legend"><span class="r">○ Right ear</span><span class="l">× Left ear</span><span class="b">▬ Speech banana</span></p>' +
+      "<table><thead><tr><th>Pitch</th><th>Right threshold</th><th>Left threshold</th></tr></thead><tbody>" + rows + "</tbody></table>" +
+      "<h3>What the shape says</h3><ul>" + summary().map(function (n) { return "<li>" + n + "</li>"; }).join("") + "</ul>" +
+      "<p>These are relative levels against the volume you set, measured on uncalibrated headphones — a screening shape, not clinical dB HL and not a diagnosis. If anything above sounds like a slope, a gap between ears, or a no-response, the next step is a calibrated clinic audiogram (with bone conduction) rather than a louder retake. Sudden or one-sided change: same-day medical care, as explained below.</p>" +
+      '<div class="aud-row"><button type="button" class="aud-btn" id="aud-copy" style="border-color:var(--brand);color:var(--brand-dark)">Copy results as text</button>' +
+      '<button type="button" class="aud-btn" id="aud-again" style="border-color:var(--brand);color:var(--brand-dark)">Retake the test</button></div>' +
+      '<p class="aud-status" id="aud-copy-status" aria-live="polite" style="color:var(--brand-dark)"></p>';
+    box.hidden = false;
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    $("aud-again").addEventListener("click", function () {
+      box.hidden = true;
+      $("aud-cal").hidden = false;
+      calStatus.textContent = "Same headphones, same volume setting as before if you can — that makes the two runs comparable.";
+    });
+    $("aud-copy").addEventListener("click", function () {
+      var lines = ["Audiometry online screening — hearingtest.biz/audiometry-online/ (relative dB, screening only, not a diagnosis)"];
+      SORTED.forEach(function (hz) {
+        function c(key) { var v = results[key][hz]; return v === null ? "no response" : v + " dB"; }
+        lines.push(hzLabel(hz) + ": right " + c("right") + ", left " + c("left"));
+      });
+      var text = lines.join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          $("aud-copy-status").textContent = "Copied — paste it into a note or hand it to a hearing professional.";
+        }, function () { $("aud-copy-status").textContent = text; });
+      } else { $("aud-copy-status").textContent = text; }
+    });
+  }
+})();
+</script>
+</body>
+</html>
