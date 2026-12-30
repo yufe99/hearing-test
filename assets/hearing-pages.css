@@ -157,6 +157,20 @@ footer.site a { color: var(--muted); }
   .card { padding: 22px 20px; }
 }
 
+/* Keep the pediatric guide's screening entry visible on small screens. */
+@media (max-width: 420px) {
+  .narrow { width: min(100% - 24px, 780px); }
+  .content { padding-top: 30px; }
+  .section { margin-top: 40px; }
+  .hero-inner { padding-top: 34px; }
+  .hero h1 { font-size: clamp(2rem, 10vw, 2.6rem); }
+  .lede { font-size: 1rem; }
+  .facts { gap: 10px; margin-top: 22px; }
+  .fact { padding: 12px; }
+  .fact strong { font-size: .9rem; }
+  .fact span { font-size: .82rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
