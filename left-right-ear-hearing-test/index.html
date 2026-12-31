@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Compare left and right ear hearing in about 3 minutes. A free pure-tone screening with an audiogram for each ear, a per-ear threshold comparison and a plain-language symmetry check. Runs in your browser; screening only, not a diagnosis." />
+<link rel="canonical" href="https://hearingtest.biz/left-right-ear-hearing-test/" />
+<link rel="stylesheet" href="../../assets/hearing-pages.css" />
+<title>Left vs Right Ear Hearing Test — Compare Both Ears Free</title>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-L0EG30L5WW"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L0EG30L5WW');</script>
+<style>
+:root{--red:#b3402f;--blue:#2563a8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:5px;border:1px solid transparent;font:inherit;font-weight:700;cursor:pointer;padding:12px 20px;text-decoration:none;min-height:48px;font-size:1rem;text-align:center}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.btn-big{font-size:1.06rem;padding:15px 24px}
+.btn-heard{background:var(--brand);color:#fff;font-size:1.1rem;padding:18px}
+.btn-heard:hover{background:var(--brand-dark)}
+.btn-not{background:var(--surface);border:1.5px solid var(--line);color:var(--ink);font-size:1.1rem;padding:18px}
+.btn-not:hover{border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.mode-row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.mode-btn{flex:1;min-width:180px;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:14px;cursor:pointer;font:inherit;color:var(--ink);min-height:48px}
+.mode-btn.selected{border-color:var(--brand)}
+.mode-btn.selected b{color:var(--brand)}
+.mode-btn b{display:block;font-size:1rem;margin-bottom:4px}
+.mode-btn span{font-size:.88rem;color:var(--muted)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.step-pill{display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:600;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 12px}
+.step-pill.on{color:var(--brand);border-color:var(--brand)}
+.step-pill .n{width:22px;height:22px;border-radius:4px;border:1px solid currentColor;display:grid;place-items:center;font-size:.76rem;font-weight:700}
+.progress{height:5px;background:var(--line);border-radius:0;overflow:hidden;margin:16px 0}
+.progress i{display:block;height:100%;background:var(--brand);width:0%;transition:width .3s}
+.big-freq{font-size:clamp(2.8rem,8vw,4.5rem);font-weight:800;letter-spacing:-.03em;text-align:center;margin:6px 0 0;line-height:1.05;font-variant-numeric:tabular-nums}
+.ear-tag{text-align:center;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;color:var(--brand)}
+.heard-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+@media(max-width:520px){.heard-row{grid-template-columns:1fr}}
+.pulse{width:70px;height:70px;border-radius:50%;border:1px solid var(--line);background:var(--surface);margin:16px auto;display:grid;place-items:center;color:var(--brand)}
+.pulse.playing{animation:pl 1.1s ease-in-out infinite}
+@keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@media (prefers-reduced-motion: reduce){.pulse.playing{animation:none}}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:3px;background:var(--brand);margin-top:-8.5px;border:0}
+input[type=range]::-moz-range-track{height:3px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:3px;background:var(--brand);border:0}
+label.flabel{font-weight:700;display:block;margin-bottom:6px}
+.small{font-size:.9rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:16px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.audiogram-box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem;margin-top:8px}
+.legend b.r{color:var(--red)}
+.legend b.l{color:var(--blue)}
+input[type=number]{width:100%;font:inherit;padding:11px 13px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-height:48px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:6px;font-weight:600;z-index:99;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="/"><span class="dot" aria-hidden="true">H</span>Hearing Test</a>
+    <a class="home-link" href="/">← Back to the free hearing test</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Left vs right ear screening</p>
+      <h1>Left vs right ear hearing test: compare your ears</h1>
+      <p class="lede">Wear headphones and sit in a quiet room — the per-ear check below tests each ear separately, then plots both audiograms and compares them.</p>
+      <div class="facts" aria-label="Hearing test facts">
+        <div class="fact"><strong>Free</strong><span>No account or paywall</span></div>
+        <div class="fact"><strong>About 3 minutes</strong><span>Quick screening available</span></div>
+        <div class="fact"><strong>Local in your browser</strong><span>No audio or results uploaded</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="narrow content">
+    <p>Comparing your left and right ear is the fastest way to notice a difference between the two sides. This page runs the same free pure-tone engine as the <a href="/">home hearing test</a>: a 1 kHz calibration tone, a left/right channel check, then both ears tested one at a time with an audiogram for each ear. It takes about 3 minutes in quick mode, runs entirely in your browser, and is screening only, not a diagnosis. For the high-frequency picture too, see the <a href="/hearing-age-test/">hearing age test</a> and the <a href="/guides/hearing-test-online-frequency/">hearing test frequency guide</a>.</p>
+
+    <div class="notice"><strong>Important:</strong> A home screening uses uncalibrated consumer headphones, so its exact dB values are approximate. A licensed hearing professional must evaluate and diagnose hearing conditions.</div>
+
+    <section class="section" id="tool" aria-labelledby="toolHeading">
+      <h2 id="toolHeading">Compare your left and right ear</h2>
+      <p>Both ears are tested in the same run — right ear first, then left ear. The results below the tool show a chart for each ear, a frequency-by-frequency gap table and a plain-language symmetry conclusion.</p>
+
+      <div class="card">
+        <div class="steps" id="lrSteps">
+          <span class="step-pill on" data-sp="1"><span class="n">1</span> Setup &amp; calibration</span>
+          <span class="step-pill" data-sp="2"><span class="n">2</span> Listening test</span>
+          <span class="step-pill" data-sp="3"><span class="n">3</span> Left vs right result</span>
+        </div>
+
+        <div id="lrStep1">
+          <h3>Step 1 · Headphones &amp; volume calibration</h3>
+          <div class="grid2">
+            <div>
+              <label class="flabel" for="calSlider">1. Set your device volume to about 50%, then adjust this tone to “clearly audible but comfortable”</label>
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                <button class="btn btn-ghost" id="calPlay" type="button">▶ Play 1 kHz tone</button>
+                <span class="small" id="calStatus">Not played yet</span>
+              </div>
+              <input type="range" id="calSlider" min="5" max="100" value="45" aria-label="Calibration volume">
+              <p class="small">This level becomes the reference for both ears. Don’t change your device volume after this step, or the left/right comparison will shift.</p>
+              <label class="flabel" style="margin-top:16px">Choose your test</label>
+              <div class="mode-row" style="margin:8px 0">
+                <button class="mode-btn selected" id="lrModeQuick" type="button"><b>Quick · ~3 min</b><span>6 frequencies per ear, 250 Hz – 8 kHz</span></button>
+                <button class="mode-btn" id="lrModeFull" type="button"><b>Full threshold · ~8–10 min</b><span>12 frequencies per ear, 125 Hz – 20 kHz</span></button>
+              </div>
+            </div>
+            <div>
+              <label class="flabel">2. Check your channels</label>
+              <p class="small">Tap each button — the sound should come from the matching ear only. If left and right are swapped, turn your headphones around.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn btn-ghost" id="chkLeft" type="button">◀ Left ear test</button>
+                <button class="btn btn-ghost" id="chkRight" type="button">Right ear test ▶</button>
+              </div>
+              <div class="notice"><strong>Before you start:</strong>
+                <ul class="plain small" style="margin:8px 0 0">
+                  <li>Sit somewhere quiet and close noisy windows and apps.</li>
+                  <li>Check that your earbuds or headphones are seated properly.</li>
+                  <li>Stop if any tone feels uncomfortably loud; the test never needs to be loud.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-big" id="lrStart" type="button" style="margin-top:10px">Start the test →</button>
+        </div>
+
+        <div id="lrStep2" hidden>
+          <div class="ear-tag" id="tEar">Right ear</div>
+          <div class="big-freq" id="tFreq">1,000 Hz</div>
+          <p class="small" style="text-align:center" id="tLevel">Listen… tap as soon as you hear the tone, even if it is very faint.</p>
+          <div class="pulse" id="tPulse" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8.5 7v10M13 4v16M17.5 8v8M21 10.5v3"/></svg></div>
+          <div class="progress" aria-hidden="true"><i id="tProg"></i></div>
+          <p class="small" style="text-align:center" id="tCount">Tone 1 of 12</p>
+          <div class="heard-row">
+            <button class="btn btn-heard" id="btnHeard" type="button">✓ I hear it</button>
+            <button class="btn btn-not" id="btnNot" type="button">✕ I don’t hear it</button>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+            <button class="btn btn-ghost" id="btnReplay" type="button">↻ Play it again</button>
+            <button class="btn btn-ghost" id="btnQuit" type="button">End test early</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="lrResults" hidden aria-live="polite">
+      <div class="card">
+        <h2>Your left vs right ear result</h2>
+        <p class="small" id="rMeta"></p>
+        <div class="audiogram-box"><div id="audiogram"></div>
+          <div class="legend"><span><b class="r">●—● Right ear</b> (circles)</span><span><b class="l">✕—✕ Left ear</b> (crosses)</span><span>Shaded band = typical screening range (0–25 dB)</span></div>
+        </div>
+        <div id="rSymmetry" style="margin-top:18px"></div>
+        <h3 style="margin-top:24px">Per-ear threshold comparison</h3>
+        <div style="overflow-x:auto"><table id="rTable"></table></div>
+        <div class="disclaimer" style="margin-top:18px">
+          <span class="ic" aria-hidden="true">!</span>
+          <div><strong>Screening only — not a diagnosis.</strong> These numbers come from uncalibrated headphones and a quiet-room test, so treat them as an indication to discuss with a professional, not as measurements. Only a professional hearing evaluation can diagnose hearing conditions. <a href="/methodology/">How this screening works</a>.</div>
+        </div>
+        <h3 style="margin-top:22px">Downloadable report</h3>
+        <p class="small">Downloading saves a plain-text file (<code>hearing-screening-report.txt</code>) to your device with both ears’ thresholds, the left/right gaps and the speech-frequency averages. Nothing is uploaded, and no report is created unless you press the button — bring it to a professional appointment if you book one.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn btn-primary" id="btnDownload" type="button">⬇ Download my report</button>
+          <button class="btn btn-ghost" id="btnRetake" type="button">Retake test</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="example">
+      <h2>Worked example: what a left/right difference looks like</h2>
+      <p>In this example the left ear hears 1 kHz at 25 dB and the right ear needs 55 dB at the same pitch — a 30 dB gap. Change the numbers to see how the comparison reads.</p>
+      <div class="card">
+        <div class="grid2">
+          <div>
+            <label class="flabel" for="exLeft">Left ear · 1 kHz (dB)</label>
+            <input type="number" id="exLeft" value="25" min="0" max="120" step="5" inputmode="numeric" aria-describedby="exOut" />
+          </div>
+          <div>
+            <label class="flabel" for="exRight">Right ear · 1 kHz (dB)</label>
+            <input type="number" id="exRight" value="55" min="0" max="120" step="5" inputmode="numeric" aria-describedby="exOut" />
+          </div>
+        </div>
+        <p id="exOut" aria-live="polite" style="margin:16px 0 0"></p>
+      </div>
+      <p class="small" style="margin-top:12px">Rule of thumb: a gap of roughly 15 dB or more between ears at the same frequency is something professionals take seriously. <a href="/guides/hearing-test-online-frequency/">Read more about frequency-specific differences</a>.</p>
+    </section>
+
+    <section class="section">
+      <h2>How the comparison works</h2>
+      <div class="grid3">
+        <div class="card">
+          <span class="tag">Step 1</span>
+          <h3>Calibrate once</h3>
+          <p>A 1 kHz reference tone sets the level for both ears, and the channel check confirms left and right play in the matching ears.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Step 2</span>
+          <h3>Test each ear alone</h3>
+          <p>Pure tones are panned fully left or right, so a weaker ear cannot hide behind a stronger one.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Step 3</span>
+          <h3>Compare the charts</h3>
+          <p>You get an audiogram for each ear, the gap at every tested frequency and a plain-language symmetry conclusion.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice"><strong>Not sure what the numbers mean?</strong> Read the <a href="/hearing-chart-guide/">hearing chart guide</a>, check the <a href="/guides/hearing-test-online-frequency/">frequency guide</a>, or try the <a href="/hearing-age-test/">hearing age test</a> for a high-frequency estimate.</div>
+
+    <div class="disclaimer" role="note">
+      <span class="ic" aria-hidden="true">!</span>
+      <div><strong>Medical disclaimer:</strong> This website provides a hearing screening tool and general information only. It is not a medical service, medical advice, or a diagnosis. Results depend on headphone fit, device volume, and background noise. Seek prompt care for sudden hearing changes, one-sided hearing difficulty, persistent one-sided ringing, pain, drainage, or dizziness.</div>
+    </div>
+
+    <nav class="related" aria-label="Related hearing resources">
+      <h2>Related pages</h2>
+      <div class="related-links">
+        <a href="/">Home: free online hearing test</a>
+        <a href="/hearing-age-test/">Hearing age test</a>
+        <a href="/guides/hearing-test-online-frequency/">Hearing test frequency guide</a>
+        <a href="/hearing-chart-guide/">How to read a hearing chart</a>
+        <a href="/methodology/">How the screening method works</a>
+      </div>
+    </nav>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 Hearing Test. <a href="/">Return to the free hearing screening</a>. Screening only, never a diagnosis.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- Toast ---------- */
+var toastEl=document.getElementById("toast"),toastTimer=null;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},3400);}
+
+/* ---------- Audio engine ---------- */
+var actx=null, calibGain=0.28, currentNodes=null;
+function ctx(){ if(!actx){ var AC=window.AudioContext||window.webkitAudioContext; actx=new AC(); } if(actx.state==="suspended") actx.resume(); return actx; }
+function stopTone(){ if(currentNodes){ try{currentNodes.osc.stop();}catch(e){} try{currentNodes.osc.disconnect();currentNodes.gain.disconnect();if(currentNodes.panner)currentNodes.panner.disconnect();}catch(e){} currentNodes=null; } }
+function dbToGain(db){ var g=calibGain*Math.pow(10,(db-45)/20); return Math.min(0.95,Math.max(0.0004,g)); }
+function playTone(freq,db,ear,dur){
+  stopTone(); var c=ctx(), t=c.currentTime;
+  var osc=c.createOscillator(); osc.type="sine"; osc.frequency.value=freq;
+  var g=c.createGain(); var pan=c.createStereoPanner ? c.createStereoPanner() : null;
+  var level=dbToGain(db);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(level,t+0.08);
+  g.gain.setValueAtTime(level,t+Math.max(0.09,dur-0.12));
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  if(pan){ pan.pan.value = ear==="L"?-1 : ear==="R"?1 : 0; osc.connect(g); g.connect(pan); pan.connect(c.destination); }
+  else { osc.connect(g); g.connect(c.destination); }
+  osc.start(t); osc.stop(t+dur+0.05);
+  currentNodes={osc:osc,gain:g,panner:pan};
+  return dur*1000;
+}
+function fmtFreq(f){ return f.toLocaleString("en-US")+" Hz"; }
+
+/* ---------- Mode selection ---------- */
+var mode="quick";
+function setMode(m){
+  mode=m;
+  [["lrModeQuick","quick"],["lrModeFull","full"]].forEach(function(p){
+    var el=document.getElementById(p[0]); if(el) el.classList.toggle("selected",p[1]===mode);
+  });
+}
+document.getElementById("lrModeQuick").onclick=function(){setMode("quick");};
+document.getElementById("lrModeFull").onclick=function(){setMode("full");};
+
+/* ---------- Calibration ---------- */
+var calSlider=document.getElementById("calSlider");
+/* Calibration gain is kept low on purpose: tones up to the 70 dB maximum
+   (+25 dB over the 45 dB calibration tone) must stay below the 0.95 gain cap. */
+calSlider.addEventListener("input",function(){ calibGain=calSlider.value/100*0.12; });
+calibGain=calSlider.value/100*0.12;
+document.getElementById("calPlay").onclick=function(){
+  playTone(1000,45,"both",1.6);
+  document.getElementById("calStatus").textContent="Playing at your calibration level — adjust the slider until it is clear and comfortable.";
+};
+document.getElementById("chkLeft").onclick=function(){ playTone(750,45,"L",1.2); toast("That tone should be in your LEFT ear only."); };
+document.getElementById("chkRight").onclick=function(){ playTone(750,45,"R",1.2); toast("That tone should be in your RIGHT ear only."); };
+
+/* ---------- Screening test engine ---------- */
+var QUICK_FREQS=[250,500,1000,2000,4000,8000];
+var FULL_FREQS=[125,250,500,1000,2000,4000,6000,8000,12000,16000,18000,20000];
+var seq=[], si=0, results={R:{},L:{}}, cur=null, awaiting=false, finishReason="completed";
+
+function setStep(n){
+  document.getElementById("lrStep1").hidden = n!==1;
+  document.getElementById("lrStep2").hidden = n!==2;
+  document.querySelectorAll("#lrSteps .step-pill").forEach(function(p){ p.classList.toggle("on", +p.getAttribute("data-sp")===n); });
+  if(n===1) stopTone();
+}
+function buildSeq(){
+  var freqs = mode==="quick"?QUICK_FREQS:FULL_FREQS;
+  seq=[]; results={R:{},L:{}};
+  ["R","L"].forEach(function(ear){ freqs.forEach(function(f){ seq.push({ear:ear,freq:f}); }); });
+  si=0; finishReason="completed";
+}
+function startItem(){
+  if(si>=seq.length){ finishTest(); return; }
+  var item=seq[si];
+  cur={ear:item.ear,freq:item.freq,level:50,phase:"descend",lastHeard:null,tries:0};
+  document.getElementById("tEar").textContent = item.ear==="R"?"Right ear":"Left ear";
+  document.getElementById("tFreq").textContent = fmtFreq(item.freq);
+  document.getElementById("tCount").textContent = "Tone "+(si+1)+" of "+seq.length+" · "+(mode==="quick"?"Quick screening":"Full threshold test");
+  document.getElementById("tProg").style.width = (si/seq.length*100)+"%";
+  document.getElementById("tLevel").textContent="Listen… tap as soon as you hear the tone, even if it is very faint.";
+  present();
+}
+function present(){
+  awaiting=true;
+  var pulse=document.getElementById("tPulse"); pulse.classList.add("playing");
+  playTone(cur.freq,cur.level,cur.ear,1.4);
+  setTimeout(function(){pulse.classList.remove("playing");},1450);
+}
+var MAX_LEVEL=70; /* loudest step; not hearing it is recorded as no response, never as a threshold */
+function answer(heard){
+  if(!awaiting||!cur) return; awaiting=false; stopTone();
+  cur.tries++;
+  if(cur.phase==="descend"){
+    if(heard){ cur.lastHeard=cur.level; cur.level-=10; if(cur.level<0){ record(0); return; } }
+    else if(cur.lastHeard!==null){ cur.phase="confirm"; cur.level=cur.lastHeard; }
+    else { cur.phase="ascend"; cur.level+=10; if(cur.level>MAX_LEVEL){ record(null); return; } }
+  } else if(cur.phase==="ascend"){
+    if(heard){ cur.phase="confirm"; }
+    else { cur.level+=10; if(cur.level>MAX_LEVEL){ record(null); return; } }
+  } else {
+    if(heard){ record(cur.level); return; }
+    cur.level+=5; cur.phase="confirm2";
+    if(cur.level>MAX_LEVEL){ record(null); return; }
+  }
+  present();
+}
+function record(val){
+  results[cur.ear][cur.freq]=val;
+  si++; startItem();
+}
+document.getElementById("btnHeard").onclick=function(){answer(true);};
+document.getElementById("btnNot").onclick=function(){ answer(false); };
+document.getElementById("btnReplay").onclick=function(){ if(cur){awaiting=true; present();} };
+document.getElementById("btnQuit").onclick=function(){
+  stopTone();
+  if(si<4){ toast("A few more tones are needed before there is anything to show — test reset."); setStep(1); return; }
+  seq.length=si; finishReason="ended_early"; finishTest();
+};
+document.getElementById("lrStart").onclick=function(){
+  buildSeq(); setStep(2); startItem();
+};
+
+/* ---------- Per-ear comparison helpers ---------- */
+function earAvg(ear){
+  var vals=Object.keys(results[ear]).map(function(k){return results[ear][k];}).filter(function(v){return v!==null&&v!==undefined;});
+  if(!vals.length) return null;
+  var speech=[500,1000,2000,4000].map(function(f){return results[ear][f];}).filter(function(v){return v!==null&&v!==undefined;});
+  var use=speech.length>=2?speech:vals;
+  return Math.round(use.reduce(function(a,b){return a+b;},0)/use.length);
+}
+function band(avg){
+  if(avg===null) return "not measured";
+  if(avg<=25) return "within the typical screening range (0–25 dB)";
+  if(avg<=40) return "above the typical screening range — soft sounds needed more volume (26–40 dB)";
+  if(avg<=70) return "well above the typical screening range (41–70 dB)";
+  return "well above the typical screening range (over 70 dB)";
+}
+function freqs(){ return mode==="quick"?QUICK_FREQS:FULL_FREQS; }
+function cell(v){
+  if(v===null) return "no response";
+  if(v===undefined) return "—";
+  return "≈ "+v+" dB";
+}
+function renderComparison(){
+  var html="<tr><th>Frequency</th><th>Right ear</th><th>Left ear</th><th>Left / right gap</th></tr>";
+  freqs().forEach(function(f){
+    var r=results.R[f], l=results.L[f];
+    var dTxt="—";
+    if(r!==null&&r!==undefined&&l!==null&&l!==undefined) dTxt=Math.abs(r-l)+" dB";
+    html+="<tr><td>"+fmtFreq(f)+"</td><td>"+cell(r)+"</td><td>"+cell(l)+"</td><td>"+dTxt+"</td></tr>";
+  });
+  document.getElementById("rTable").innerHTML=html;
+}
+function renderSymmetry(){
+  var ra=earAvg("R"), la=earAvg("L");
+  var pairs=[], big=[];
+  freqs().forEach(function(f){
+    var r=results.R[f], l=results.L[f];
+    if(r!==null&&r!==undefined&&l!==null&&l!==undefined){
+      var d=Math.abs(r-l);
+      pairs.push({f:f,d:d});
+      if(d>=15) big.push({f:f,d:d});
+    }
+  });
+  pairs.sort(function(a,b){return b.d-a.d;});
+  var html="<h3>Symmetry conclusion</h3>";
+  html+="<p><strong>Right ear:</strong> speech-frequency average "+(ra===null?"could not be measured":("≈ "+ra+" dB — "+band(ra)))+".<br><strong>Left ear:</strong> "+(la===null?"could not be measured":("≈ "+la+" dB — "+band(la)))+".</p>";
+  if(!pairs.length){
+    html+="<p><strong>The two ears could not be compared</strong> at any shared frequency in this run, so no symmetry conclusion is possible from this result. Check your headphones, connections and volume, then retake the test in a quiet room.</p>";
+  } else if(big.length){
+    var worst=big[0];
+    html+="<p><strong>Not symmetric in this screening.</strong> At "+big.length+" of "+pairs.length+" measured frequencies the two ears differ by 15 dB or more — the largest gap is "+worst.d+" dB at "+fmtFreq(worst.f)+". A clear difference between ears is something professionals take seriously, so book an in-person hearing evaluation rather than re-testing online.</p>";
+  } else {
+    html+="<p><strong>Symmetric in this screening.</strong> No measured frequency differed by 15 dB or more between ears (largest gap: "+pairs[0].d+" dB at "+fmtFreq(pairs[0].f)+"). That is reassuring, but a screening is not a diagnosis — it cannot rule out every hearing or ear condition.</p>";
+  }
+  var noResp=0;
+  ["R","L"].forEach(function(ear){ Object.keys(results[ear]).forEach(function(f){ if(results[ear][f]===null) noResp++; }); });
+  if(noResp>0){
+    html+="<p class='small'><strong>"+noResp+" tone"+(noResp>1?"s were":" was")+" not heard even at the maximum level</strong> this screening plays, so no threshold could be recorded there (marked “no response” on the chart). First check your headphones, connections and volume and retake the test; if tones are still not heard, book a professional evaluation rather than relying on this result.</p>";
+  }
+  document.getElementById("rSymmetry").innerHTML=html;
+}
+
+function finishTest(){
+  stopTone(); setStep(3);
+  var el=document.getElementById("lrResults");
+  el.hidden=false;
+  document.getElementById("tProg").style.width="100%";
+  document.getElementById("rMeta").textContent=(mode==="quick"?"Quick screening":"Full threshold test")+" · Completed "+new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})+" · Tested frequencies: "+(mode==="quick"?"250 Hz – 8 kHz":"125 Hz – 20 kHz")+(finishReason==="ended_early"?" · ended early":"");
+  drawAudiogram();
+  renderSymmetry();
+  renderComparison();
+  if(el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- Audiogram (SVG) ---------- */
+function drawAudiogram(){
+  var fr=freqs();
+  var W=720,H=430,pl=64,pr=18,pt=26,pb=52, iw=W-pl-pr, ih=H-pt-pb;
+  var fmin=Math.log10(100), fmax=Math.log10(20000);
+  function X(f){ return pl + (Math.log10(f)-fmin)/(fmax-fmin)*iw; }
+  function Y(db){ return pt + (db+10)/100*ih; }
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Audiogram chart of screening thresholds for the right and left ear" style="min-width:520px">';
+  s+='<rect x="'+pl+'" y="'+Y(0)+'" width="'+iw+'" height="'+(Y(25)-Y(0))+'" fill="var(--brand)" opacity="0.10"/>';
+  for(var db=-10;db<=90;db+=10){
+    s+='<line x1="'+pl+'" y1="'+Y(db)+'" x2="'+(W-pr)+'" y2="'+Y(db)+'" stroke="var(--line)" stroke-width="'+(db===0?1.6:1)+'"/>';
+    s+='<text x="'+(pl-10)+'" y="'+(Y(db)+4)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+db+'</text>';
+  }
+  s+='<text x="16" y="'+(pt+ih/2)+'" transform="rotate(-90 16 '+(pt+ih/2)+')" text-anchor="middle" font-size="12" fill="var(--muted)">Threshold (dB HL, approx.)</text>';
+  fr.forEach(function(f){
+    s+='<line x1="'+X(f)+'" y1="'+pt+'" x2="'+X(f)+'" y2="'+(pt+ih)+'" stroke="var(--line)" stroke-dasharray="3 4"/>';
+    s+='<text x="'+X(f)+'" y="'+(pt+ih+22)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+(f>=1000?(f/1000)+"k":f)+'</text>';
+  });
+  s+='<text x="'+(pl+iw/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" fill="var(--muted)">Frequency (Hz)</text>';
+  function series(ear,color,shape){
+    var pts=fr.filter(function(f){return results[ear][f]!==null&&results[ear][f]!==undefined;});
+    if(pts.length>1){
+      s+='<polyline fill="none" stroke="'+color+'" stroke-width="2.4" points="'+pts.map(function(f){return X(f)+","+Y(results[ear][f]);}).join(" ")+'"/>';
+    }
+    pts.forEach(function(f){
+      var x=X(f),y=Y(results[ear][f]);
+      if(shape==="o") s+='<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="var(--surface)" stroke="'+color+'" stroke-width="2.6"/>';
+      else s+='<path d="M'+(x-6)+' '+(y-6)+' L'+(x+6)+' '+(y+6)+' M'+(x+6)+' '+(y-6)+' L'+(x-6)+' '+(y+6)+'" stroke="'+color+'" stroke-width="2.6" stroke-linecap="round"/>';
+    });
+    var missed=fr.filter(function(f){return results[ear][f]===null;});
+    missed.forEach(function(f){ s+='<text x="'+X(f)+'" y="'+(pt+ih-8)+'" text-anchor="middle" font-size="11" fill="var(--muted)">no response</text>'; });
+  }
+  series("R","var(--red)","o"); series("L","var(--blue)","x");
+  s+="</svg>";
+  document.getElementById("audiogram").innerHTML=s;
+}
+
+/* ---------- Report download ---------- */
+function reportText(){
+  var lines=["HEARING SCREENING REPORT — LEFT VS RIGHT EAR — Hearing Test","Date: "+new Date().toLocaleString("en-US"),"Mode: "+(mode==="quick"?"Quick screening (250 Hz – 8 kHz)":"Full threshold test (125 Hz – 20 kHz)"),""];
+  lines.push("Frequency | Right ear | Left ear | Left / right gap");
+  freqs().forEach(function(f){
+    var r=results.R[f], l=results.L[f];
+    var dTxt="—";
+    if(r!==null&&r!==undefined&&l!==null&&l!==undefined) dTxt=Math.abs(r-l)+" dB";
+    lines.push(fmtFreq(f)+" | "+cell(r)+" | "+cell(l)+" | "+dTxt);
+  });
+  lines.push("");
+  ["R","L"].forEach(function(ear){
+    var a=earAvg(ear);
+    lines.push((ear==="R"?"RIGHT EAR":"LEFT EAR")+" speech-frequency average: "+(a===null?"n/a":"≈ "+a+" dB — "+band(a)));
+  });
+  lines.push("");
+  lines.push("IMPORTANT: This is a screening result from uncalibrated home equipment. It is NOT a diagnosis and does not establish whether you have hearing loss. Only a professional hearing evaluation can diagnose hearing conditions. If you have concerns, please see a hearing care professional.");
+  return lines.join("\n");
+}
+document.getElementById("btnDownload").onclick=function(){
+  var blob=new Blob([reportText()],{type:"text/plain"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="hearing-screening-report.txt"; a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  toast("Report downloaded. Consider bringing it to a professional hearing evaluation.");
+};
+document.getElementById("btnRetake").onclick=function(){ document.getElementById("lrResults").hidden=true; setStep(1); };
+
+/* ---------- Editable worked example ---------- */
+var exL=document.getElementById("exLeft"), exR=document.getElementById("exRight"), exOut=document.getElementById("exOut");
+function updateExample(){
+  var l=parseFloat(exL.value), r=parseFloat(exR.value);
+  if(isNaN(l)||isNaN(r)){ exOut.textContent="Enter both numbers to see how the left/right comparison reads."; return; }
+  var d=Math.abs(l-r);
+  var weak = l>r ? "left" : (r>l ? "right" : null);
+  var txt;
+  if(d>=15){
+    txt="A "+d+" dB gap at 1 kHz: the "+weak+" ear needed a much louder tone than the other. That is a clear left/right asymmetry — the kind of difference professionals take seriously and an in-person hearing evaluation should check.";
+  } else {
+    txt="The two ears are within "+d+" dB of each other at 1 kHz, so this example reads as broadly symmetric at that pitch.";
+  }
+  exOut.textContent=txt+" (Example numbers only — not your own result. Screening only, not a diagnosis.)";
+}
+exL.addEventListener("input",updateExample);
+exR.addEventListener("input",updateExample);
+updateExample();
+})();
+</script>
+</body>
+</html>
