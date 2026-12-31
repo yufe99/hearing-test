@@ -40,7 +40,7 @@ COMPATIBILITY_PATH = "/audiogram-guide/"
 CANONICAL_SELF_PATHS = (HOME_PATH,) + NEW_PATHS + (FREQUENCY_PATH, AUDIOMETRY_PATH)
 SITEMAP_PATHS = (HOME_PATH,) + NEW_PATHS + (FREQUENCY_PATH, "/guides/ear-test/", "/guides/hearing-test-free/", "/guides/horetest/",
                  "/guides/online-hearing-test-with-audiogram/", "/guides/hearing-test-at-home/", "/guides/hearing-screening-online/", "/home-hearing-test/",
-                 "/free-hearing-test-near-me/", "/newborn-hearing-test/", "/pediatric-hearing-test/", "/guides/auditory-test-online/", AUDIOMETRY_PATH)
+                 "/free-hearing-test-near-me/", "/newborn-hearing-test/", "/pediatric-hearing-test/", "/guides/auditory-test-online/", "/left-right-ear-hearing-test/", "/high-frequency-hearing-test/", AUDIOMETRY_PATH)
 PAGE_PATHS = CANONICAL_SELF_PATHS + (COMPATIBILITY_PATH,)
 CRAWLERS = (
     "GPTBot",
