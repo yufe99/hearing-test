@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Free high-frequency hearing test: check 8 kHz, 10 kHz, 12 kHz, 16 kHz and 20 kHz tones in each ear. About 3 minutes, runs locally in your browser; screening only, not a diagnosis." />
+<link rel="canonical" href="https://hearingtest.biz/high-frequency-hearing-test/" />
+<link rel="stylesheet" href="/assets/hearing-pages.css" />
+<title>High-Frequency Hearing Test Online — Screen 8 kHz to 20 kHz</title>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-L0EG30L5WW"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L0EG30L5WW');</script>
+<style>
+[hidden]{display:none !important}
+.hf-card{margin-top:20px}
+.hf-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.hf-grid{grid-template-columns:1fr}}
+.hf-label{display:block;font-weight:700;margin-bottom:6px}
+.hf-note{font-size:.9rem;color:var(--muted)}
+.hf-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 18px;border-radius:6px;border:1px solid var(--brand);background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none}
+.hf-btn:hover{background:var(--brand-dark)}
+.hf-btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.hf-btn.ghost:hover{border-color:var(--brand);color:var(--brand)}
+.hf-btn.not{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.hf-btn:focus-visible,.hf-ex-cell input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.hf-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hf-ear{text-align:center;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem;color:var(--brand)}
+.hf-freq{font-size:clamp(2.1rem,8vw,3.4rem);font-weight:800;letter-spacing:-.02em;text-align:center;margin:4px 0 0;line-height:1.05;font-variant-numeric:tabular-nums}
+.hf-progress{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin:14px 0}
+.hf-progress i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+.hf-answer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:400px){.hf-answer{grid-template-columns:1fr}}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:3px;background:var(--brand);margin-top:-8.5px;border:0}
+input[type=range]::-moz-range-track{height:3px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:3px;background:var(--brand);border:0}
+input[type=number]{width:100%;min-width:0;min-height:44px;padding:9px 10px;border:1.5px solid var(--line);border-radius:6px;font:inherit;color:var(--ink);background:var(--surface)}
+.hf-table{width:100%;border-collapse:collapse;margin:14px 0}
+.hf-table th,.hf-table td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:.95rem}
+.hf-table th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+@media(max-width:420px){.hf-table th,.hf-table td{font-size:.85rem;padding:8px 6px}}
+.hf-ex-row{display:grid;grid-template-columns:96px 1fr 1fr;gap:10px;align-items:end;margin-bottom:10px}
+@media(max-width:460px){.hf-ex-row{grid-template-columns:1fr 1fr}.hf-ex-f{grid-column:1 / -1}}
+.hf-ex-f{font-weight:700}
+.hf-ex-cell{display:block;font-size:.85rem;color:var(--muted)}
+.hf-ex-cell input{margin-top:4px}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="/"><span class="dot" aria-hidden="true">H</span>Hearing Test</a>
+    <a class="home-link" href="/">← Back to the free hearing test</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">High-frequency hearing test</p>
+      <h1>High-frequency hearing test: screen 8 kHz to 20 kHz</h1>
+      <p class="lede">Set your volume to a moderate level and use over-ear headphones — they are steadier than earbuds at these high frequencies.</p>
+      <div class="facts" aria-label="Hearing test facts">
+        <div class="fact"><strong>Free</strong><span>No account or paywall</span></div>
+        <div class="fact"><strong>About 3 minutes</strong><span>10 high-frequency tones</span></div>
+        <div class="fact"><strong>Local in your browser</strong><span>No audio or results uploaded</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="narrow content">
+    <p>The high-frequency hearing test plays pure tones at 8 kHz, 10 kHz, 12 kHz, 16 kHz and 20 kHz in each ear and records the softest level you hear at each one. It is free, takes about 3 minutes, runs entirely in your browser, and is screening only, not a diagnosis. The top of the range is where early high-frequency hearing change usually shows first — and where many headphones give out before your ears do.</p>
+
+    <div class="notice"><strong>Important:</strong> a home screening uses uncalibrated consumer equipment, so its exact dB values are approximate. A licensed hearing professional must evaluate and diagnose hearing conditions.</div>
+
+    <section class="section" id="hfTool">
+      <h2>Run the high-frequency test</h2>
+      <p>This page uses the same pure-tone engine as the <a href="/">free online hearing test</a>, limited to its high-frequency extension: 8,000, 10,000, 12,000, 16,000 and 20,000 Hz. Pitch is given in hertz (Hz) and level in dB HL on the standard audiogram scale, relative to your 1 kHz calibration tone. The full threshold test on the home page adds the lower frequencies down to 125 Hz.</p>
+
+      <div class="card hf-card" id="hfStep1">
+        <h3>Step 1 · Calibrate, then start</h3>
+        <div class="hf-grid">
+          <div>
+            <label class="hf-label" for="hfCalSlider">1. Set your device volume to about 50%, then adjust this 1 kHz tone to “clearly audible but comfortable”</label>
+            <div class="hf-actions" style="margin-top:8px">
+              <button class="hf-btn ghost" id="hfCalPlay" type="button">Play 1 kHz tone</button>
+            </div>
+            <input type="range" id="hfCalSlider" min="5" max="100" value="45" aria-label="Calibration volume" />
+            <p class="hf-note" id="hfCalStatus">This level becomes the reference for the whole test. Do not change your device volume after this step.</p>
+            <p class="hf-note">Five tones per ear, in order: 8, 10, 12, 16 and 20 kHz. Each ear is tested separately, right ear first.</p>
+          </div>
+          <div>
+            <span class="hf-label">2. Check your channels</span>
+            <div class="hf-actions" style="margin-top:8px">
+              <button class="hf-btn ghost" id="hfChkLeft" type="button">Left ear test</button>
+              <button class="hf-btn ghost" id="hfChkRight" type="button">Right ear test</button>
+            </div>
+            <p class="hf-note" id="hfChkStatus">Tap each button: the tone should play only in the matching ear. If left and right are swapped, turn your headphones around.</p>
+            <div class="notice" style="margin:14px 0 0"><strong>Before you start:</strong>
+              <ul style="margin:8px 0 0;padding-left:1.2rem">
+                <li>Sit somewhere quiet and close noisy windows or apps.</li>
+                <li>Use over-ear headphones rather than earbuds or speakers.</li>
+                <li>Stop if any tone feels uncomfortably loud — the test never needs to be loud.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <button class="hf-btn" id="hfStart" type="button" style="margin-top:18px">Start the high-frequency test →</button>
+      </div>
+
+      <div class="card hf-card" id="hfStep2" hidden>
+        <div class="hf-ear" id="hfEar">Right ear</div>
+        <div class="hf-freq" id="hfFreq">8,000 Hz</div>
+        <p class="hf-note" style="text-align:center;margin:8px 0 0" id="hfHint">Listen for the tone, then answer as soon as you hear it, even if it is very faint.</p>
+        <div class="hf-progress" aria-hidden="true"><i id="hfProg"></i></div>
+        <p class="hf-note" style="text-align:center" id="hfCount">Tone 1 of 10</p>
+        <div class="hf-answer">
+          <button class="hf-btn" id="hfHeard" type="button">I hear it</button>
+          <button class="hf-btn not" id="hfNot" type="button">I don’t hear it</button>
+        </div>
+        <div class="hf-actions" style="justify-content:center">
+          <button class="hf-btn ghost" id="hfReplay" type="button">Play it again</button>
+          <button class="hf-btn ghost" id="hfQuit" type="button">End test early</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hfResults" hidden>
+      <h2>Your high-frequency readings</h2>
+      <p class="hf-note">Your thresholds at 8 kHz, 10 kHz, 12 kHz, 16 kHz and 20 kHz, in hertz (Hz) and approximate dB HL. A lower dB means a softer tone was heard.</p>
+      <div class="card">
+        <table class="hf-table">
+          <thead><tr><th scope="col">Frequency (Hz)</th><th scope="col">Left ear (dB HL)</th><th scope="col">Right ear (dB HL)</th></tr></thead>
+          <tbody id="hfReadings">
+            <tr><td><strong>8,000 Hz</strong></td><td>not tested</td><td>not tested</td></tr>
+            <tr><td><strong>10,000 Hz</strong></td><td>not tested</td><td>not tested</td></tr>
+            <tr><td><strong>12,000 Hz</strong></td><td>not tested</td><td>not tested</td></tr>
+            <tr><td><strong>16,000 Hz</strong></td><td>not tested</td><td>not tested</td></tr>
+            <tr><td><strong>20,000 Hz</strong></td><td>not tested</td><td>not tested</td></tr>
+          </tbody>
+        </table>
+        <p class="hf-note">Units and source: pitch in hertz (Hz); level in dB HL on the standard audiogram scale, approximate and relative to your 1 kHz calibration tone. Readings come from this site’s pure-tone engine, not from a calibrated audiometer.</p>
+      </div>
+      <div id="hfSummary"></div>
+      <div class="hf-actions">
+        <button class="hf-btn" id="hfRetake" type="button">Retake the test</button>
+        <button class="hf-btn ghost" id="hfDownload" type="button">Download these readings</button>
+        <a class="hf-btn ghost" href="/hearing-age-test/">Take the hearing age test →</a>
+      </div>
+      <div class="disclaimer" role="note">
+        <span class="ic" aria-hidden="true">!</span>
+        <div><strong>Medical disclaimer:</strong> this page provides a hearing screening tool and general information only. It is not a medical service, medical advice, or a diagnosis. High-frequency hearing loss should be evaluated by a clinician. Results depend on headphone fit, device volume, and background noise. Seek prompt care for sudden hearing changes, one-sided hearing difficulty, persistent one-sided ringing, pain, drainage, or dizziness.</div>
+      </div>
+    </section>
+
+    <section class="section" id="hfExample">
+      <h2>Worked example (editable)</h2>
+      <p>Change any number to see how a high-frequency reading is described. The numbers below are an example, not your test result. Leave a box empty for “no response”.</p>
+      <div class="card">
+        <div id="hfExampleInputs">
+          <div class="hf-ex-row">
+            <span class="hf-ex-f">8,000 Hz</span>
+            <label class="hf-ex-cell">Left (dB)<input type="number" inputmode="numeric" min="0" max="100" step="5" value="20" data-ear="L" data-freq="8000" aria-label="Example left ear threshold at 8,000 Hz in dB" /></label>
+            <label class="hf-ex-cell">Right (dB)<input type="number" inputmode="numeric" min="0" max="100" step="5" value="25" data-ear="R" data-freq="8000" aria-label="Example right ear threshold at 8,000 Hz in dB" /></label>
+          </div>
+          <div class="hf-ex-row">
+            <span class="hf-ex-f">10,000 Hz</span>
+            <label class="hf-ex-cell">Left (dB)<input type="number" inputmode="numeric" min="0" max="100" step="5" value="30" data-ear="L" data-freq="10000" aria-label="Example left ear threshold at 10,000 Hz in dB" /></label>
+            <label class="hf-ex-cell">Right (dB)<input type="number" inputmode="numeric" min="0" max="100" step="5" value="40" data-ear="R" data-freq="10000" aria-label="Example right ear threshold at 10,000 Hz in dB" /></label>
+          </div>
+          <div class="hf-ex-row">
+            <span class="hf-ex-f">12,000 Hz</span>
+            <label class="hf-ex-cell">Left (dB)<input type="number" inputmode="numeric" min="0" max="100" step="5" value="40" data-ear="L" data-freq="12000" aria-label="Example left ear threshold at 12,000 Hz in dB" /></label>
+            <label class="hf-ex-cell">Right (dB)<input type="number" inputmode="numeric" min="0" max="100" step="5" value="55" data-ear="R" data-freq="12000" aria-label="Example right ear threshold at 12,000 Hz in dB" /></label>
+          </div>
+          <div class="hf-ex-row">
+            <span class="hf-ex-f">16,000 Hz</span>
+            <label class="hf-ex-cell">Left (dB)<input type="number" inputmode="numeric" min="0" max="100" step="5" value="55" data-ear="L" data-freq="16000" aria-label="Example left ear threshold at 16,000 Hz in dB" /></label>
+            <label class="hf-ex-cell">Right (dB)<input type="number" inputmode="numeric" min="0" max="100" step="5" value="70" data-ear="R" data-freq="16000" aria-label="Example right ear threshold at 16,000 Hz in dB" /></label>
+          </div>
+          <div class="hf-ex-row">
+            <span class="hf-ex-f">20,000 Hz</span>
+            <label class="hf-ex-cell">Left (dB)<input type="number" inputmode="numeric" min="0" max="100" step="5" value="70" data-ear="L" data-freq="20000" aria-label="Example left ear threshold at 20,000 Hz in dB" /></label>
+            <label class="hf-ex-cell">Right (dB)<input type="number" inputmode="numeric" min="0" max="100" step="5" value="80" data-ear="R" data-freq="20000" aria-label="Example right ear threshold at 20,000 Hz in dB" /></label>
+          </div>
+        </div>
+        <p class="hf-note">Numbers are thresholds in dB HL on the standard audiogram scale, as recorded by this site’s pure-tone engine in the high-frequency range.</p>
+        <p id="hfExampleOut">Change any number to see how the reading is described.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Why the high frequencies matter</h2>
+      <div class="card">
+        <ul>
+          <li><strong>8 kHz</strong> carries the “f” and “th” sounds and the top of birdsong.</li>
+          <li><strong>10–12 kHz</strong> adds the sharp edge of cymbals and the air around speech.</li>
+          <li><strong>16–20 kHz</strong> sits above most speech; it is the first range to fade with age, which is why the <a href="/hearing-age-test/">hearing age test</a> sweeps down from 20 kHz.</li>
+          <li><strong>Headphones matter here.</strong> Many earbuds and speakers cannot reproduce tones above 14–16 kHz at all, so a “no response” at the top of the range may say more about your hardware than your ears.</li>
+        </ul>
+        <p><strong>Screening only — not a diagnosis.</strong> A raised high-frequency reading is an indication to discuss with a professional, not a finding about the cause of any hearing difficulty. For the axes, symbols and dB bands, see the <a href="/hearing-chart-guide/">hearing chart guide</a>; for what each pitch means across the full range, see the <a href="/guides/hearing-test-online-frequency/">hearing test frequency guide</a>.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>When to see a hearing professional</h2>
+      <div class="card">
+        <ul>
+          <li>High-frequency hearing loss should be evaluated by a clinician — a screening on uncalibrated home equipment cannot diagnose it or explain why it is there.</li>
+          <li>If your readings show thresholds above the typical 0–25 dB screening range across the high frequencies, or a gap of about 15 dB or more between ears, book an in-person evaluation.</li>
+          <li>Sudden hearing change, difficulty in one ear only, persistent one-sided ringing, ear pain, drainage or dizziness — seek prompt medical care rather than testing online.</li>
+          <li>If a professional confirms hearing difficulty, the <a href="/hearing-aid-guide/">hearing aid guide</a> explains how over-the-counter and prescription routes differ in the US.</li>
+        </ul>
+        <p><strong>Screening only — not a diagnosis.</strong> For a fuller picture including the lower frequencies, take the <a href="/">full 125 Hz – 20 kHz threshold test</a> on the home page.</p>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <h2>High-frequency hearing test questions</h2>
+      <details><summary>What frequencies does this test check?</summary><p class="small">8,000, 10,000, 12,000, 16,000 and 20,000 Hz in each ear. It uses the same pure-tone engine as the site’s full threshold test, limited to its high-frequency extension; the full test adds the lower frequencies from 125 Hz up.</p></details>
+      <details><summary>Why did I hear nothing at 16 kHz or 20 kHz?</summary><p class="small">Either your hearing does not reach that high, or your headphones cannot reproduce that tone. Many earbuds and speakers roll off above 14–16 kHz regardless of your hearing, so check with over-ear headphones in a quiet room before reading anything into a “no response”.</p></details>
+      <details><summary>Is a high-frequency screening a diagnosis?</summary><p class="small">No. It is a screening on uncalibrated equipment: it indicates whether these high-frequency thresholds fall within a typical range and whether an in-person test is worth booking. High-frequency hearing loss should be evaluated by a clinician.</p></details>
+    </section>
+
+    <div class="disclaimer" role="note">
+      <span class="ic" aria-hidden="true">!</span>
+      <div><strong>Medical disclaimer:</strong> this website provides a hearing screening tool and general information only. It is not a medical service, medical advice, or a diagnosis. Results depend on headphone fit, device volume, and background noise. Seek prompt care for sudden hearing changes, one-sided hearing difficulty, persistent one-sided ringing, pain, drainage, or dizziness.</div>
+    </div>
+
+    <nav class="related" aria-label="Related hearing resources">
+      <h2>Related guides</h2>
+      <div class="related-links">
+        <a href="/">Home: free online hearing test</a>
+        <a href="/hearing-chart-guide/">How to read a hearing chart</a>
+        <a href="/hearing-age-test/">Hearing age test explained</a>
+        <a href="/guides/hearing-test-online-frequency/">Hearing test frequency guide</a>
+        <a href="/guides/hearing-test-free/">Free hearing test guide</a>
+        <a href="/methodology/">How the screening method works</a>
+      </div>
+    </nav>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 Hearing Test. <a href="/">Return to the free hearing screening</a>. Screening only, never a diagnosis.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var HF_FREQS=[8000,10000,12000,16000,20000];
+
+/* ---------- Pure-tone engine (same approach as the home page) ---------- */
+var actx=null, calibGain=0.054, currentNodes=null;
+function ctx(){ if(!actx){ var AC=window.AudioContext||window.webkitAudioContext; actx=new AC(); } if(actx.state==="suspended"){ actx.resume(); } return actx; }
+function stopTone(){ if(currentNodes){ try{currentNodes.osc.stop();}catch(e){} try{currentNodes.osc.disconnect();currentNodes.gain.disconnect();if(currentNodes.panner){currentNodes.panner.disconnect();}}catch(e){} currentNodes=null; } }
+function dbToGain(db){ var g=calibGain*Math.pow(10,(db-45)/20); return Math.min(0.95,Math.max(0.0004,g)); }
+function playTone(freq,db,ear,dur){
+  stopTone(); var c=ctx(), t=c.currentTime;
+  var osc=c.createOscillator(); osc.type="sine"; osc.frequency.value=freq;
+  var g=c.createGain(); var pan=c.createStereoPanner?c.createStereoPanner():null;
+  var level=dbToGain(db);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(level,t+0.08);
+  g.gain.setValueAtTime(level,t+Math.max(0.09,dur-0.12));
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  if(pan){ pan.pan.value = ear==="L"?-1 : ear==="R"?1 : 0; osc.connect(g); g.connect(pan); pan.connect(c.destination); }
+  else { osc.connect(g); g.connect(c.destination); }
+  osc.start(t); osc.stop(t+dur+0.05);
+  currentNodes={osc:osc,gain:g,panner:pan};
+}
+function fmtFreq(f){ return f.toLocaleString("en-US")+" Hz"; }
+
+/* ---------- Calibration ---------- */
+var calSlider=document.getElementById("hfCalSlider");
+function syncCal(){ calibGain=(parseInt(calSlider.value,10)/100)*0.12; }
+calSlider.addEventListener("input",syncCal); syncCal();
+document.getElementById("hfCalPlay").onclick=function(){
+  playTone(1000,45,"both",1.6);
+  document.getElementById("hfCalStatus").textContent="Playing a 1 kHz reference tone at your calibration level — adjust the slider until it is clear and comfortable, then leave your device volume alone.";
+};
+document.getElementById("hfChkLeft").onclick=function(){
+  playTone(750,45,"L",1.2);
+  document.getElementById("hfChkStatus").textContent="That 750 Hz test tone should play in your LEFT ear only.";
+};
+document.getElementById("hfChkRight").onclick=function(){
+  playTone(750,45,"R",1.2);
+  document.getElementById("hfChkStatus").textContent="That 750 Hz test tone should play in your RIGHT ear only.";
+};
+
+/* ---------- Threshold search ---------- */
+var seq=[], si=0, results={R:{},L:{}}, cur=null, awaiting=false, MAX_LEVEL=70;
+function setStep(n){
+  [1,2].forEach(function(i){ var el=document.getElementById("hfStep"+i); if(el) el.hidden=(i!==n); });
+  if(n===1){ stopTone(); }
+}
+function buildSeq(){
+  seq=[]; results={R:{},L:{}};
+  ["R","L"].forEach(function(ear){ HF_FREQS.forEach(function(f){ seq.push({ear:ear,freq:f}); }); });
+  si=0;
+}
+function startItem(){
+  if(si>=seq.length){ finishTest(); return; }
+  var item=seq[si];
+  cur={ear:item.ear,freq:item.freq,level:50,phase:"descend",lastHeard:null,tries:0};
+  document.getElementById("hfEar").textContent = item.ear==="R"?"Right ear":"Left ear";
+  document.getElementById("hfFreq").textContent = fmtFreq(item.freq);
+  document.getElementById("hfCount").textContent = "Tone "+(si+1)+" of "+seq.length+" · high-frequency test";
+  document.getElementById("hfProg").style.width = (si/seq.length*100)+"%";
+  present();
+}
+function present(){
+  awaiting=true;
+  playTone(cur.freq,cur.level,cur.ear,1.4);
+}
+function answer(heard){
+  if(!awaiting||!cur) return; awaiting=false; stopTone();
+  cur.tries++;
+  if(cur.phase==="descend"){
+    if(heard){ cur.lastHeard=cur.level; cur.level-=10; if(cur.level<0){ record(0); return; } }
+    else if(cur.lastHeard!==null){ cur.phase="confirm"; cur.level=cur.lastHeard; }
+    else { cur.phase="ascend"; cur.level+=10; if(cur.level>MAX_LEVEL){ record(null); return; } }
+  } else if(cur.phase==="ascend"){
+    if(heard){ cur.phase="confirm"; }
+    else { cur.level+=10; if(cur.level>MAX_LEVEL){ record(null); return; } }
+  } else {
+    if(heard){ record(cur.level); return; }
+    cur.level+=5; cur.phase="confirm2";
+    if(cur.level>MAX_LEVEL){ record(null); return; }
+  }
+  present();
+}
+function record(val){ results[cur.ear][cur.freq]=val; si++; startItem(); }
+
+document.getElementById("hfHeard").onclick=function(){ answer(true); };
+document.getElementById("hfNot").onclick=function(){ answer(false); };
+document.getElementById("hfReplay").onclick=function(){ if(cur){ awaiting=true; present(); } };
+document.getElementById("hfQuit").onclick=function(){
+  stopTone();
+  if(si<4){ document.getElementById("hfCount").textContent="A few more tones are needed before there is anything to show — the test has been reset."; setStep(1); return; }
+  seq.length=si; finishTest();
+};
+document.getElementById("hfStart").onclick=function(){ buildSeq(); setStep(2); startItem(); };
+document.getElementById("hfRetake").onclick=function(){
+  stopTone(); results={R:{},L:{}}; si=0; seq=[]; cur=null; awaiting=false;
+  document.getElementById("hfResults").hidden=true;
+  setStep(1);
+  document.getElementById("hfTool").scrollIntoView({behavior:"smooth",block:"start"});
+};
+
+function valText(v){
+  if(typeof v==="undefined") return "not tested";
+  if(v===null) return "No response";
+  return v+" dB";
+}
+function finishTest(){
+  stopTone();
+  document.getElementById("hfStep2").hidden=true;
+  document.getElementById("hfResults").hidden=false;
+  document.getElementById("hfProg").style.width="100%";
+  fillResults();
+  document.getElementById("hfResults").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function fillResults(){
+  var html="";
+  HF_FREQS.forEach(function(f){
+    html+="<tr><td><strong>"+fmtFreq(f)+"</strong></td><td>"+valText(results.L[f])+"</td><td>"+valText(results.R[f])+"</td></tr>";
+  });
+  document.getElementById("hfReadings").innerHTML=html;
+
+  function measured(ear){ return HF_FREQS.map(function(f){ return results[ear][f]; }).filter(function(v){ return typeof v==="number"; }); }
+  function noResp(ear){ return HF_FREQS.filter(function(f){ return results[ear][f]===null; }).length; }
+  var mR=measured("R"), mL=measured("L");
+  var avgR=mR.length?Math.round(mR.reduce(function(a,b){return a+b;},0)/mR.length):null;
+  var avgL=mL.length?Math.round(mL.reduce(function(a,b){return a+b;},0)/mL.length):null;
+  var nR=noResp("R"), nL=noResp("L");
+  var gap=0, gapAt=[];
+  HF_FREQS.forEach(function(f){
+    var l=results.L[f], r=results.R[f];
+    if(typeof l==="number" && typeof r==="number"){
+      var g=Math.abs(r-l);
+      if(g>gap) gap=g;
+      if(g>=15) gapAt.push(f);
+    }
+  });
+  var parts=[];
+  parts.push("<p><strong>Right ear:</strong> "+(avgR===null?"no threshold was recorded":"average of the recorded high-frequency thresholds about "+avgR+" dB HL"+(nR?" ("+nR+" point"+(nR>1?"s":"")+" with no response)":""))+"<br><strong>Left ear:</strong> "+(avgL===null?"no threshold was recorded":"average about "+avgL+" dB HL"+(nL?" ("+nL+" point"+(nL>1?"s":"")+" with no response)":""))+"</p>");
+  if(gapAt.length){
+    parts.push("<p>The two ears differ by about "+gap+" dB at "+gapAt.map(fmtFreq).join(" and ")+". A gap of roughly 15 dB or more between ears is something professionals take seriously — please book an in-person hearing evaluation.</p>");
+  } else if(gap>0){
+    parts.push("<p>The two ears differ by at most "+gap+" dB at any measured high frequency.</p>");
+  }
+  var above=HF_FREQS.filter(function(f){
+    return (typeof results.L[f]==="number" && results.L[f]>25) || (typeof results.R[f]==="number" && results.R[f]>25);
+  });
+  if(above.length){
+    parts.push("<p>At least one ear needed more than 25 dB at "+above.map(fmtFreq).join(", ")+", which is above the typical 0–25 dB screening range. High-frequency hearing loss should be evaluated by a clinician; this screening cannot say why a threshold was raised.</p>");
+  }
+  if(nR||nL){
+    parts.push("<p class='small'>Some tones were not heard even at the loudest step this test plays. Check your headphones, connection and volume and retake the test in a quiet room — many earbuds cannot reproduce 16 kHz or 20 kHz at all, so a “no response” there may say more about your hardware than your ears.</p>");
+  }
+  parts.push("<p class='small'>Screening only — not a diagnosis. For a single estimate from the highest tone you can hear, try the <a href=\"/hearing-age-test/\">hearing age test</a>; for how to read audiogram axes and symbols, see the <a href=\"/hearing-chart-guide/\">hearing chart guide</a>.</p>");
+  document.getElementById("hfSummary").innerHTML=parts.join("");
+}
+
+document.getElementById("hfDownload").onclick=function(){
+  var lines=["HIGH-FREQUENCY HEARING SCREENING (8 kHz – 20 kHz) — Hearing Test","Date: "+new Date().toLocaleString("en-US"),""];
+  HF_FREQS.forEach(function(f){
+    lines.push(fmtFreq(f)+": left "+valText(results.L[f])+", right "+valText(results.R[f]));
+  });
+  lines.push("");
+  lines.push("Levels are approximate dB HL on the standard audiogram scale, relative to a 1 kHz calibration tone, measured on uncalibrated home equipment.");
+  lines.push("Screening only — not a diagnosis. High-frequency hearing loss should be evaluated by a clinician.");
+  var blob=new Blob([lines.join("\n")],{type:"text/plain"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="high-frequency-hearing-readings.txt";
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+};
+
+/* ---------- Editable worked example ---------- */
+var exInputs=document.querySelectorAll("#hfExampleInputs input");
+var exOut=document.getElementById("hfExampleOut");
+function updateExample(){
+  var data={L:{},R:{}};
+  exInputs.forEach(function(inp){
+    var raw=inp.value.trim();
+    var n=raw===""?null:Number(raw);
+    if(n!==null && (isNaN(n)||n<0||n>120)) n=null;
+    data[inp.getAttribute("data-ear")][inp.getAttribute("data-freq")]=n;
+  });
+  var maxGap=0, gapAt=[];
+  HF_FREQS.forEach(function(f){
+    var l=data.L[f], r=data.R[f];
+    if(l!==null && r!==null){
+      var g=Math.abs(r-l);
+      if(g>maxGap) maxGap=g;
+      if(g>=15) gapAt.push(f);
+    }
+  });
+  function raised(ear){ return HF_FREQS.filter(function(f){ var v=data[ear][f]; return v!==null && v>25; }).length; }
+  var parts=["On these example numbers:"];
+  if(gapAt.length){
+    parts.push("the two ears differ by about "+maxGap+" dB at "+gapAt.map(fmtFreq).join(" and ")+" — a gap of about 15 dB or more between ears is something professionals take seriously.");
+  } else if(maxGap>0){
+    parts.push("the two ears differ by at most "+maxGap+" dB at any measured high frequency.");
+  } else {
+    parts.push("the two ears match at the measured high frequencies.");
+  }
+  var rl=raised("L"), rr=raised("R");
+  if(rl||rr){
+    parts.push("Some points sit above the typical 0–25 dB screening range (left ear "+rl+" of 5, right ear "+rr+" of 5), meaning softer high-pitched tones needed more volume on this reading.");
+  } else {
+    parts.push("all measured points sit inside the typical 0–25 dB screening range.");
+  }
+  var missing=HF_FREQS.filter(function(f){ return data.L[f]===null || data.R[f]===null; });
+  if(missing.length){
+    parts.push("An empty box means no response at the loudest step ("+missing.map(fmtFreq).join(", ")+") — which can also mean your headphones cannot reproduce that tone.");
+  }
+  parts.push("This is an example only, screening only — not a diagnosis.");
+  exOut.textContent=parts.join(" ");
+}
+exInputs.forEach(function(inp){ inp.addEventListener("input",updateExample); });
+updateExample();
+})();
+</script>
+</body>
+</html>
